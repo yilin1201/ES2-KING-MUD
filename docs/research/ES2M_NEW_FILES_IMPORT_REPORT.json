@@ -3,25 +3,515 @@
   "source_root": "es2m_source_mirror/mudlib",
   "original_reference_root": "/tmp/original-es2/mudlib",
   "overlay_root": "es2_king_expansion/runtime/mudlib",
-  "source_file_count": 2308,
-  "copied_new_count": 2,
-  "overwritten_existing_king_count": 1,
-  "already_matching_count": 2280,
+  "source_file_count": 2406,
+  "copied_new_count": 100,
+  "overwritten_existing_king_count": 247,
+  "already_matching_count": 2034,
   "preserved_king_custom_count": 25,
   "runtime_compatibility_patches": [
     "adm/daemons/logind.c: explicit get_gender prompt output for WebTelnet four-argument input_to"
   ],
-  "source_differs_from_pinned_original_count": 195,
+  "source_differs_from_pinned_original_count": 196,
   "copied_new": [
+    {
+      "path": "cmds/std/tactic.c",
+      "status": "copied-new-path",
+      "sha256": "194a49a14e65f9908c9358dac02bd4f926b3e3c4fdf79a60f6f575eb6e3dd469"
+    },
+    {
+      "path": "d/oldpine/npc/obj/plate_gauntlets.c",
+      "status": "copied-new-path",
+      "sha256": "d5fcf2fe6a435eccbc0e4317403b37826200a33e2b3f18bd16f6065d23cc3746"
+    },
+    {
+      "path": "d/wuwei/armory.c",
+      "status": "copied-new-path",
+      "sha256": "f5680378304f7cb41ef3b3a907452052f531cbec2e499ef290e16fbe8a77b38c"
+    },
+    {
+      "path": "d/wuwei/barracks.c",
+      "status": "copied-new-path",
+      "sha256": "9d5d38563c4269d46bab8b715050ff00f75e0435f12e53221c832a7af30d8ef7"
+    },
+    {
+      "path": "d/wuwei/gate.c",
+      "status": "copied-new-path",
+      "sha256": "4213158bd2aeb2cbd76fcdd2a8634d81c841c8e07c8720e6ff3fa1311798614a"
+    },
+    {
+      "path": "d/wuwei/granary.c",
+      "status": "copied-new-path",
+      "sha256": "700f47323b2b335d04a8f010581d1eb90589fe56d13cea162e577c609ca046e8"
+    },
+    {
+      "path": "d/wuwei/hospital.c",
+      "status": "copied-new-path",
+      "sha256": "779315ce95caa44e93afd76c1374a955eccaf5b88c578ae30b58fd418951fa63"
+    },
+    {
+      "path": "d/wuwei/kitchen.c",
+      "status": "copied-new-path",
+      "sha256": "7d3bb5bffde6a865a7b170df9a91d454d01fdb0905b14d390dc27dd6c2ad0b28"
+    },
+    {
+      "path": "d/wuwei/muster.c",
+      "status": "copied-new-path",
+      "sha256": "5407944c9937b4fdab9c5936fe491e9c565ca6c5f150b7d245fb83d81045f1e9"
+    },
+    {
+      "path": "d/wuwei/npc/captain.c",
+      "status": "copied-new-path",
+      "sha256": "c910bb776fec0ad2b56e0e4767c249d783ec7506b06f520cc381c98029cc2bda"
+    },
+    {
+      "path": "d/wuwei/npc/fan_tieshan.c",
+      "status": "copied-new-path",
+      "sha256": "fe94f47ae0dd099ce2623eccbc6a24ebb9f7703e96a12bf36d423ae9830873d0"
+    },
+    {
+      "path": "d/wuwei/npc/gate_guard.c",
+      "status": "copied-new-path",
+      "sha256": "6684092f3f9a973bc6d7d633fbca9ed6f65e5e79e85fd4faa7ac67e28427f697"
+    },
+    {
+      "path": "d/wuwei/npc/han_muzhi.c",
+      "status": "copied-new-path",
+      "sha256": "14c350fee746b06fc9850e1e15b573d39c631d60319e14667054b179e117cc2b"
+    },
+    {
+      "path": "d/wuwei/npc/hua_jisheng.c",
+      "status": "copied-new-path",
+      "sha256": "46f9e3a05436c07f37309484afdffc84c5b83d3102b80d4a29eb2453b7e2eded"
+    },
+    {
+      "path": "d/wuwei/npc/jiang_changying.c",
+      "status": "copied-new-path",
+      "sha256": "510f87aa9b949ca19b4ad391d435d7cb4e8c713ba7a519925f68129964d6743b"
+    },
+    {
+      "path": "d/wuwei/npc/lao_wan.c",
+      "status": "copied-new-path",
+      "sha256": "1e3794acafb163fdfb8b9bd54351d603fe0d99387ed9e428b44800836127ee0a"
+    },
+    {
+      "path": "d/wuwei/npc/lao_zhong.c",
+      "status": "copied-new-path",
+      "sha256": "8efba2d354da84dd087fe035551fc760cc5aba2b45c1f2459b27ad29b6edcf7c"
+    },
+    {
+      "path": "d/wuwei/npc/lu_zhaoyuan.c",
+      "status": "copied-new-path",
+      "sha256": "aca6a1498dbd7856de73020115025cbe413de6de817a7ea718c1bca2af8694d4"
+    },
+    {
+      "path": "d/wuwei/npc/obj/army_pike.c",
+      "status": "copied-new-path",
+      "sha256": "9c14850aa6735c075e3dd7b474b399ca6da39f6fde0c0aab6dcdfc84030fa9bd"
+    },
+    {
+      "path": "d/wuwei/npc/obj/bailian_pike.c",
+      "status": "copied-new-path",
+      "sha256": "2027daeaa8bd2e823df6fc019b2c76c3f23d82baca8ac00c616512de35c84220"
+    },
+    {
+      "path": "d/wuwei/npc/obj/braised_beef.c",
+      "status": "copied-new-path",
+      "sha256": "15f3bdba761bbbbef0f41d49706b4b1f5f5c43dcc4f13af83e0ba7925b2ec998"
+    },
+    {
+      "path": "d/wuwei/npc/obj/elite_armor.c",
+      "status": "copied-new-path",
+      "sha256": "8582c791ed83d80f320b3cbc8a4d24b9569408713853e168d871fb155ae913bd"
+    },
+    {
+      "path": "d/wuwei/npc/obj/elite_belt.c",
+      "status": "copied-new-path",
+      "sha256": "28115293789340818cc225661163bccb9a04a3692f31e9d8b81caf301b28f447"
+    },
+    {
+      "path": "d/wuwei/npc/obj/elite_boots.c",
+      "status": "copied-new-path",
+      "sha256": "4c1acc30760135044c2526b59580ac45dc3429d88911a96d66fad44fbcce1614"
+    },
+    {
+      "path": "d/wuwei/npc/obj/elite_bracers.c",
+      "status": "copied-new-path",
+      "sha256": "8cf5987aa45e9c0513e9cdcf6a649255b9e75365199f4469491e3e4d72146423"
+    },
+    {
+      "path": "d/wuwei/npc/obj/elite_helm.c",
+      "status": "copied-new-path",
+      "sha256": "5240008a5303465f6fee53a63208567afba38c4995d7b70666c366150d81be03"
+    },
+    {
+      "path": "d/wuwei/npc/obj/elite_leggings.c",
+      "status": "copied-new-path",
+      "sha256": "c3b0b9d96bc2eb714e30ee9e060522120c12ec8c31389596a60fa837f05ff18f"
+    },
+    {
+      "path": "d/wuwei/npc/obj/elite_pike.c",
+      "status": "copied-new-path",
+      "sha256": "6ff49d192421952a344701237a54f013c844c35fb2d3f093efff7330f2e73db4"
+    },
+    {
+      "path": "d/wuwei/npc/obj/nailed_boots.c",
+      "status": "copied-new-path",
+      "sha256": "1baedfa6c924c39cf9314faaa3ad000f8e551629a99c9075bdbd535ae42bb123"
+    },
+    {
+      "path": "d/wuwei/npc/obj/noodle.c",
+      "status": "copied-new-path",
+      "sha256": "dc8caad71deab1f8481275374b28600ba5ecbe728322413e6b7cead0c5c4bc80"
+    },
+    {
+      "path": "d/wuwei/npc/obj/suihen_pike.c",
+      "status": "copied-new-path",
+      "sha256": "020965b5748a0e01fa23eb85e5c574151ef716832b35df0d87c0070d51a16d28"
+    },
+    {
+      "path": "d/wuwei/npc/obj/tiger_armor.c",
+      "status": "copied-new-path",
+      "sha256": "a7bd2a248cf3d397efc37e852069e7379634508a5ceac3e42f084494370dcb86"
+    },
+    {
+      "path": "d/wuwei/npc/obj/tiger_belt.c",
+      "status": "copied-new-path",
+      "sha256": "d8e59009dea617778ff5c980e1e17fa11cb6190baea0d43d1625fa6834043cf3"
+    },
+    {
+      "path": "d/wuwei/npc/obj/tiger_boots.c",
+      "status": "copied-new-path",
+      "sha256": "3c3aef26f911264c3acce7373cbe8089d537cc78cc62b54d0a6610ae8a6ab986"
+    },
+    {
+      "path": "d/wuwei/npc/obj/tiger_bracers.c",
+      "status": "copied-new-path",
+      "sha256": "0b197e50ae2e304a6c79c00cd80d211f461a6263b34af764f18c213c7cf2f91e"
+    },
+    {
+      "path": "d/wuwei/npc/obj/tiger_helm.c",
+      "status": "copied-new-path",
+      "sha256": "43eb8f768c731837401cdbcfd9f63cb4e371ec4823eceffb6b13f2e941b81aca"
+    },
+    {
+      "path": "d/wuwei/npc/obj/tiger_leggings.c",
+      "status": "copied-new-path",
+      "sha256": "792f8a9da5bcec8967543aa84486e48f20da31e4a30ee168bf7fbcf4b8fbc76d"
+    },
+    {
+      "path": "d/wuwei/npc/obj/tiger_pike.c",
+      "status": "copied-new-path",
+      "sha256": "4642a88bec1d5e29106e64f65f2a6cb4476fbe2873388ca31b304d39df3ef6ad"
+    },
+    {
+      "path": "d/wuwei/npc/obj/tiger_tally.c",
+      "status": "copied-new-path",
+      "sha256": "a2a21f1d95af007de8f08bd4ff532070d291cb160d0fcf30f07cf69eee586b54"
+    },
+    {
+      "path": "d/wuwei/npc/obj/wuwei_armor.c",
+      "status": "copied-new-path",
+      "sha256": "9c3d1adbb5bf82849f5c64a05beb0917f3aa888b8934878cf43f93e3612b05b5"
+    },
+    {
+      "path": "d/wuwei/npc/obj/wuwei_belt.c",
+      "status": "copied-new-path",
+      "sha256": "12a5a558e3d1e2a53884fb74d7f56e91b443225dfda05ea4ea33649c60282b0c"
+    },
+    {
+      "path": "d/wuwei/npc/obj/wuwei_boots.c",
+      "status": "copied-new-path",
+      "sha256": "8bef1fa2bf1f11138823b69e0ba7e0659e0d4baac10f22ea90499ec85f4fad71"
+    },
+    {
+      "path": "d/wuwei/npc/obj/wuwei_bracers.c",
+      "status": "copied-new-path",
+      "sha256": "a1ba3cba913b70c85d9c62222e2d68de65906191a7c6d474dace4e64909bc61f"
+    },
+    {
+      "path": "d/wuwei/npc/obj/wuwei_helm.c",
+      "status": "copied-new-path",
+      "sha256": "e336a2f87bc898cb966d3abc65105df6a1d6b24c982a3f6ee9cb6c229b03f8da"
+    },
+    {
+      "path": "d/wuwei/npc/obj/wuwei_leggings.c",
+      "status": "copied-new-path",
+      "sha256": "a8a3a453e040165a550bee6be43d9c3e7893e434df37acdff9346f6063066067"
+    },
+    {
+      "path": "d/wuwei/npc/obj/wuwei_pike.c",
+      "status": "copied-new-path",
+      "sha256": "06a96e05231570a0fc982711d5721a6892047b2479e9e7f8f9b11b73582f0f4a"
+    },
+    {
+      "path": "d/wuwei/npc/obj/zhenyue_armor.c",
+      "status": "copied-new-path",
+      "sha256": "02a86207f754a61112223a03d1d9798580ec45cf975427c169236dd3e17e0858"
+    },
+    {
+      "path": "d/wuwei/npc/obj/zhenyue_belt.c",
+      "status": "copied-new-path",
+      "sha256": "41afc144ec909199c4b6718c72c9d0c5c06a69cdcfe6bdd799df4ec926c51f56"
+    },
+    {
+      "path": "d/wuwei/npc/obj/zhenyue_boots.c",
+      "status": "copied-new-path",
+      "sha256": "a0349c758a1607660e6834fd37102e38e0dfcab4c45c67b04b390bd92f813859"
+    },
+    {
+      "path": "d/wuwei/npc/obj/zhenyue_bracers.c",
+      "status": "copied-new-path",
+      "sha256": "efade03643047c9c23f660270749ba8d9edf7dcbeba7506d7afd1dcf76fc7779"
+    },
+    {
+      "path": "d/wuwei/npc/obj/zhenyue_helm.c",
+      "status": "copied-new-path",
+      "sha256": "2f7773a1bb5af6fa9291eaeea6ffd302b6ebabdf39bd284577ef281436e8cfe6"
+    },
+    {
+      "path": "d/wuwei/npc/obj/zhenyue_leggings.c",
+      "status": "copied-new-path",
+      "sha256": "a792996bd91d7722250b06093040b32edf910b542167828c93724b63786dfbb9"
+    },
+    {
+      "path": "d/wuwei/npc/obj/zhenyue_pike.c",
+      "status": "copied-new-path",
+      "sha256": "dc999b3ca56accb1d89d3a86db7d228be7c6a781d3d7aec1b2a6b12377169c18"
+    },
+    {
+      "path": "d/wuwei/npc/soldier.c",
+      "status": "copied-new-path",
+      "sha256": "593c0d5f7a9e2ecee8badad737fa2a0187530cba52ea26f90d2ec50c364543bc"
+    },
+    {
+      "path": "d/wuwei/npc/spy.c",
+      "status": "copied-new-path",
+      "sha256": "fc175a16349f47fb9564e3279c60f766dd405a0fd34a9cc9563cae70d3650d0d"
+    },
+    {
+      "path": "d/wuwei/npc/stake.c",
+      "status": "copied-new-path",
+      "sha256": "6930c306d8660080e4b11aaeb2c288680a54ac3d3f88f48f742e5ab6ee85229d"
+    },
+    {
+      "path": "d/wuwei/npc/sun_jigu.c",
+      "status": "copied-new-path",
+      "sha256": "7af8b3b06e6df79d20003756dff0cf24ab8b89b476e046cff623263bbfd235eb"
+    },
+    {
+      "path": "d/wuwei/npc/waiter.c",
+      "status": "copied-new-path",
+      "sha256": "0b3e9c5ebeaeaccd7c891bd493e65979a97850644b0b3db6bb9090f62f77911d"
+    },
+    {
+      "path": "d/wuwei/npc/war_horse.c",
+      "status": "copied-new-path",
+      "sha256": "0bb1e9731eb08870b77c7f36a1c995b5ee260426a9e837be5dcdd86e9b9045fa"
+    },
+    {
+      "path": "d/wuwei/npc/zong_dingyuan.c",
+      "status": "copied-new-path",
+      "sha256": "28cbf212ddbb1077c154bc6f64abd8028a42731de9e12bda3ad01b6ad8276911"
+    },
+    {
+      "path": "d/wuwei/obj/fire_stick.c",
+      "status": "copied-new-path",
+      "sha256": "d4394017bbb90091b0692a2661473f6e2050ccbb440d81db878c66cb6142a355"
+    },
+    {
+      "path": "d/wuwei/obj/recruit_stone.c",
+      "status": "copied-new-path",
+      "sha256": "58f66a5eba74a3538fd57b5f35fc3efd139593ded6b2e23857a5a378d80feb17"
+    },
+    {
+      "path": "d/wuwei/obj/secret_letter.c",
+      "status": "copied-new-path",
+      "sha256": "f5a8c377906230d3edb2254544f47e0de4c9689933527c2ee17c4b20542370d1"
+    },
+    {
+      "path": "d/wuwei/obj/tea_jar.c",
+      "status": "copied-new-path",
+      "sha256": "0518a4b14582a5650e09b716b63651d270acb7dc6b14ba0f5a39635e4c6026ff"
+    },
+    {
+      "path": "d/wuwei/prison.c",
+      "status": "copied-new-path",
+      "sha256": "eda1a9f145376395f05d0a5dbeaed6e65a9510eec4ea12eadc6984e30f5c88c3"
+    },
+    {
+      "path": "d/wuwei/rank.c",
+      "status": "copied-new-path",
+      "sha256": "ca963c876db83f11ba09a5b9eed045ac867cdff33ef3091d88a1eed59f17073d"
+    },
+    {
+      "path": "d/wuwei/recruit.c",
+      "status": "copied-new-path",
+      "sha256": "a1e56ca2718608292b57467eae326324955b062acc010b41710b49c48ad9d564"
+    },
+    {
+      "path": "d/wuwei/road1.c",
+      "status": "copied-new-path",
+      "sha256": "6fa5d40a0b3ae5ea016cab95ee88ad69852cd3c10c79bb3292222a6b4f7bea84"
+    },
+    {
+      "path": "d/wuwei/road2.c",
+      "status": "copied-new-path",
+      "sha256": "9df756d5f9c9d3d7dd73569256729a0d3ef85c50c86ef036622ba3d8abeefc46"
+    },
+    {
+      "path": "d/wuwei/road3.c",
+      "status": "copied-new-path",
+      "sha256": "f7f18d213f5b71a90569c9daec60207dfd72e5b2497aa9836db88d6af2def092"
+    },
+    {
+      "path": "d/wuwei/road4.c",
+      "status": "copied-new-path",
+      "sha256": "a53bca7dec65c12e9270ad8e9cd76d7bf3bb8c0691c46ecca3b93b757250a746"
+    },
+    {
+      "path": "d/wuwei/road5.c",
+      "status": "copied-new-path",
+      "sha256": "6f1bd025c66a07bdc0e247d6c4874b3c8f59d4aa80cf7859588156e26febe5a8"
+    },
+    {
+      "path": "d/wuwei/road6.c",
+      "status": "copied-new-path",
+      "sha256": "515d0d3b00bcde8f800822c5e15fe4a0fadf791dabc2d93f2d7470c277a88fde"
+    },
+    {
+      "path": "d/wuwei/road7.c",
+      "status": "copied-new-path",
+      "sha256": "bcacebef0f35388d43faea233f60b33f1a0fc41da611ff046a31c90edfb61828"
+    },
+    {
+      "path": "d/wuwei/road8.c",
+      "status": "copied-new-path",
+      "sha256": "9bb988ed2490be87823c04f1cec20d1f0af13d71b6c6c14b161eae35ff84c200"
+    },
+    {
+      "path": "d/wuwei/road_c.c",
+      "status": "copied-new-path",
+      "sha256": "15b42b8c22348bd807d98329df10028760382ab6d992beb0fb6306d3ca6a4173"
+    },
+    {
+      "path": "d/wuwei/road_e.c",
+      "status": "copied-new-path",
+      "sha256": "475805a2dcb07a3820082fba9780b4727cd02d178e856f8f7dff39f432602bb3"
+    },
+    {
+      "path": "d/wuwei/road_w.c",
+      "status": "copied-new-path",
+      "sha256": "519d29fb4973a5b8ea61fb944b577feb6e64ad5f6284302e0bd9293ad35bf049"
+    },
+    {
+      "path": "d/wuwei/stable.c",
+      "status": "copied-new-path",
+      "sha256": "92350915331b3427fbc25819177c7143c3b68c3330822d11db8fd6073e10aaa5"
+    },
+    {
+      "path": "d/wuwei/tent_main.c",
+      "status": "copied-new-path",
+      "sha256": "449695689bfb7ead93ef27ddf379312f4b77d2b270bc1f731888ce5ea21c2b01"
+    },
+    {
+      "path": "d/wuwei/tent_staff.c",
+      "status": "copied-new-path",
+      "sha256": "0d6c2a814504329a56945dea0db7fd021dcb91b9dc6015b6883adec0db73d371"
+    },
+    {
+      "path": "d/wuwei/tower.c",
+      "status": "copied-new-path",
+      "sha256": "f8b09a1f39a3bc70e8e7fc4a917f72bc2c71a31799bf7004de503aba038cbf6c"
+    },
+    {
+      "path": "d/wuwei/wuwei.h",
+      "status": "copied-new-path",
+      "sha256": "fecce94c919295ce257c2b5fbbb9203ea843c09e2d9c84a2b2c5b957106c7de8"
+    },
+    {
+      "path": "d/wuwei/yard.c",
+      "status": "copied-new-path",
+      "sha256": "9b5bf865623406311129ad4cfb16b46868c8d2476dab0072018ff61bebca5c9c"
+    },
+    {
+      "path": "d/wuwei/yard_e.c",
+      "status": "copied-new-path",
+      "sha256": "8cebc73a4037d20c07654a76c74264f43aef3a57e82c5aa3ef031d09eff00c8f"
+    },
+    {
+      "path": "d/wuwei/yard_w.c",
+      "status": "copied-new-path",
+      "sha256": "17eb80765eb7ef504d9b13ae5942c83325ed0143f505678fb9687ee0dcd877de"
+    },
+    {
+      "path": "daemon/skill/iron_wall_steps.c",
+      "status": "copied-new-path",
+      "sha256": "853328c354307d353f47278d918422b1a76ec577661f5e9dd98dcf56592eac2a"
+    },
+    {
+      "path": "daemon/skill/survival.c",
+      "status": "copied-new-path",
+      "sha256": "0f54e4e727c2fc7556405ffc94f2fb6acd8fd2f2e46f62ac0123ad5362ed7fe5"
+    },
+    {
+      "path": "daemon/skill/tiger_array.c",
+      "status": "copied-new-path",
+      "sha256": "f40f29e50a35fc17b94f7bed8efd20417e5c779006c32714a92ac3534a11d964"
+    },
+    {
+      "path": "daemon/skill/wuwei_grapple.c",
+      "status": "copied-new-path",
+      "sha256": "02d662e4b74cc843586b6e412de6f91f61e742a920844790964c56c609040d9f"
+    },
+    {
+      "path": "daemon/skill/wuwei_pike.c",
+      "status": "copied-new-path",
+      "sha256": "3faf5ef5b0ae8d032faa4428464c9baf1a3d07fdc4474c3d4afed6f34dc83bfa"
+    },
     {
       "path": "data/chinese.o",
       "status": "copied-new-path",
-      "sha256": "4681e9c6922b7bca0485bfd2d3019f2cac55180f34958d99196e3a3f2cd45f4e"
+      "sha256": "b7b6b7ebcd73f4099ff83da3b28aa4b006f5daa96ed139f91725b10a9873ff8e"
     },
     {
       "path": "data/emoted.o",
       "status": "copied-new-path",
       "sha256": "2c384ba97da0f36083e64f756105ecc1cef39ecdbebcac2bb68a1f532b95a1f2"
+    },
+    {
+      "path": "docs/help/iron_wall_steps.txt",
+      "status": "copied-new-path",
+      "sha256": "e69b1c04721a051b607bbc344cf58adf0a1427799af806047fd33f09f5b1436c"
+    },
+    {
+      "path": "docs/help/soldier.wuwei.txt",
+      "status": "copied-new-path",
+      "sha256": "eeb05bc317f15368efb96925758de4381b876be007f51044c7bbcedb29e2a56e"
+    },
+    {
+      "path": "docs/help/strategy.txt",
+      "status": "copied-new-path",
+      "sha256": "792a3ef6b694a40bdcdb41c48609d82533070f32d0421d204aa699d43a2c5b1c"
+    },
+    {
+      "path": "docs/help/survival.txt",
+      "status": "copied-new-path",
+      "sha256": "f0a18b4e9e4f0536db0fd45cc7a89c693f64f25b70a9a33e93f5fff1d6a7ccd1"
+    },
+    {
+      "path": "docs/help/tiger_array.txt",
+      "status": "copied-new-path",
+      "sha256": "8ac6b87c1deea5f23b97c18fb4251886884419d66ef83dbe1c90761aaf3b24d7"
+    },
+    {
+      "path": "docs/help/wuwei_grapple.txt",
+      "status": "copied-new-path",
+      "sha256": "8d6fa462e24a05aab68d0361494cecfe5a98ab4783f5fa13d32c3ed52b74f1bb"
+    },
+    {
+      "path": "docs/help/wuwei_pike.txt",
+      "status": "copied-new-path",
+      "sha256": "4c3a08f7ab7762abc315a8e0cf48aa8e87ef95c2df4ca406a58ebafa9de2624e"
     }
   ],
   "overwritten_existing_king": [
@@ -30,6 +520,1482 @@
       "status": "overwritten-existing-KING-file",
       "previous_king_sha256": "ad8669384dbf60edd1ccafeb0dbd268bba05d3949437112c5d85dde3ff99f453",
       "source_sha256": "f38aa4f2acb292cb9a89eb1de23b53946c7a497a5ddd02b572e1c5903ff551d9"
+    },
+    {
+      "path": "custom/armor/cloth/sky_earth_cloth.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "e3977ac6bc3cd84db25338195e2c629732c1b5d126223e977768cc03079dee9c",
+      "source_sha256": "491610f5d1bac4dc436c564e3985b1a6a8f0bf6443f267644fa68ec11639ab5d"
+    },
+    {
+      "path": "custom/armor/finger/topaz_symbol.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "81c2afaab8086e7612ab0ec57c770e89e1b6083c3d690b1ea153f82964c8432e",
+      "source_sha256": "67ed206f524204f1b36668419a2fabd3fa1b08402c176ac60809a467565ce865"
+    },
+    {
+      "path": "custom/home/npc/butler.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "dfc7f1407974aaee09f3d049b33286f4353da27bfdb872993a095f746afbfc89",
+      "source_sha256": "0604912669ebc0d4b2f41c312ff14ca00679b5945ed1f71333e7bb4a5f57e3dc"
+    },
+    {
+      "path": "custom/home/obj/bed.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "f01a29c28d28eed1cb93eee856692bf6caf3914048b430e33027cfb10875f392",
+      "source_sha256": "e52c13af33a839d7990d07463ec1444e17ac5c6c6826ca3e60af9b7769d62980"
+    },
+    {
+      "path": "custom/home/obj/development_board.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "d0211e02febb2731d035848c17b003da6819d8f8f6288a4adfb0c8ce6baeef92",
+      "source_sha256": "2a9a50a1b1256093be45cf4eaf50d4c12962ba5f293cb77f9fa5db4998731892"
+    },
+    {
+      "path": "custom/home/obj/storage_chest.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "56ae1c71c9e736b998a769de479427acc359a4d1131c22323175375f85bd5265",
+      "source_sha256": "f4143ce48bc9387411515f18e23f14d932fd5af1b0db1152d1af7d5c8509ca85"
+    },
+    {
+      "path": "custom/legacy_npc/ai_xiao_hu.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "e0b922b7bdc3c25838685e8f1f2458c266748e9e4a93fad69fccf7ac01745fa5",
+      "source_sha256": "cae7e3815cff96782ceae0ce8032f48683d09ed01a7965c94e8d8536fa9cf094"
+    },
+    {
+      "path": "custom/legacy_npc/bai_jian_fei.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "1d0d19b77eb54675e046e6ff421849abe4882c63e1d6efb2ab74479fd5cb40e9",
+      "source_sha256": "d08e80ecd6b351c59bac3421a5d860ec736f1e88b1e1d12d8c93c569f159cf27"
+    },
+    {
+      "path": "custom/legacy_npc/black_hell_agent.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "7c2620c66ae2255998016088dc0b9bc7587c9bb7430321aa32f100432a06a14a",
+      "source_sha256": "6e32ac09c426ec7c5b88d3c625620787f74c156d070c5b74fa8dcac78a964464"
+    },
+    {
+      "path": "custom/legacy_npc/chin_chao_tian.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "acddd9201440b238d04e0305faac37e0367ca000a5866a459dcb57c0ad5ee556",
+      "source_sha256": "972f884c20598b2392c6516405d4c2c5b05a58a5e5c73d2096d0d052cf2e5093"
+    },
+    {
+      "path": "custom/legacy_npc/evil_spirit_of_storm.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "a419bf13fbed24b142ac0719d6735e44b39908b8d6d66f0c031ebf2c522d537b",
+      "source_sha256": "aa7530586f9baa767d68d04ed72b15c0bfef3880c37360367d4b94707e8de0e0"
+    },
+    {
+      "path": "custom/legacy_npc/jia_qiu_yu.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "9589fc14584c2a758c241b2df486ddca8074afefe40ed7702081d5926351f05d",
+      "source_sha256": "67fe01df797a86cf3546df6fd351e63b20de43cdc23e84c541574edb3c9c9dbd"
+    },
+    {
+      "path": "custom/legacy_npc/jing_yu_tao.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "41da88501dbce00a9b74f4ab8fb5843ac0b5bda2936f8ac7df95befe0921ac99",
+      "source_sha256": "636bcb4639bf2d31988aabfe68f4d180cfb35f838ce50c62f6cf36e368cf4605"
+    },
+    {
+      "path": "custom/legacy_npc/lee_fong_chen.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "8b813fca717b8faa71fe9c1c74bcc593832ad9c6ff57fc7dca1a598d4445dd62",
+      "source_sha256": "2ec89043ae5c1e5b751e5ae0c1d3dc58f1851ea419635be6804f8f606f136be2"
+    },
+    {
+      "path": "custom/legacy_npc/lee_fong_hwa.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "983a0925275ae05bbb1f104229d4ce5375667afbb98bc5fb2d8655d43daac22f",
+      "source_sha256": "6aed90dc5fa6d6e78f5fb6a3cfd0772ea3b4f017f235da025afd97866813cac1"
+    },
+    {
+      "path": "custom/legacy_npc/lee_hon_yun.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "a749a0118fa83cd9f2c62bc051055359d3b89b06febb13c43049ea7845431a2d",
+      "source_sha256": "34081dbb3c88f9f60cd62a28d0c8014bf5fa066e1118ae54a6ab396df7fda77b"
+    },
+    {
+      "path": "custom/legacy_npc/leng_yin_yue.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "7d4203457aed16f27478e392d4d1ecc35a59fe3d6a90f46bef0d02acba89ab29",
+      "source_sha256": "a6f6f6ec2b1c2e9651afa0314eca55179bdf45f698667960f9ca76d4621cab16"
+    },
+    {
+      "path": "custom/legacy_npc/ling_yue_heng.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "6cb5e054eaec51cd3d5f1d15a9e99caed72136ad67f96be0cc20f1681cdb8417",
+      "source_sha256": "ca0b4dba7b9f30b35a84b826cc29744cb75c29caaabea78bd21c294186875939"
+    },
+    {
+      "path": "custom/legacy_npc/ling_yun_yu.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "e0061157ff45aa202a62bee570e91270470366c602aed6d47255e0f2f12466a0",
+      "source_sha256": "9cb8f35c313e198054521bc1b0f20f9e6f78a6adf662a6e54426e46d8f827253"
+    },
+    {
+      "path": "custom/legacy_npc/liu_feng.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "710467694a5f7057aba0979d22fc09cfa59cca607ab1222e25d00151331686ca",
+      "source_sha256": "7d7d83b59ad783038b8111d1d0151729852cbdb8211c7ed4f487b35a307ad8f4"
+    },
+    {
+      "path": "custom/legacy_npc/liu_shang_min.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "1520e76c7b2d5caecfdb7e00ede77df7a085100731a3386cdc8d97dc3fb60552",
+      "source_sha256": "91d50cab032a00259cd36c341a37c985a9607dc3415e233ca89bf856517f6bcd"
+    },
+    {
+      "path": "custom/legacy_npc/liuh_hui_xin.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "549cb63617c4782e31af3b12bcd9dcf25a8401f2e3ed657e153d7810a69703b1",
+      "source_sha256": "1dc37a24cfc6bcb6808b6cd51b3044a4e0fd703b6021b3d781ba6e697050d57d"
+    },
+    {
+      "path": "custom/legacy_npc/liuh_xin_yu.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "6704bfb7da44bcb88a4000a0bc076e7f91b33ffcd82683d6535f1b752702eb90",
+      "source_sha256": "7bfddf5b97d13c904be9653d93949f2cd0e03c55c2ff7c53813f8c93e18b3006"
+    },
+    {
+      "path": "custom/legacy_npc/ming_ling_zi.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "d6755f5389e5cf29e1f07d0400913e7902e6b294baa6b11ae66ee1d6e69cf389",
+      "source_sha256": "ab6ced7065f8537d5cff4cc8ac1140b9d289296110a00bc28bc9d21580408005"
+    },
+    {
+      "path": "custom/legacy_npc/ou_yan_wu_ji.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "bd4215fa88e8e28291542815148a9f156340ce213de4886f26c6a0be42684414",
+      "source_sha256": "4f12c13324478a28f302ffaa0ad5e7487881dc29b4300fb65c7dd51edc9015d6"
+    },
+    {
+      "path": "custom/legacy_npc/ren_xiao_xiao.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "7a0385ee193a43187d67aa13a9441e3df7cc5aca23bf76cd65ce0a6c4876eab1",
+      "source_sha256": "d347c665b7e2a22262a06460ce2444fa10e4429db6a6ad0245073eefba1af95a"
+    },
+    {
+      "path": "custom/legacy_npc/shao_chu_san.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "68bc03e40ae0898607c1dd4b3b3e197bb56baf499ac6b39fd6f17e4f17c1030d",
+      "source_sha256": "b71d400f8f0f524aa2d5722a27a27a50de8b8c67568691f64f759f157415b082"
+    },
+    {
+      "path": "custom/legacy_npc/si_ma_cheng_du.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "c09703cc1388d802f7fed0dae155db36e107a6634c98f6bb111e49494d7d3d8d",
+      "source_sha256": "3bdff09f3903f8fbc21c061f52c4ca9d803bb7dbcf29ac92a3a24a26dfb18585"
+    },
+    {
+      "path": "custom/legacy_npc/tiger_trainer.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "c07ac27eb2fca5d783266162d89e99c60fbcdc31efa176e15378560460608ab6",
+      "source_sha256": "dbb356156825b46a8b3efb75beacd67980b3439282c3c0f6182208cf85360e70"
+    },
+    {
+      "path": "custom/legacy_npc/xiao_li_ying.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "5c77bb92796c485d4918a4ff06ce8a846d1a9965a07713c2914c7bd4fd2569b1",
+      "source_sha256": "5da51091f43fbe4c1b167cd9244f0594a7c854e62c6606e50ea5ade614a8ca0f"
+    },
+    {
+      "path": "custom/legacy_npc/xiao_yin.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "5c71c9102216ee2736065f2d081aa6b46c69ca39167a4b4d5d290b32ad415f29",
+      "source_sha256": "4047837db14e89c8890caa1f36275a82aa5c919db850c41be6faf4101b9c0d2e"
+    },
+    {
+      "path": "custom/legacy_npc/xie_qing_xiang.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "c1cea4f364b9c073354f5ffe22d94ee2a0eeacf8de19ca70fbe4f4166da45d23",
+      "source_sha256": "849a70cab951800907aa348e14577148eb2483125ccbde89bb688867ef844905"
+    },
+    {
+      "path": "custom/legacy_npc/xu_xiao_e.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "c5d9b76f5a9a6e7679948e70ea408e4f15b6e2a5ae65f202221ec642274dfe26",
+      "source_sha256": "383324dfa32747add1e382ae66574ab82a960f84beae8297fcc60d7e20269fdd"
+    },
+    {
+      "path": "custom/legacy_npc/yan_kuang_phon.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "f105d641e86e0ee030461ab4dfe6d6c49dd1c2ea96caf12ebecd5ef7580fc4bc",
+      "source_sha256": "a9f8a002f7ec539790ba135f97163ea2c35be5ab754fb331f2bb31b39936061d"
+    },
+    {
+      "path": "custom/legacy_npc/yan_she.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "82601bce4c1adf8921d05b05fda325380cc830b235894b61f45e417eeb8c26f5",
+      "source_sha256": "7b30ebb433ecf7690a295e86b84707b84c2a746fe92cf44a8e3c5cefa79ec429"
+    },
+    {
+      "path": "custom/legacy_npc/zhang_jun_ren.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "05db0f61cdb986d0a0e5ade283c0447e75afcf2cffc1648bc5571e8d9423b24d",
+      "source_sha256": "1351e53103e4f16dbcf62566283d113c665e66c183fd95d6dfda84c904300d8d"
+    },
+    {
+      "path": "custom/legacy_npc/zhang_xiao_qian.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "c9a9937ac881ea6649b410f514a5af870c07155c7b6f7c12effcf64e44dd871b",
+      "source_sha256": "c622a8c465c19db00f254801e489f0394433baa7382de21ff790066da51e073f"
+    },
+    {
+      "path": "custom/legacy_npc/zhang_yun.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "e46c99c89c7bdf2939088ba182935493f33cecc6c4c4a2f33c49458769b9e1b7",
+      "source_sha256": "e05acf1ff4036251024295703af410a1f86a22bc17847198b6c51e9aa3533bd2"
+    },
+    {
+      "path": "custom/legacy_npc/zhao_xiao_jiu.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "c945ae5f63579c3010e298eb3247c61d6e2426eeec2b5fefa95a7975ef33f331",
+      "source_sha256": "191e5cecfdcfe5152636a0b2965890117284938d8622191dd76d059b2a67d2c6"
+    },
+    {
+      "path": "custom/legacy_npc/zhong_chu.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "50923066045ef262df9f2069a868995a9f5c49b85c23e7680d5a45f299484bd7",
+      "source_sha256": "5a8d71d38dc1d23af237b2bb29c80de832fd9f6c897ae42878b446843a6e41d1"
+    },
+    {
+      "path": "custom/legacy_npc/zhong_hao.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "380cff1dd19d57d530dc26c44b630a1edd87ee0b793c14a28418a70031f9b9a9",
+      "source_sha256": "80767c1488df9c9a9e3bc0996ac47f2123c5ad84e297ec9d1e8aeee6ecc70f10"
+    },
+    {
+      "path": "custom/weapon/axe/hell_twibil.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "1964ce93d05056d5f1ea22cf78fe4aa6c26ed0ccee4bc3ff7c91851631fa8ea1",
+      "source_sha256": "b4057925b5aca42b2aeee963e2226760c7ed3b305239f753e7e48cbea584bac6"
+    },
+    {
+      "path": "custom/weapon/blade/black_kris.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "655ae8165da2873d513f7203d7083be63f1951fca4dc593f8073129579f1ca10",
+      "source_sha256": "b51b78a9cb518bd73f7c71bc65b2608062f7c8d26e2d74e7785422c9e69203d0"
+    },
+    {
+      "path": "custom/weapon/blade/butterfly_kris.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "9a812c4ae95be04fadbd794a4179454204b6bb64170659ec28e41100e1bdb6ad",
+      "source_sha256": "75314ba2687ffcaf2cfdaad72da3e3c5988f80ce5a05e90fba6397c521672dac"
+    },
+    {
+      "path": "custom/weapon/blade/fire_gods_wings.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "a35cac1ca04549d97cc3a0b1d3c3bbfbdec007f3eb4558e1b1416c83d2b9bf12",
+      "source_sha256": "cd5e726b19ca17be3b440dd26b8605fb64923abe4a4f5740ed7691937cf73cec"
+    },
+    {
+      "path": "custom/weapon/blade/flame_weapon.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "85ea32d1163bb63ad54a7e99ef9d6ce955b9baf839c88467fea702af9d8d9454",
+      "source_sha256": "894a694b7e34b904f3b6fcfca97c027361523300b026e0515c3eb813e8fa21e8"
+    },
+    {
+      "path": "custom/weapon/blade/flame_weapon_forged.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "51a1cdadfcaa5282113bf4f70b8417a954f1d2cf93a062f2ff3f87ca255fae30",
+      "source_sha256": "d73a4aafe42c3ba0a34e0714395c39c01cc7b64b9dac1deca05e26cb4696e1b2"
+    },
+    {
+      "path": "custom/weapon/blade/grin_weapon.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "6aba5a502c301ece99f7a0d8d2c426dedcb001ca3592746160c10e77bcfc390d",
+      "source_sha256": "97601aec0f774eff911cde878258fc839e946db8693b15869206535191590683"
+    },
+    {
+      "path": "custom/weapon/blunt/black_iron_hammer.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "20bbdd9ba5575d7e1b79e0e8fa11a56ce2f40aebf000dfbe38ff7d0cb9778555",
+      "source_sha256": "9a4f3f1b87b363c2aeb1a0118dd2c6c7431c1d3a086e6388476280d5d5775deb"
+    },
+    {
+      "path": "custom/weapon/blunt/crasher_maul.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "534626a4ab8460a72f5906238751cac48d3da8c9bf23e3c7265aad2b34943b10",
+      "source_sha256": "4afa75803843485e741d50be1977d079545e36cc73ccab3f76f80209a5dd21ac"
+    },
+    {
+      "path": "custom/weapon/blunt/jade_rod.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "c88ed678225ec0b1e699e017da6914f40401ef048747ab1441b30324632ffe10",
+      "source_sha256": "bd557ddc6ae4646e13fce2042bfb16ac938c1a69526a009ee1c5f28940ade86e"
+    },
+    {
+      "path": "custom/weapon/blunt/skull_heart.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "f354d03caf6361f58bce4dfd81eaa3334d8d151819c38a8346a65e37319e9c3c",
+      "source_sha256": "3f8aa05a2bdeec3f586b00b27a781883a19db3b174c4276cf7e8dc9b9191188c"
+    },
+    {
+      "path": "custom/weapon/blunt/sledge_hammer.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "41d1a15c960e2df9c62ad02d77ed5308e96d906458845a1a5f8cfece0be01cce",
+      "source_sha256": "abe86f04123e009da19bb7fef39ee37d7034ccb1e94c207cb4fa9f49c7a7f012"
+    },
+    {
+      "path": "custom/weapon/blunt/thunder_gods_anger.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "dc11187fa9bc0890502ea5f5ec6222b188395c2308ea8b504cb4302c982e1a7f",
+      "source_sha256": "7e00e42479d655152214b4db845e7e30d6b2d4dead5644a9d409ef52a44c3e7f"
+    },
+    {
+      "path": "custom/weapon/blunt/wolf_hammer.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "63c7b0e4ef80767bcf41d3417beee3aef41a37d2df253b1649f5c3face8da833",
+      "source_sha256": "29dca8997d318002ee64a82c7a0f556cb3a581b7cd8fc6b8abe384d755aab6f9"
+    },
+    {
+      "path": "custom/weapon/dagger/dire_spike.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "6b0f4b0c8a7089d351f56abfc0ece06c557bfb5f7906de3902c230e8146324b5",
+      "source_sha256": "9116aa99b2c25d85452e6c348a2e8731a398fa236ab2a320a916536aaecf396e"
+    },
+    {
+      "path": "custom/weapon/dagger/fire_dragon_tooth.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "6bb103a44f97148bbaba86bd4450262606f28b67b9bd4caecc44af57eb6dabf7",
+      "source_sha256": "63fa4282997bb42758abdd99f0be627e99a4108272e15445e0836d93bede702b"
+    },
+    {
+      "path": "custom/weapon/pike/golden_beast_lance.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "132c28a32ba6759557b868915b8a7f9733f7a9d62252fb879558128f41cef98e",
+      "source_sha256": "0b3ffa12c4a326cddb17b11ab835ec572da2da2a6f807918db21f2d8592ea517"
+    },
+    {
+      "path": "custom/weapon/pike/huge_halberd.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "8eb473f381f3dcfa7a1395282ffd4c186ac71a06be4da6ef61df70a9ce05fc30",
+      "source_sha256": "3b5d8dae326b7481c02af20931ade8c64f5ab737f483a4e317c05c1e7e96a42c"
+    },
+    {
+      "path": "custom/weapon/pike/hydra_lance.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "b1bb80f8f5dbcfa7a216169a7211f74b3d1c00c6a0eebe629b5dcf80ca67bc97",
+      "source_sha256": "6b23d9773d4ca20454bc1a9e864e64c4f8646fb2fadfd167fefd8ccfd1a6d068"
+    },
+    {
+      "path": "custom/weapon/pike/iron_fork.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "c85e60ed1f1bc8dff505a1606788e4bcccc9c028906430bc953cfdc42802a05f",
+      "source_sha256": "1b49b5b2d5aeb34ed41c3b2b35f848fee60bffc00838c1afa24cb4ab8397ca20"
+    },
+    {
+      "path": "custom/weapon/pike/steel_short_spear.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "f7bd5c53362b917662ba77144d90d1d77fe87d218ed06231c07812c2a8726f11",
+      "source_sha256": "1501143a9837b4519a37c4dd9032367950513763976274c3b6755d2a251eefde"
+    },
+    {
+      "path": "custom/weapon/pike/war_lance.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "e53e5e833d99a0d0716ed1b6d00f424e974b58de69381b024173fe244febf6c4",
+      "source_sha256": "bbfd4a450ec621f7aeeb853d966f4beb60b9d8d5865c24da759ad3068c751da3"
+    },
+    {
+      "path": "custom/weapon/pike/wraith_of_warlord.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "fc0a0f7ef8fafd33dd0a7616b8494b8ead25ab070590d8db6c9b89f26dd42d2b",
+      "source_sha256": "50ae2a6df2cb8ce93afb7454e6a059afb551ccfd8d0e75f1cc0e65456ba8e11a"
+    },
+    {
+      "path": "custom/weapon/staff/black_spark.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "aae27f2a8c12b6eeb9754a3a6d24a97b35cff9da39d872526e99f2af00a02cb5",
+      "source_sha256": "4f1cdcc87dd02bd560dca843d5c7afbeb2fd1dbf186a6060fb49284c353bec36"
+    },
+    {
+      "path": "custom/weapon/staff/celestial_bull_cane.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "085ada884bdecd3c306d37ed33baa3397ff2ed628c41da6a03af984d01968f67",
+      "source_sha256": "b17caf9096eb17b029cf056913be1355ce1f5c453669fd357cfae149715fb996"
+    },
+    {
+      "path": "custom/weapon/staff/dragon_head_cane.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "4f88f88350f76f013798d473f632bd33b51fa5a164a1c3884caa6a3f550ccb20",
+      "source_sha256": "9198f11f6eb3090cabc0db5f203b09df97c1f529dd0723a08152bfed8f2cbeb1"
+    },
+    {
+      "path": "custom/weapon/staff/flower_cane.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "f30eb4b2a506da571640ff56f2f539a464fde209de40fe0ce58d1c3e36d5746b",
+      "source_sha256": "d0a498bfa50d6e2be49629a4338e790921eb1f18035c2e3e1af60e2f42eda77c"
+    },
+    {
+      "path": "custom/weapon/staff/golden_dragon_cane.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "f216b9a5a2ef838e1176d3a06eecc1db4099b77cab65e09cd8abeea015f2787f",
+      "source_sha256": "a5c49a31649aabe55303cd0bc2c940c17501e2344d4c524d6db7f9883b31d9be"
+    },
+    {
+      "path": "custom/weapon/staff/incantation_umbrella.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "65bd6d19951f1805954ee7bd375cb44377e3c0a29243e93313c1296b5127b390",
+      "source_sha256": "0401899ddb4b42abfef8a6105beed9bf6e3aa1904ca4a5f11edef05053c270d5"
+    },
+    {
+      "path": "custom/weapon/staff/rainlords_tooth.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "029565c2207ed5a508fbfc7fe78402fad7f3736fc44be8bfd27b5686673972ef",
+      "source_sha256": "fd5b56087572b4497c3986a078b6252b08cddab3ac157dc7fef0e295fb198da0"
+    },
+    {
+      "path": "custom/weapon/staff/rainlords_tooth_awakened.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "4f2dce6aad2baead02ff38f7a84607a94a988b89283a15c02f8ebb836c129eed",
+      "source_sha256": "5e7f13218095b778b072aec536ead5002322844b70ec3a3fb7d68315899720d7"
+    },
+    {
+      "path": "custom/weapon/staff/rainlords_tooth_invoke.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "5079f1c9d945c93480b65378033407d6a68f3153a0cdc7518fbe18d6ba2b821c",
+      "source_sha256": "e6b299d748aa25b0e6239d668ac0924991077bd600371e1f3104ae226c071295"
+    },
+    {
+      "path": "custom/weapon/sword/black_shortsword.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "bb6be46e1070ad93aa4dc9445090b94d818c89ebb59d64772665d5776fdb68a0",
+      "source_sha256": "8bde568be352125187190b97f09e7d29a6248a87e019b8e0460b07d49cfb5dff"
+    },
+    {
+      "path": "custom/weapon/sword/storm_lords_feather.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "f96163dc03f763cb24cb3a72bb8dad8a474528e5264760cf418dbf60ace58141",
+      "source_sha256": "ec00b4db7e22dc1ae67e3e1b07a6a8eb849322768b0fddf8b30941c143841b02"
+    },
+    {
+      "path": "custom/weapon/whip/fishing_stick.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "ab1596c4d7719d4174f0013c92e40973d86104c1e47392af96a1d354159f4514",
+      "source_sha256": "0c5c8567d2838b985369cec07168459c5519e8bb6eb55415cd459bcd1d4656bc"
+    },
+    {
+      "path": "custom/zhenwu/obj/great_axe_of_mighty.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "7d462a519883bacfb4edb2cf8a5e843b1529edeeeab34c64856c919b2341885f",
+      "source_sha256": "bb0dde8469e6c53cc79759e24c82e0a33863493bcb71d30ac0a45e070d9c2a99"
+    },
+    {
+      "path": "d/baihua/npc/dou_foo.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "5a73db9e4a27ce40f4543e97fd1f4dafaf86b020605a8074bd3cb0ca58af2335",
+      "source_sha256": "74d6cdab61eba50f8e6215762a9d838210dd175963f79dfff33314bda1db98d5"
+    },
+    {
+      "path": "d/baihua/npc/innkeeper.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "dfaf9a266551ea3148c3d00268b48dd15107b0c2d895888b4a6802d7e0152d96",
+      "source_sha256": "ca7debc2b1e7957990c80fbca1e28f74a18a8c647b3cf627d86d128a2b5eca2b"
+    },
+    {
+      "path": "d/baihua/npc/obj/ling_tzi.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "eba450c24576c13ca9011a4c40ba422f28e90b18f492c9e797953014bd41fa68",
+      "source_sha256": "53a2fb9518a29b8015bcc3ceccd47732526ccfe32a347446bbe1148d7d9718c5"
+    },
+    {
+      "path": "d/baihua/npc/obj/rainbow_ribbon.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "ebbecefbbd9adc2b048015546e0623973b62da8f3026f70fd9f6b2be44db8894",
+      "source_sha256": "150fb58e6c80a78ec9eefeb7388eb02c6ba4d6f037652fa2790ec615c2078092"
+    },
+    {
+      "path": "d/baihua/npc/obj/ringmail.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "58c5d2087df7c0ed2674fe6ff54128265842ce7f7dac00438563a10adebe2914",
+      "source_sha256": "651c61a51574eb16d2e022269db0eeee4cc8fc4e7141e9f2e6332dde8bd04b62"
+    },
+    {
+      "path": "d/baihua/npc/obj/shepherd_cane.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "9d91e1318365e1dcbb192d0b65df9e50ba037c09051adff28e24379097ca05c9",
+      "source_sha256": "f2ae6983e7e32898bd7d4baf29d7daa89cb771259953951426936772481efcaf"
+    },
+    {
+      "path": "d/baihua/npc/shepherd.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "d920d348fbae5df5b8394f4adcc26130796a95a9d6bf881c8b39b6d40b55f0af",
+      "source_sha256": "f2e543177d5a3a4b9915b82ddef0ea2e5ac3a6960cf0690070fe841e723a6aea"
+    },
+    {
+      "path": "d/baihua/npc/student.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "2567d0a98d47dfb588267f81494132dc73800ffae125d2db528f62b20a4c7404",
+      "source_sha256": "3b2975418f06937362d4475811a5ab06c8598dc0c3c905f7963970a9d12da5f6"
+    },
+    {
+      "path": "d/baobao/npc/chong_bai_hu.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "96ad3ea475c795fa5d743da693db3ff839f779192ec09d732fe93904bb722b0a",
+      "source_sha256": "fd9464f6df8f8c1d3d774dfff0211ffdd593b6c9d69cc9e85b3c42fa8519f8d1"
+    },
+    {
+      "path": "d/baobao/npc/o_yan_zhi.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "84c018877e0b8fa35bc55c7ba61d2b6f7e1a6b0ecf033db3df9ed68c0833173e",
+      "source_sha256": "e2ac2d7f244d7b55591250c05ef4ac81a89215bce9a810ceb0062b2dcae9f7ce"
+    },
+    {
+      "path": "d/baobao/npc/shi_yu.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "cba7f9d614366ab6bab7b880d084bbae440853246ce40859775f78f014198af9",
+      "source_sha256": "a8aa26c3865d2324b3da1070b19359003c7c3eff20682649cfac369614944693"
+    },
+    {
+      "path": "d/fengcheng/npc/hua_zi_yi.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "37da29593c6927ad570380cb136b84761ba4d985273cf6a40e3327f1b89e23e7",
+      "source_sha256": "b4883d952d7bdcc5da643f632b14963ac980f449b77bb8fa11f13eb124673c72"
+    },
+    {
+      "path": "d/fengcheng/npc/li_ru.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "0503c6120ad0fa01c2de871eee4984c05bf3859515b345eec6f5323f7baf8257",
+      "source_sha256": "71af6cb31307ed36e494cff1b77ab2c234c1d2633f4cc87c1097eeb3655e8fe4"
+    },
+    {
+      "path": "d/fengcheng/npc/obj/offering.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "daff160a381acdb1de384bbf296a16d1e8d9c2991cccc9d4a70644af2183809a",
+      "source_sha256": "2d647a2e9d1d8d27d7ad62d8f1e475a58fc971ceca9b9868425f9fafa9baf433"
+    },
+    {
+      "path": "d/kangping/npc/innkeeper.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "2c62d1b018f413ad0f983ec3d0c3abaab013307589dbe3b344534fc323ed5e16",
+      "source_sha256": "48e9f3657f79b084eb2280037d4963eb2e419e6ea527b12ea41786dd4817dd4f"
+    },
+    {
+      "path": "d/kangping/npc/kid.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "af630da2ab856ed0beb8f0a5b3d6f6fb43b3c87fe8f286bf03c9290f9756c450",
+      "source_sha256": "607734e075db30ac34622867ebe0388368ac3b4d416c6a176605dc758068bf45"
+    },
+    {
+      "path": "d/kangping/npc/liuh_chuen_fon.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "8c031119a5afcaba148610bf11dd912e25c8c8a9b8ec5adf253b6f94779023fe",
+      "source_sha256": "ec850e23b9d677f6de362a2426a20fb95d1d3d4c1a127281e9879e078076bc70"
+    },
+    {
+      "path": "d/kangping/npc/ou_yan_wu_ji_2.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "23ef53f5874b470716aa9d95f106755bd22142a7f9351849d1184a0381a76803",
+      "source_sha256": "28befa3dbfb4a078fe6da2e59b4e3301aa4249031e2048aab9025c1722c1a7f7"
+    },
+    {
+      "path": "d/lee/npc/bandit_chief.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "87f475ede848bf6f25bb9de08971e3489e6228f9fad4e886386d3de0612cd5f9",
+      "source_sha256": "31ce0c786c0faecdc5c2720727fa446d5f9ee730d935b4d20542b3f947ee990c"
+    },
+    {
+      "path": "d/lee/npc/bandit_fourth.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "a202c9c6f180ab5f734ea0d2cfe28f3191dade0d343b68930a23b985b5241342",
+      "source_sha256": "c2dd28cbfb29cafa769beee0345423d45d8b0f3a7a60456295c39e5a67204235"
+    },
+    {
+      "path": "d/lee/npc/bandit_second.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "ca2b89f00482ab6e4f32e93336d4de3430a3e5d2a3e7c03decb9bdcafab7dc98",
+      "source_sha256": "9e96b9846652b4dcb5f86e4258e515a7c2dfd5da81a52933defb40aaa32c1601"
+    },
+    {
+      "path": "d/lee/npc/bandit_third.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "9ba7e0c9e53d704e72c3310da4963ce63b6364e656c1926d741d5e38b56df8d4",
+      "source_sha256": "7aab37adfeadfa88ee97ec2842be61a73090a5d51bc0ba6fd1b3366505eea9aa"
+    },
+    {
+      "path": "d/lee/npc/child.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "15ea476ae68fce2c6f4c674eb28f3ac8bd22135336fc1eb1ddb318b54ed1d961",
+      "source_sha256": "ce29a2a8fafe04d13813f20713266395693dfeb116b1210945afc22c3cc83b4b"
+    },
+    {
+      "path": "d/lee/npc/du_feng_ling.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "a5cf2a033e139192bbc7723fe9f6a1d65b4de6f84fe22d9c267b872cd65a2357",
+      "source_sha256": "535b14f63cb59cf29c8eae3246d3636350c48750bdbda6e10380b5ca4c5b1851"
+    },
+    {
+      "path": "d/lee/npc/farmer.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "1c3b2eaac88638566a1fabe01a2a4005c8d21487237f637fcafb8c01643ab19e",
+      "source_sha256": "2e9748c13a2fc988bef5bb7f922c96a68e6c83f1d27f6c4d4c500c24cac826dc"
+    },
+    {
+      "path": "d/lee/npc/guard.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "2be3d4fbb47c2bb715dd0e6eecc2c9d4f92bbce5131f4f37cddfa861664d67c2",
+      "source_sha256": "fb49ee2caadd815db14b82d56c011c41f552c88a4f0acfc513adbdcf162b9982"
+    },
+    {
+      "path": "d/lee/npc/hawthorn_seller.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "d3f2150a1ec56d9c214248d950fe3b21134eac099cbc860258cf0b1477729660",
+      "source_sha256": "7ce8daeddccbaa904c4eb37f95eedb1cd8e29cd49f2c65b77be43a9785042bba"
+    },
+    {
+      "path": "d/lee/npc/herb_boy.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "2706ce7f84fc528380116839d6d3d065e5bdbca392e70cb0d7c9b6f9a45acefa",
+      "source_sha256": "f1cd482829f2d9692c8d744d5b79a0325926289ae2242dd9c7a9dae742e9544d"
+    },
+    {
+      "path": "d/lee/npc/hunter.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "e2aa27d083273920882a356e0c562004cb86da855779de10cf7a958df92eecf4",
+      "source_sha256": "716467af3e377bbd62e42f6501dd0f090a9ed1136464380a6355366e0c3194c2"
+    },
+    {
+      "path": "d/lee/npc/lee_xiao_tian.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "ddcf4b85adb4653030fa7a18cdbe3441a389997fad98efb7dcaf6e6b018375b1",
+      "source_sha256": "7c321e6cc0f876c0aeb251640e32d484e9ff69ac97b74abe8cb5e12d21a49be8"
+    },
+    {
+      "path": "d/lee/npc/lee_yen.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "6a41ba4d809908c508cc714761361577ce77a16bc5c5487e489512810d9dd8ed",
+      "source_sha256": "8e97c063f38910ce4fdea14f201d4d1ecd39792f84e6f71b71a3093a109ac0b3"
+    },
+    {
+      "path": "d/lee/npc/lee_yong.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "12fb091e78ef6689a2c249bebe7292afc8f0400e24f1f84be8270ceafc81f899",
+      "source_sha256": "850c7096247f4f6f94d505dd29e7d786c2f1de4dc66c25945fac507e3637030c"
+    },
+    {
+      "path": "d/lee/npc/lee_zhong.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "85d0a6cfb4753caa29a3824d60850a8b9ff6ce1122b825b5ee5db8c446f816e4",
+      "source_sha256": "c4efeb6d7faa3d52adcba6c255ea7d28f96d1ea4f09813839c6fda7406984dfe"
+    },
+    {
+      "path": "d/lee/npc/li_ban_xian.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "7b1ba92e908671240155872618ecca5366ad772495b6ae4921ce2e9923dbaaa7",
+      "source_sha256": "ae080045a3de357f362b8e24dc4a219e4ea0e9ab1f6ee0bfa295c266c8886834"
+    },
+    {
+      "path": "d/lee/npc/obj/heaven_dew.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "13a61f5c51e9ae95ef68d84aa34a82537d49c6cec435bc55448b72788c590aec",
+      "source_sha256": "8d20e3c5f77e78a14f8997b060ca87aa1fa1c260a14eebd4b7340a09d0b7a7e8"
+    },
+    {
+      "path": "d/lee/npc/obj/hemp_boots.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "02d903426311cd13e55105a6569e6fba1d4e8f11738285396138811cdf1b8510",
+      "source_sha256": "c4348c5ca4804783f29cdc9aa2a9f4f1065fa1b72c1af0f7c3591a6e9f092cb1"
+    },
+    {
+      "path": "d/lee/npc/obj/medicine_bottle.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "03fb0049cf83ddfaa801f8d11f8902a4c6efee498bdee981372c73ed44b9f5e0",
+      "source_sha256": "77c12895bc06a28ffea51ef8556627fcb947d6bb28d8c7e2b95634d22f8f57d2"
+    },
+    {
+      "path": "d/lee/npc/obj/tight_cloth.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "b4daead7ecf7be980d68ff40cfa2cd0e2ce160e122917e41fbb0e6e2d2ccda8d",
+      "source_sha256": "7c95330c762a7b40fd93cccdad2919b84f38e6e9ca25032bd12de57c7c27184b"
+    },
+    {
+      "path": "d/lee/npc/teacher.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "0cc144d6ab38552bce58573a9bcdf40bb9aaeb173f20c39ce0a372f2b6a9cf61",
+      "source_sha256": "e37798827f244649ee1b14857bfd07556ddb813c84d2cec80819670fc3fb7b73"
+    },
+    {
+      "path": "d/lee/npc/waiter.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "7546a150def90d11102e27a3d2fc4dfd2e03a5263d00bfe79fa40d8400de9be1",
+      "source_sha256": "9065e3160758346365bfa3c69e23303c555f488e095fe91a9c0693541c761d97"
+    },
+    {
+      "path": "d/lee/npc/woman.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "6d42b838d2e7a6ea153818256d017aa1e4ef79643cf882ede1513e4f922019f1",
+      "source_sha256": "9aecd29f2774ec04342bf18f7a20c966900bfa9b410250863a0dbd984be585fc"
+    },
+    {
+      "path": "d/lee/watermelon_n2.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "39bd2bb416a02be79caed8aa37b5cba31e59199c37b56097196c66b89cf55b63",
+      "source_sha256": "c30071a2492c7186d3c105ecceb0feaab9cf223cec4c3408bee526560bf2bf7a"
+    },
+    {
+      "path": "d/mengjia/npc/meng_jiang_hong.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "1edc69d396c7314b4760fd692e208bed9a9ca3e746cba95a753c8f20e09ba0ba",
+      "source_sha256": "da9689a972154fc0fb6ed63c6c49b85b3bc2acf480bd6f407bb3b9ea5eea1ef1"
+    },
+    {
+      "path": "d/mengjia/npc/meng_yi_rou.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "49e454a91a1a4663b181cc52793b6efcee527c7e0d211dbe6e16ec79c1aaa924",
+      "source_sha256": "76f2f98afcd54867829c6f36a867b0a6512f9e1967545a9a3d3ff4bfb5da5c1e"
+    },
+    {
+      "path": "d/mengjia/npc/meng_zhao_zhan.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "671a6c4429c69c44ce15e538e662f43fdf59b69b6e8343afcc71419d616d0542",
+      "source_sha256": "756276282299e2f1ea7422034c0cb080d12b05298a6c4da3990ba55f289dc5c1"
+    },
+    {
+      "path": "d/mengjia/npc/obj/butterfly_stiletto.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "84408e0c6fc61991380bae114babe1b0d9124cf006dd7eeb1851ff689479dcb7",
+      "source_sha256": "6ad94dd745e85c17e2a6e15582ff0e07c91e04223d44f280837ec0ccac2863d3"
+    },
+    {
+      "path": "d/npc/ghost/mountain_sprite.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "8731b0bad31220bacc45656c020cfad432da0a107cc8691cfd25be1b34d509c1",
+      "source_sha256": "3f2649098a450fd877e11c4f6bd1f031a7c53eef84888d0bb82de54ed2edbf99"
+    },
+    {
+      "path": "d/npc/ghost/tiger_thrall.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "e4bba4f24d5b8bfb375f09cc74e46459fb70576d5d9be4fe8c41cabe42b1ab7c",
+      "source_sha256": "7cc0551e56c19541fe5c6b5bf5a6fe084b4ac62b7a02bf1a53c84f89d70f878a"
+    },
+    {
+      "path": "d/npc/ghost/wandering_soul.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "67bff976616f58dc74529c230d5b60234795072a59502ea5a25cc34dfcc1ab4f",
+      "source_sha256": "93caad28127bb40565cdc2d62613a28c30c767b082ab173672bca11f77454de4"
+    },
+    {
+      "path": "d/npc/ghost/water_goblin.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "89524c940252c0a2a705965223e93173f8b87687656da07d306a186ef9e19432",
+      "source_sha256": "01874ab41cac0d942938848be79eee2c3d05b2e8d8737affd622172d959f0d6d"
+    },
+    {
+      "path": "d/npc/obj/sister_letter.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "84933463b3c6df469e9814f44f6c01495e68aaf44319799bcb7b027892f37d36",
+      "source_sha256": "81805721b196e2773905fcacea0787b0d6ab71d7810fa630e6ae04c5ce867ce6"
+    },
+    {
+      "path": "d/npc/stone_lion.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "75288c5c9de2cc11c3aabe7772c3a793a614c7d782fb96df10856939be91859e",
+      "source_sha256": "b8de7343c72e520972ac59e025c79daace65b550f27fb38058f5e0377699bc33"
+    },
+    {
+      "path": "d/oldpine/npc/lin_yuchan.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "e818bd928c94870ad54a72120a74a7f797e4bcf4c641f0a72dd7e0706fc4b468",
+      "source_sha256": "5efc34fa0925cce7bc718d4a119747724eecbaceb21c6f1c6ab7f399deacde21"
+    },
+    {
+      "path": "d/oldpine/npc/obj/wither_zenstaff.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "7cfabfcdad10fe349e58495cd4b719e56423f42bfdaebc8b07e170e38faa8e56",
+      "source_sha256": "ceb88089463d988c734b0b812cd49e9832b1506a384a759863caf73083013aa5"
+    },
+    {
+      "path": "d/oldpine/npc/xue_biao.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "4accbbe501f96cdbe3b6bed80c24b27354564efae351a027fc4a527c50bbac68",
+      "source_sha256": "3fef472e3be59b58d9e68a0d065e60645d21044c86e86e96e9991b77b1670abf"
+    },
+    {
+      "path": "d/qiaoyin/npc/cao_xuanzhi.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "e259a6b105aadc5beafd3ef9fb9f828a5ac8c4cad41655e6562101cf21272a7f",
+      "source_sha256": "3d3cd4d74f4ac8ce839e97799d17d94f10347efd30b6e5a8186289ff72cc6097"
+    },
+    {
+      "path": "d/qiaoyin/npc/doo_yeng.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "db523946e65305bb7758aff7edfe974c17fcf98cb8eb068ce189524107688b6b",
+      "source_sha256": "6223436ab041ea66c9c08bdd6ef978810cd653ac450d7963a4f7741c76d8a817"
+    },
+    {
+      "path": "d/qiaoyin/npc/hsiao_bi_chen.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "b14fb0ffd6a15108aab319bde24914ec080c7ba46b120f3ed99aaeccba6aba7d",
+      "source_sha256": "b3d39f9aa37c7cf61bbb1d5334a0092f56e2804da08dc3d56c696447ddf2c5de"
+    },
+    {
+      "path": "d/qiaoyin/npc/hsiao_lang_sheng.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "17e14c2ddfb049b067bd8aebc2fcc7c9a98f685b99bb8ee34dbbdddacaaa6b41",
+      "source_sha256": "05d1f75e09c440ec0635bd76f18ea4f01f4c8c51401f9c0a32b56f7c288951cd"
+    },
+    {
+      "path": "d/qiaoyin/npc/old_ho.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "a7aff3fe4c0752213be76a7f44bfab2cb4ca3b4a680351c063d335bb98f9ac9f",
+      "source_sha256": "b2057967e19283d3d2dd83ce17100ea8901268270bcf593d97be628a5c1271ec"
+    },
+    {
+      "path": "d/qiaoyin/npc/oldman.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "17f4d2a71068e43733daa459bc2d46d88442cd94bc22f117f5e8a9c3f516dc53",
+      "source_sha256": "319e7e4ebc5fda0e8ff81b70bf11b70821e15eca7f7aa41092c4566c156d842f"
+    },
+    {
+      "path": "d/qiaoyin_east/npc/stone_stake.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "7851a2d266568315c3b4649197fd820cf251eb42e0c89158f8fdf1580457d62e",
+      "source_sha256": "2e068321e47cbeb898995d764404abe20bfe362b21ee327e2d8cad27898aa414"
+    },
+    {
+      "path": "d/qiaoyin_east/npc/tianfong.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "7d4e854959122ab769efa2312a0a6019df547a206382c60994d0627b0f294b56",
+      "source_sha256": "54f341a2f19c9aad8f7758f636baf56e0405caf5308ed80757f9713d9e864825"
+    },
+    {
+      "path": "d/shuiyue/npc/innkeeper.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "2fbac6a09b1fd1dcaa6f6b1766e9d9d0a3d53aa604b28e813f91603b7c392a51",
+      "source_sha256": "dee8bc87adccc33260265f292f6ed1f321be26dca24553d90fe0402dc615f8a6"
+    },
+    {
+      "path": "d/shuiyue/npc/old_tu.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "048ddaadb732f51700d3edbb780c0be0811f442ab576249469ffce9797b581f5",
+      "source_sha256": "81791ca4bbcf4d09c68a2a3365bb8bd9b9d18272bb84dd981faf4c781ca383b5"
+    },
+    {
+      "path": "d/shuiyue/obj/tea_pot.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "2fc38d250e2cfd91bfdb81b5f225f9b6757525a9e36c71a87427bf61272cca69",
+      "source_sha256": "1cb9bed04687a3b7fcb7efb437858e90c1f0bdc5b2fafd7e75612b82ebf2e04a"
+    },
+    {
+      "path": "d/snow/npc/fire_taoist.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "035aeed0582f18b354104252c481646aace7c12cc7df404ad5a16dd62c9aafd3",
+      "source_sha256": "eb49be2a9f7a32ece98b187f2444cceaa409bd7c2a6bea5d31db4e696bab8af6"
+    },
+    {
+      "path": "d/snow/npc/freeze_taoist.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "3312d466870df4bebd8157c9810c1666b37fb11b79b1ce76bca95bfddf09354c",
+      "source_sha256": "477ce0b560d34bf2267516139ccc7c1f64829b32b9b0e4247db6a5e03e1526b6"
+    },
+    {
+      "path": "d/snow/npc/obj/iron_hammer.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "2d87ca0fc5fc7da84ec4539b5abd5323c9967dc16b1acdc38cf13831da78fbe4",
+      "source_sha256": "108f1f716b63bc45827b0d3eb546a3d7ccaa798c561ea6fed1039f732c9ee219"
+    },
+    {
+      "path": "d/snow/npc/obj/note.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "3dcef7d676a9a50d014d3c36ed70e05410eefe512c0b165ac2d9d77392da7f91",
+      "source_sha256": "b81e6f5e4fb2e9f90d19388dc068556a6893090af56393582ae534972749112c"
+    },
+    {
+      "path": "d/snow/npc/obj/quake_hammer.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "89640a4e20bb01917cfe8070d7c1010515141a920a2293a64be0b04532bf0510",
+      "source_sha256": "bdf43f3c260312a50aad35464c6e51e67133a59d2114deeb7fa5933ea365c967"
+    },
+    {
+      "path": "d/snow/npc/storm_taoist.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "731ecb69483b804720618fb0cfc3e427dc7b242d5527cb752a73880242f06743",
+      "source_sha256": "bb71a4cbfc6bc17e4bc0b76e36f05011d8d458c6b1df830b6060b24769a5d9c1"
+    },
+    {
+      "path": "d/snow/npc/thunder_taoist.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "80c9f0231bee4075e7d5fea28397579d8b63c0f82e5daa1fe420ee3e25aaf384",
+      "source_sha256": "dfbf28653222e72798396d97652fbb73c47ab46f7388696dc904ff067ae303c3"
+    },
+    {
+      "path": "d/snowkeep/npc/blademan.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "8a7c49ee457f471b7685e0d0de38ee75a8290a22e3c5514a4644815782cbeecf",
+      "source_sha256": "3b1f1b3245e329a2fa16a74fd3916d1cccd08922a2b8b2616112856a7397d655"
+    },
+    {
+      "path": "d/snowkeep/npc/obj/change_cane.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "46d9a8aca250f0ca1892dd7a89acd212b8695bf261f6c6f3c6ae568b9629e882",
+      "source_sha256": "4ab3c01bd0ef349fbdbb605f4695e92dea7ec4d01fb503edd9d4bfece03eb41c"
+    },
+    {
+      "path": "d/swaylan/forest/npc/bandit_captain.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "853aba41714e2beb6f0c09fa87bd497de37fa5de66a818a5090f1b010378fb44",
+      "source_sha256": "c67f995747b85208e422bfdc6e3832199b50ad45a266b4d9f443d299662a5aeb"
+    },
+    {
+      "path": "d/swaylan/forest/npc/bandit_chief.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "60af376a4f08c040177ad62edcd669a0a6e0ca3e4710dbb9bb18d3bbbe94fe2d",
+      "source_sha256": "55f487de57565270f359c7a5c1bcf4dc2227c1b00b2fee0ee7395016da819ef0"
+    },
+    {
+      "path": "d/swaylan/forest/npc/bandit_general.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "048c7f8502298ca2c72ddcc75a98ef59434beeac825f83baab25e694d0b9de32",
+      "source_sha256": "3d4eca3fd2f3c06b8b84b7366b22555a357134f3f2664a29a35db19adb86b2fb"
+    },
+    {
+      "path": "d/swaylan/forest/npc/bandit_leader.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "b7fa3fbd402835447f6a8f1f4c434841dd3e425df3ea08afac939218555a83a6",
+      "source_sha256": "ce8e45085efe8165edd8da2e9fc1aa5055a385843f252441a4249228cf258f51"
+    },
+    {
+      "path": "d/swaylan/forest/npc/cooker.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "6eca8f69d3d94061af2e543909c0bc3535233950710f24c4f06f15bb2ecfd96f",
+      "source_sha256": "ecc6f78a48dc57b8e8137b05921a065cc8588fbaf8e640c63db6b7ae8f79860a"
+    },
+    {
+      "path": "d/swaylan/forest/npc/obj/bi_jade_armor.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "b52a935168ae98120f6c2305e0599b2763e1da70460de18f61518298c850ecfc",
+      "source_sha256": "60805fa651551309cb431e82728c915e3a73617f49c6e5ebb3e2ff6a01a047f9"
+    },
+    {
+      "path": "d/swaylan/lunmay/npc/obj/silver_platemail_of_frost.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "7eda6c65cb115f04be835dd84dad529d46c2af73672c53c2fadd2600878d7379",
+      "source_sha256": "fc7db91486bd76c6586d55b260e9aa14837e2e9a906b68d246eb48359820802f"
+    },
+    {
+      "path": "d/swaylan/lunmay/npc/stake.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "535489fddfa1c3d250a21e801b057437272ab21812825cd6c7d9c058422011e8",
+      "source_sha256": "27d599a9ecb2db7972b315ec35009b50dc193dba3fcd66058b1c908d9126df01"
+    },
+    {
+      "path": "d/swaylan/npc/li_zai_yan.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "500128f5af6e055d2e3e6215a3e4d846769bdf22949d4a466e5618d77cf4cf71",
+      "source_sha256": "846a1b2a0b33f202bf2f5d314b426aa497c33aadd6eed32245170c11d6235a26"
+    },
+    {
+      "path": "d/swaylan/npc/obj/chrysanthemum_wine.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "a11557e84c91a1f2752d02c6867c37db4135737cab776eb3a02cfa9dd358260c",
+      "source_sha256": "d786ed2c41fdf921818cbc19e3d53abc8148185e817e8bf09cdf26eab24104eb"
+    },
+    {
+      "path": "d/swaylan/npc/obj/white_wine.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "7c79d837431018b58563dab3469e6bf797f07b4d78c46669a9f4dea9891dbc1e",
+      "source_sha256": "df8c9d66553e8a48416136de822a5aae67e23a49921946c9fda76420f18fe676"
+    },
+    {
+      "path": "d/swaylan/npc/smith.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "7434acd3bb2dff6ecf8d372c80f69bd7afd006fe7081a7da29d4c4d4378f2ddd",
+      "source_sha256": "4635b5bb1980c888928525b3cda0cb08b16b8e92e2d7ef37740d7960cf46ab6e"
+    },
+    {
+      "path": "d/swaylan/npc/swordman.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "1d89b66f7efc365cd497a6cf2e4d4d3855d4c1426a6dad268575b4360c7e8215",
+      "source_sha256": "5856189d05ef038a4644506022279028dab738b3423427eb7836200cf1824697"
+    },
+    {
+      "path": "d/swaylan/npc/zhang_ling.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "a825ccffe8123e5bd20d05dfdfcfb4b706a8eca9b474839bfd9459e5a91ff2ce",
+      "source_sha256": "84dbffe35a69bbe4f56bc56eb7a4b15b265c7a89153f6396a57be4fc429a6d6b"
+    },
+    {
+      "path": "d/swaylan/south_gate.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "9e660f9fdeee12fa554503b8e710daace243852b2a83a511aa3b6f6242c08efd",
+      "source_sha256": "cc1baca3e3893734ca844122b2ee29d7fefbc8717b2f2cbd19306d3d083b5dee"
+    },
+    {
+      "path": "d/swaylan/temple/npc/abbot.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "fb692f9db81ad922b641fbe72b109b97ddf49a621ce95030d9d59b4f27552a6e",
+      "source_sha256": "855ae48dffd569ed3f7805cb9b4e81274236175f4ccfe94d87d4b626b41c2440"
+    },
+    {
+      "path": "d/taiyi/npc/hsuan_ching.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "0fa00096f5fee07e7ed7eb48b65f61fd3478b51ad9a79856f9c1e83f8d7271e3",
+      "source_sha256": "7a7c4dfebb4aab4617cd1a6c9dd653e3bcb7fe3762d7b3ed5cda6dac1425e9c0"
+    },
+    {
+      "path": "d/taiyi/npc/pilgrim.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "b6f95e5e0a92db0b12004a052fa4b0cfa19f93b8be9e0d1680cc48ea27f42d68",
+      "source_sha256": "945b165e65b95e29593b54a0caf4de75c322fbcb8df876c00096ac6830c92373"
+    },
+    {
+      "path": "d/taiyi/npc/shang_ching.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "d03f1cf4a7c1bd5d93b9922025936f011dd4bb61a19ccdc781195473713c385a",
+      "source_sha256": "2e0cd023c8496aae4b01c97812425885636da5f671b05b3ee7e130055745a14c"
+    },
+    {
+      "path": "d/tianshan/npc/obj/senxu.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "b816c70ca62d313d0b4795484fe96f196a657ca972dc2f46adbba4840f3be41c",
+      "source_sha256": "b091e4f39ebaf09128a904f29d71e6f72b040d2706447504b9206f0c13353e87"
+    },
+    {
+      "path": "d/wutang/npc/guo_boo.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "d20bed0f2792804adbb7ea85e4c144f0ac2d673326c9fd52af14bb86d2a20698",
+      "source_sha256": "4506aa9a5d1537d48f918936bc5b56f5291b357676b99ccb2622475027f7a485"
+    },
+    {
+      "path": "d/wutang/npc/jeweller.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "f065425dc5c5534e936ec8844d090276f469befde5c53e19215d80285c573327",
+      "source_sha256": "f3464b42aa1511d0c83c90e4a2a7cac028fc0fbf9766488a564718e44f2592fa"
+    },
+    {
+      "path": "d/wutang/npc/obj/bamboo_fishing_rod.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "f5f40385682b0b4af5dcb75cf446036b4e4dd60a91323b9c24a49bf864966a0a",
+      "source_sha256": "378550f5477d5248272799eb1e89dbac7c397ef29e5fe0d5077c96bf13a7d2bf"
+    },
+    {
+      "path": "d/wutang/npc/obj/drinkblood.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "28257f444945449fcd3ed18639679407e63662c9d3b2438e991aac30f9c8c34f",
+      "source_sha256": "3a55dce843361abe1734d028d4b0e4ec48656512f02cf643ff2d2aadeddf8189"
+    },
+    {
+      "path": "d/wutang/npc/obj/red_scarf.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "b27b3dcdd7dc668acb685afcde3e35fd51b483bed0803ba6a7a130c96df138c5",
+      "source_sha256": "10e9dad7e762ff5f8bd85258633fc6d02de2c3c450e32154ebf99683ac84bfc5"
+    },
+    {
+      "path": "d/wutang/npc/obj/short_axe_of_bloodmoon.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "3a97c509a7781676942927ccd1abf16a79554fe38621c9fb2b50ac881606c58c",
+      "source_sha256": "ed2a6801cb7b2cdb3eb9c762206f6cc3290f98b94b3522b1abc52b7a99b7a2eb"
+    },
+    {
+      "path": "d/wutang/npc/obj/silk_fishing_stick.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "f431ffddeb3c89750eefa7c562015fccb2537b8702fd2feb14d4735c3fd70033",
+      "source_sha256": "5e7b178386a57e856b1872c1f7c907cb67d21ca96bed6d925e91ad3e527b8918"
+    },
+    {
+      "path": "d/wutang/npc/old_fire.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "f651e569cced82a778651fe8db228a70aedea7308c68525b451bec296ce85628",
+      "source_sha256": "aefce0af84c3a3d3a11fd0e675cb280d93320e76902f22f699b41410d87ab227"
+    },
+    {
+      "path": "d/wutang/npc/old_woman.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "28ea315a929109595d54a8fa695ac6b119190f512fe720ba0435d7f6e93946d4",
+      "source_sha256": "9958fc6399767d53f4d9a9e505aa790627834da2dbe24d7d79af1141935b8d6d"
+    },
+    {
+      "path": "d/wutang/npc/oldman.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "e0efac3517723893b76a8bc1011d921919587ce6c9da0d376e0d6843c8e859a5",
+      "source_sha256": "1f1c4f23d58f70e5ebee4ddb03dd9445293606de11ee61101c8da979c07c4fdc"
+    },
+    {
+      "path": "d/wutang/npc/red_taoist.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "d070972180d917ffd527c7936d236a8277aba9cc36e24f139e60eef17264ee11",
+      "source_sha256": "fc109a54d5a8e9a232e4a787f1fdf6eaeacb85dd22a91ef42c641670efcfd53c"
+    },
+    {
+      "path": "d/wutang/npc/ro.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "a2fc8ed253907464484adb75da0bb19a6bc68afaec017d795ccd91f4598672bd",
+      "source_sha256": "6407635a0c73380be33ba058b3157ef7cc5c6ad7a3aa052de83074c65226f631"
+    },
+    {
+      "path": "d/wutang/npc/royalist.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "f8040e85438e46b8dd0a0fa60933f359ee0b0acf8993b182f70676eccd44b2dd",
+      "source_sha256": "b8e40b3f103e615bb3c95f608e2986c077aa770d09aa6f095c7ea008ce8496a3"
+    },
+    {
+      "path": "d/wutang/npc/seller.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "ce137efca559f514693a0637c35ddaaa5fb2d6b4824c36f50b44ffba10bc1c37",
+      "source_sha256": "a2df25b6b5cd887fb70a936f3a4958c4bf275f132f171cfcfb87acbe8ea0b192"
+    },
+    {
+      "path": "d/wutang/npc/shepherd.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "a325c0744fae38c57e2412decee179c8b4b07ff8196ebe4d2a9a3933cc4471e0",
+      "source_sha256": "36765d67ad6a3346b4a86d220edaf4f2a94bafdf134f964993993e3bd4ab2ae0"
+    },
+    {
+      "path": "d/wutang/npc/smoke_fisher.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "0dbaaa4dd45ce5a8e7252f4dd3797ca072a404ea1ccf9f7627e4bf5547b88d43",
+      "source_sha256": "50444ef9a112202add518674ccc9f5dfccb8f191a36e27ef5343233db3b7cf1d"
+    },
+    {
+      "path": "d/wutang/npc/tao.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "3dca81f17517897be4289e9fbc1b9d0475e0a5c034817931f34ae23ee6fd9399",
+      "source_sha256": "b684ee58e5453423e23555617fac7896c5bdcb4c7b4a8dde3405fac31f0230a4"
+    },
+    {
+      "path": "d/wutang/npc/white_taoist.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "cbb276a1847a02fc154f91fa5ad6d0edcf6a7e4d952a06a7407f833abb48c17a",
+      "source_sha256": "439e54fb554af706885d2393a26aa3243d6b2768390c9a3db025a731d86d4336"
+    },
+    {
+      "path": "d/wutang/npc/yaesae.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "9f65e1b0265866b17bcd72e060a8f17c44d35d4e4d25eaf1f9939017e5428336",
+      "source_sha256": "b59256fd0b9bb14423cc2e246428c9bd0f3f8e27928499d69596c63d17817454"
+    },
+    {
+      "path": "d/wutang/npc/young_gentleman.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "63d9b3008c968fc126fb80300916063700e3aa5098d50d0c70d42bf8d5f32a81",
+      "source_sha256": "329908165141732d3ec80d19171ac6faeb691d0fcbefd96c7723281beea8aeba"
+    },
+    {
+      "path": "d/wutang/npc/young_man.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "1e4d719edb505f6127e2fa5cc5741f1c00a125a24dc4b1be5dfebd09db11f7e0",
+      "source_sha256": "b5fc5023ef1adff36ecd403c8cbeb01ca7bb37f5cc56c5589b5c257439e4f37a"
+    },
+    {
+      "path": "d/wutang/obj/golden_plaque.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "5c669111ecb6048101c6be020059d8dd8b2094ec01e45448e286b3859cb7221c",
+      "source_sha256": "26f0dce78ee5ff21d6ddb40b7ee23361241b912aaabb7cac3a21ffbcb45d63ec"
+    },
+    {
+      "path": "d/ziyan/inner_hall.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "dd37c329e0e9da460d3cb527e42008fd6eb6d346ee34ff9c77872490a8380356",
+      "source_sha256": "0b52e429b82482cffa1af9b59c913f984aef581632e95a6873be603b4a43ca9b"
+    },
+    {
+      "path": "d/ziyan/npc/herbalist.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "ba971da505c0074686db44864e3b3ab227bfc38a7af6b16fe717ddbe60c7af8c",
+      "source_sha256": "dfa91ab4f0b9c3149e7a445a87a53ba910c8006a7205e65c4f6da186b97663ad"
+    },
+    {
+      "path": "d/ziyan/npc/huang.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "4a29f24dddc4a058a05892da7ffa80ae030c5a546503e53978bd0db3bc80bd11",
+      "source_sha256": "234bd54d8fb3ba05b3e5ee7bd12be1b4f0d989803e2384047ee3d95c89c27728"
+    },
+    {
+      "path": "d/ziyan/npc/obj/baijiu.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "d3a22fefad041defa54c5eee8ca7f535f154d337d07c975cbcaeb568c9679b9d",
+      "source_sha256": "0cfe4f0e5eaa32f4d5e81ae6787d0accd5cbca2e3efca5a2c37348d39e12b1bc"
+    },
+    {
+      "path": "d/ziyan/npc/obj/secret_letter.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "a5445f55c499bfa474a6c6c15abc7651c1009cab32076a5c089166d2fabb3c9d",
+      "source_sha256": "588a4c0ed1db54b69b99d6f1db9fe3507c15a9321fc94ce0c96b17243fe2922e"
+    },
+    {
+      "path": "d/ziyan/npc/obj/white_wine.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "33db213df00d568b2a64875a8eda4a22905c0607ad78f31f41fa8f34ff382f0a",
+      "source_sha256": "059403f0135d31b789e3c3addac2b8dfb66a0bed6ab19383ff6fa8b751fa6363"
+    },
+    {
+      "path": "d/ziyan/npc/zhao_hong_chun.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "b3e44f4c252cd3f130accffe18b7e19138f755ce942d1f2ca89ac0d3c913505e",
+      "source_sha256": "5036dfdb12ea5a9d42b349a38f39513f317f78c5032fc8fa5e6aeebc27bf5096"
+    },
+    {
+      "path": "daemon/misc/lee_raid_d.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "342d2b9c967811bfc6c4d838d970666ae46f3079453670a06e27bf026aac8b32",
+      "source_sha256": "1641b8b6a33f0ec9c5e6c303fe52aee7411723f3e42d594ab3866d2cfdc156a5"
+    },
+    {
+      "path": "daemon/race/headless/dance.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "6678848c4870945050b71813964ee0e3b8e9c3e3603f7c60ca86ba40dd5620b0",
+      "source_sha256": "f8ba4e9b407f07ee1748903153a1e42d33b235b8c171bcd6d3157928a3462add"
+    },
+    {
+      "path": "daemon/skill/taoism-spells.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "7dda15468d003d2d0a9d71edb1a7d7f34355eca5e841cfa91ed3ccbe0cd613e7",
+      "source_sha256": "7144b79e67dd17f2fa1053ef865f043d7bba3207af0f9f68e0a1a4291c1b5bf0"
+    },
+    {
+      "path": "daemon/skill/taoism_of_darkness.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "d8d93fdbf1136bb1fca0ccacb8aba9f61f6201c55650ef1cfb1d2f1607394b31",
+      "source_sha256": "bb25b9878f5ee77d93eac6f6046864abfb90fe406f1c14e2d104dabb5fb257fa"
+    },
+    {
+      "path": "docs/help/soldier.ber.txt",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "487f73d4dafcf98fc2c701071b3e0a9ff1c853699e03a4a35711cb1d4714c4e5",
+      "source_sha256": "0d44d2484e71189fe0c1f529635d39e03a12288d058be52bd6c20b4ad8a171ec"
+    },
+    {
+      "path": "docs/help/taoism_of_darkness.txt",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "b48c6203e04c0dd22b88a4fcda239e4bd4c7838afdd911548ac8ae7eb054e2da",
+      "source_sha256": "7cc1b46c8e8439da9ea4c0c9100a5187421de4cbc250f99b7b9a93c9b4026060"
+    },
+    {
+      "path": "docs/help/taoist.fire.txt",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "688af2102624f798fe73f42542fc9451aedf7d7db8e1e90c9ea85d44ab8135a0",
+      "source_sha256": "fcb51f621f8a7b1f1362948490dfaaa1efb12b9da8d797ba878daaa0ad68aa2b"
+    },
+    {
+      "path": "docs/help/taoist.freeze.txt",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "24785b979264f236cb67a03b651ccbb51a6fd8d7e3482de73617c9ed57cccf75",
+      "source_sha256": "3a7da8ea0f9e849bc207255f8bcdec20a1eb132ec8403428133d6af258da9697"
+    },
+    {
+      "path": "docs/help/taoist.storm.txt",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "3ec9ee2c5b34b214faf0f77006eceeef7430ad8b0a43f96229f22b1557b5ff68",
+      "source_sha256": "02454a2af93ece54d7e1fadaa32fe623194ed3c338a5e3f66f41e40ce2d3879b"
+    },
+    {
+      "path": "docs/help/taoist.thunder.txt",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "3721cc55f1e73d6739a23b72414fcc5c500cf6f1bad4b095cc8e425defa6c999",
+      "source_sha256": "32f7660b723f3d15e15eb02aad4bde41bd253172740ed71acd16d74461f8b168"
+    },
+    {
+      "path": "docs/help/topics.txt",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "f70dcaaab10a79954cb41d9b7bbd723c04166b14cbfe6a05891108f4e0f87699",
+      "source_sha256": "f7437c6e38c903715ba4e349f1306c4f02ff957f23788e1815538b56223a6b39"
+    },
+    {
+      "path": "feature/char/attack.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "bc1ca65a8bf71b61b211b927784669688ba9797d0180ee84b6fe9e7cfe4ad950",
+      "source_sha256": "2b99b93ca5b087482100ade7ba9b97f1bdbb9e2f7aaa9d3b75b881e32267d408"
+    },
+    {
+      "path": "obj/alchemist/major_heal_pill.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "6245cdeddb926e6556965eb0d8d75116b037124d79b6d692dd01980b8031bac6",
+      "source_sha256": "49394e3114e5fb1b2c12407b7b886927a2fb9f5fde0718cf1aa73de3bf89a7cc"
+    },
+    {
+      "path": "obj/alchemist/minor_heal_pill.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "176c72c9df60de15fb69ed238cb7820aedcc67f047ed1b81910b5104c25bc9f3",
+      "source_sha256": "ecc5c275942721c19a9e0cada2c45621b8914f067b4fc563fb1c849e07825dc2"
+    },
+    {
+      "path": "obj/books/anthology_of_classical_prose.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "4ad185030bd0cf800379ca427153686628a1b39d05f0a549823aea4d3366351b",
+      "source_sha256": "17a73f297f10dac0569d5d89e84f20698b6d6b246b7f0b136662730af0cef7df"
+    },
+    {
+      "path": "obj/books/book_of_afterlife.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "aa567521ea78572276368f472d1bbc6ab6d66211d9b9d3dde3a0e06a49ea100f",
+      "source_sha256": "0d7ddf90f600e1a92f2edc50351c5dcb88ebc932d1c16c791836991efbafe3e7"
+    },
+    {
+      "path": "obj/books/book_of_almsdeed_story.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "42d1ce6ff6605009e12a9d7b8aad80781911ec9f0510dd4ab3ee04b5c61c5081",
+      "source_sha256": "62d33932abe32677019bc505a7fcc933811e9a26ecb8a056d413bb846168913a"
+    },
+    {
+      "path": "obj/books/book_of_ambush.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "499a06d735bb5665b3eb9c27b3c2e5aca8e1acae9e2ddc35b264594a86eb3ef1",
+      "source_sha256": "c3cecf0d42fdb0d96bc1939c10c076992bc62948b71bad60a8177f4ffbfd4a7f"
+    },
+    {
+      "path": "obj/books/book_of_anatomy.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "2229073eb484708056c7ffcf3576dc2f485cf3d194560d5600ffd67ac43ff06d",
+      "source_sha256": "7d04c34a432e49aab82ec7de21228fe97bd7e2313330f3aec2aaf7c4fab717b5"
+    },
+    {
+      "path": "obj/books/book_of_assault.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "abc60d642aba9eb63b4f6565b8e0d1240bed97a9435fcceb130fff2731ddf99b",
+      "source_sha256": "bb247a6c23dde9b72b1f8278a22af60a09012a6224b4a33ddc4bab1c22b6bac5"
+    },
+    {
+      "path": "obj/books/book_of_buddha.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "337769bb1fc7f1c7590246c8795ea9c8c3e7237e2d3db938c17e6b578e49d879",
+      "source_sha256": "54bbf898d6e56b900404ef57ea9b035284ee9a37fca4c6c6a3f27e649c840090"
+    },
+    {
+      "path": "obj/books/book_of_buddhology.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "70fbce6a1a1073d75008ab2b607d14a7f13da913e072adbaea7f59f9e1276200",
+      "source_sha256": "4ae912664bd55d9411dfae7a985bf89308b9e9ecd0cbba4e54bea18482a67257"
+    },
+    {
+      "path": "obj/books/book_of_eight_meridians.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "ee6568156a03d86a404d186b617ac39aeecffb5b40dfb09305c564f14afb2fc8",
+      "source_sha256": "5e004a937084b2c5f2b1ef99446aec19c0da0e90d7f405874cbb1efbe86a047e"
+    },
+    {
+      "path": "obj/books/book_of_five_meridians.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "2a5ab41d093ae17f7b82b4f944159a6900fd8f2dcc3b8fa4723dfbc24c886055",
+      "source_sha256": "2196e7ac4ee69052f52f15d05611dcdcfb7d2b0441e2b9077f066eac23d12d90"
+    },
+    {
+      "path": "obj/books/book_of_herbal_meridians.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "ef48423136ba3ec3639666b6f7bc0d738e027d90dac4df37e98ff7bc71296087",
+      "source_sha256": "1d013f848668b293437dd31db2354ac0ed5103bf11604366dc3f0124ad22c75e"
+    },
+    {
+      "path": "obj/books/book_of_life.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "552d285f03ad8e215d50b5a03fada6b0706c67e6177024487fc7b4730b4dc85c",
+      "source_sha256": "d3d9d4fcc8ddb42ffef2ba122cf943db7b7d0deecff054e68be91a8cd0f601fd"
+    },
+    {
+      "path": "obj/books/book_of_mercy.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "027b293e0f8cee4a1c77fb8c11506a69655bbbf821b73d195d4a7934345914ae",
+      "source_sha256": "45f683f1e8aad20fda9e6f538eadb62eeec6056b05dfa515aa2b35eeb9578472"
+    },
+    {
+      "path": "obj/books/book_of_pulse_notes.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "5ed6b5cb51c2d9b6726c5e60bab0ff0ac81b452b6d5e128889ff6528dd05b4cb",
+      "source_sha256": "c3e96748e5348823e7286b87100d3604eba83415b67f69d974b199deb4ac7307"
+    },
+    {
+      "path": "obj/books/book_of_wordless_sutra.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "37dd4f0dba7e2aeb8fc3e208efb279831517189c1fc9d69d80a7b704917c5038",
+      "source_sha256": "9641547c79369b30c926d66c47a16daf8896436fb7a244346519541f5097300b"
+    },
+    {
+      "path": "obj/books/canon_of_true_words.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "5133f732b433e6c801a31da266a509f6197d7bca091e6012920a752a3318c110",
+      "source_sha256": "d90e2dc4a724a7d39b254ce3683eebf9649dc8c44e2017d4222b786f263c3b24"
+    },
+    {
+      "path": "obj/books/compendium_of_translations.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "16a7da572eeb2d3571ce4ce0e8cefe5350c17f2590e09eab06494c106b3f8d1f",
+      "source_sha256": "d1387255c58a5531b988a5c72d59d03a46fba9978303e780479623bae59dd792"
+    },
+    {
+      "path": "obj/books/manual_of_six_yin_and_eight_trigrams.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "9c2590d7f76028ab51dd22545f50c5e89b5e45d84dd96d0994a8f6cd7f655760",
+      "source_sha256": "fb26d839c2ece8d16451585c4566fa8adeac0103f92755fbc15e4159f765dcf1"
+    },
+    {
+      "path": "obj/books/nameless_ancient_tome.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "29c0543c8d9da9eae7b8a5c4f98a538c512936763b408f4b45742f57191cbb63",
+      "source_sha256": "0cb287a259ce00d15a23e5c62fa3c4af789efaf1c24decb5e5ec2bf6fe067cbc"
+    },
+    {
+      "path": "obj/books/simple_guide_to_words.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "8e3f6f88de52a832b0bdebc79c7d041b6c1c08d8421bac6f44650843bb7b3220",
+      "source_sha256": "1411c074ee906ab5ccf88f81739ca21b5e5fa6e220058296cfa04ac5e580243b"
+    },
+    {
+      "path": "obj/books/strange_tales_of_the_celestial_court.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "13c7250cc3c038d48ff5c032a8f8e2695d3971427e41b452bfe27927c69be3ca",
+      "source_sha256": "f7bec9c86d57912d10b441cb762babcb22667fdf39816aa71349d592b43c232a"
+    },
+    {
+      "path": "obj/books/studies_of_famous_mountains.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "519e95d2bdac5b4eed14d2d399e4bff5a1226c24f487df459d9998e4b10c4cfb",
+      "source_sha256": "98b6260a458150b2c16bace6d8e5407645a18ea469d833d02f7224a7de797a84"
+    },
+    {
+      "path": "obj/books/the_five_numbers.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "d7334c3f0776af86e401a602664080b0563069e1c0dfab5b1e1e158101995d4a",
+      "source_sha256": "c0808d73c2f89898617734bcb58ae51403b1b3cd98f3d438f5a7eb9e1efa194b"
+    },
+    {
+      "path": "obj/books/the_literary_mind_and_carving_of_dragons.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "1a6b605dcc14603239b802e6b31c200dd8250998f35835e9c5974fedeff02f73",
+      "source_sha256": "734a554890ae0e33cbb8e5ccf78c0e84176bcb244e6a9d05c8d5b024b888e607"
+    },
+    {
+      "path": "obj/books/travel_notes.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "64b688bbc6f7ed2c11d3d109faf7fbf05254ac555db6769f85da981e2930e4c0",
+      "source_sha256": "2c2aba46db4d3b2c6213920e23f8864913ab980da1c69512c2889156edb14c59"
+    },
+    {
+      "path": "obj/books/treatise_on_words.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "0f70fa8069247922f3bf58ac6e643875e069cea48906f3b6aefbb7ad7a33a17e",
+      "source_sha256": "6578d877974e80010a4ae91a35d1e55c4fe7793472608dd7f252a4446fa7364a"
+    },
+    {
+      "path": "obj/books/verses_of_the_thirteen_spirits.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "eae2a691d9f89edcb921b226fb5c35f1397283b8047e430fec5078909b736dee",
+      "source_sha256": "56d2d63ec8d0e673ef73e9f0118bfa2141c3ef2687c44fb1c493b21bfb11278d"
+    },
+    {
+      "path": "obj/books/water_dragon_canon.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "428117f0cbc4a31aa4be7fe726448ebf03d65d8edd6be3b6da0f563222f3784e",
+      "source_sha256": "82df381c5a77e1632c4e168930ba3abcacda2a3fcf33b5abc725caf6f4251001"
+    },
+    {
+      "path": "obj/books/yellow_mountain_chess_manual.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "c7f3e3bbb576004620ec93072d07a53e02e9c85bf69bd1c79dec583ab8800249",
+      "source_sha256": "06522803d8b3e6a7961bda8ff4c36db89f1f061434a24d4c7f58c5e0fc011466"
+    },
+    {
+      "path": "obj/books/yin_yang_canon.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "bc9726fb4e2c651c8de6cd1e5a21705442b2fe0badfbfb9b52c9dcfb3188d1ce",
+      "source_sha256": "48ce04e3dd6332ccc943afdaf36785c9fdf9c6dec7aba01444a002cdfafdd1e2"
+    },
+    {
+      "path": "obj/npc/garrison.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "a5da930e497cfa4fc9df5b9af0bc7d72c6091a5b3ca52a7da455c20b07b7c1a5",
+      "source_sha256": "f4ac27012ba05898f134f6c4ea32e3eff55aa02e8651a0f92cb654d29c3bba92"
     }
   ],
   "already_matching": [
@@ -1379,11 +3345,6 @@
       "sha256": "a6af59fd528ee0506b0fa0d19f86e3aa49dade5d4ad33db05076495a1a3152de"
     },
     {
-      "path": "custom/armor/cloth/sky_earth_cloth.c",
-      "status": "already-matches-ES2M",
-      "sha256": "e3977ac6bc3cd84db25338195e2c629732c1b5d126223e977768cc03079dee9c"
-    },
-    {
       "path": "custom/armor/cloth/suncat_skin.c",
       "status": "already-matches-ES2M",
       "sha256": "75ba10db2f31170f5f3c850bce564cf5cf83004684134b082ec52bcbc23db2e7"
@@ -1632,11 +3593,6 @@
       "path": "custom/armor/finger/thunder_ring.c",
       "status": "already-matches-ES2M",
       "sha256": "fa0e56b76f8e53e116a139df31c0ce9cf38d277cb17817f981cd0df2379c8a3a"
-    },
-    {
-      "path": "custom/armor/finger/topaz_symbol.c",
-      "status": "already-matches-ES2M",
-      "sha256": "81c2afaab8086e7612ab0ec57c770e89e1b6083c3d690b1ea153f82964c8432e"
     },
     {
       "path": "custom/armor/finger/woochan_ring.c",
@@ -1979,26 +3935,6 @@
       "sha256": "96585aff554e0d80b48f88aeeea1cbacd71270dda1d4f49cc1f5fbea13775536"
     },
     {
-      "path": "custom/home/npc/butler.c",
-      "status": "already-matches-ES2M",
-      "sha256": "dfc7f1407974aaee09f3d049b33286f4353da27bfdb872993a095f746afbfc89"
-    },
-    {
-      "path": "custom/home/obj/bed.c",
-      "status": "already-matches-ES2M",
-      "sha256": "f01a29c28d28eed1cb93eee856692bf6caf3914048b430e33027cfb10875f392"
-    },
-    {
-      "path": "custom/home/obj/development_board.c",
-      "status": "already-matches-ES2M",
-      "sha256": "d0211e02febb2731d035848c17b003da6819d8f8f6288a4adfb0c8ce6baeef92"
-    },
-    {
-      "path": "custom/home/obj/storage_chest.c",
-      "status": "already-matches-ES2M",
-      "sha256": "56ae1c71c9e736b998a769de479427acc359a4d1131c22323175375f85bd5265"
-    },
-    {
       "path": "custom/home/room/bedroom.c",
       "status": "already-matches-ES2M",
       "sha256": "b605863776b65db316b0e3544ed65ba6d6e40db211c4175988f96fb2b297f7ea"
@@ -2079,21 +4015,6 @@
       "sha256": "fafc4344c152542c5c0bb784ce5016cc0a11e527147fef9b7f6206087a908eb5"
     },
     {
-      "path": "custom/legacy_npc/ai_xiao_hu.c",
-      "status": "already-matches-ES2M",
-      "sha256": "e0b922b7bdc3c25838685e8f1f2458c266748e9e4a93fad69fccf7ac01745fa5"
-    },
-    {
-      "path": "custom/legacy_npc/bai_jian_fei.c",
-      "status": "already-matches-ES2M",
-      "sha256": "1d0d19b77eb54675e046e6ff421849abe4882c63e1d6efb2ab74479fd5cb40e9"
-    },
-    {
-      "path": "custom/legacy_npc/black_hell_agent.c",
-      "status": "already-matches-ES2M",
-      "sha256": "7c2620c66ae2255998016088dc0b9bc7587c9bb7430321aa32f100432a06a14a"
-    },
-    {
       "path": "custom/legacy_npc/blade_man.c",
       "status": "already-matches-ES2M",
       "sha256": "8192a25c3b7285402ebe04c630157f0e0d102cf5c3712f49b7b4fd096887aaa8"
@@ -2112,16 +4033,6 @@
       "path": "custom/legacy_npc/checker.c",
       "status": "already-matches-ES2M",
       "sha256": "8e8ba2e60b7955c23bfbdd0ca9ec2fe7f3f2ee75d4c50341e3fde90410e09485"
-    },
-    {
-      "path": "custom/legacy_npc/chin_chao_tian.c",
-      "status": "already-matches-ES2M",
-      "sha256": "acddd9201440b238d04e0305faac37e0367ca000a5866a459dcb57c0ad5ee556"
-    },
-    {
-      "path": "custom/legacy_npc/evil_spirit_of_storm.c",
-      "status": "already-matches-ES2M",
-      "sha256": "a419bf13fbed24b142ac0719d6735e44b39908b8d6d66f0c031ebf2c522d537b"
     },
     {
       "path": "custom/legacy_npc/ghost_lord.c",
@@ -2179,59 +4090,14 @@
       "sha256": "907afc4e127ea81c43bb86a6817e2c59f2492ead034d511199f5dcf23a9d5d09"
     },
     {
-      "path": "custom/legacy_npc/jia_qiu_yu.c",
-      "status": "already-matches-ES2M",
-      "sha256": "9589fc14584c2a758c241b2df486ddca8074afefe40ed7702081d5926351f05d"
-    },
-    {
-      "path": "custom/legacy_npc/jing_yu_tao.c",
-      "status": "already-matches-ES2M",
-      "sha256": "41da88501dbce00a9b74f4ab8fb5843ac0b5bda2936f8ac7df95befe0921ac99"
-    },
-    {
-      "path": "custom/legacy_npc/lee_fong_chen.c",
-      "status": "already-matches-ES2M",
-      "sha256": "8b813fca717b8faa71fe9c1c74bcc593832ad9c6ff57fc7dca1a598d4445dd62"
-    },
-    {
-      "path": "custom/legacy_npc/lee_fong_hwa.c",
-      "status": "already-matches-ES2M",
-      "sha256": "983a0925275ae05bbb1f104229d4ce5375667afbb98bc5fb2d8655d43daac22f"
-    },
-    {
-      "path": "custom/legacy_npc/lee_hon_yun.c",
-      "status": "already-matches-ES2M",
-      "sha256": "a749a0118fa83cd9f2c62bc051055359d3b89b06febb13c43049ea7845431a2d"
-    },
-    {
       "path": "custom/legacy_npc/legacy_npc.c",
       "status": "already-matches-ES2M",
       "sha256": "5e65d72fbb4f0db229b2eeefd8bbde2fb951c223170b6cf1f8c0de19dd3e88a1"
     },
     {
-      "path": "custom/legacy_npc/leng_yin_yue.c",
-      "status": "already-matches-ES2M",
-      "sha256": "7d4203457aed16f27478e392d4d1ecc35a59fe3d6a90f46bef0d02acba89ab29"
-    },
-    {
       "path": "custom/legacy_npc/lieutenant.c",
       "status": "already-matches-ES2M",
       "sha256": "73f164f7fddc70e81de04555e3193c9e2051902b71b126ebf79cc85a3537d2e7"
-    },
-    {
-      "path": "custom/legacy_npc/ling_yue_heng.c",
-      "status": "already-matches-ES2M",
-      "sha256": "6cb5e054eaec51cd3d5f1d15a9e99caed72136ad67f96be0cc20f1681cdb8417"
-    },
-    {
-      "path": "custom/legacy_npc/ling_yun_yu.c",
-      "status": "already-matches-ES2M",
-      "sha256": "e0061157ff45aa202a62bee570e91270470366c602aed6d47255e0f2f12466a0"
-    },
-    {
-      "path": "custom/legacy_npc/liu_feng.c",
-      "status": "already-matches-ES2M",
-      "sha256": "710467694a5f7057aba0979d22fc09cfa59cca607ab1222e25d00151331686ca"
     },
     {
       "path": "custom/legacy_npc/liu_kei.c",
@@ -2242,21 +4108,6 @@
       "path": "custom/legacy_npc/liu_ko.c",
       "status": "already-matches-ES2M",
       "sha256": "ab772afd88170a10a5fce415bc9b3a986f1f997b614cd987603080f3669678d6"
-    },
-    {
-      "path": "custom/legacy_npc/liu_shang_min.c",
-      "status": "already-matches-ES2M",
-      "sha256": "1520e76c7b2d5caecfdb7e00ede77df7a085100731a3386cdc8d97dc3fb60552"
-    },
-    {
-      "path": "custom/legacy_npc/liuh_hui_xin.c",
-      "status": "already-matches-ES2M",
-      "sha256": "549cb63617c4782e31af3b12bcd9dcf25a8401f2e3ed657e153d7810a69703b1"
-    },
-    {
-      "path": "custom/legacy_npc/liuh_xin_yu.c",
-      "status": "already-matches-ES2M",
-      "sha256": "6704bfb7da44bcb88a4000a0bc076e7f91b33ffcd82683d6535f1b752702eb90"
     },
     {
       "path": "custom/legacy_npc/lu_fei.c",
@@ -2289,24 +4140,9 @@
       "sha256": "70170fff03c18f1efc10dcb1ba85c44c64d68ad99aa1ef24ce10f9e5d26bbcac"
     },
     {
-      "path": "custom/legacy_npc/ming_ling_zi.c",
-      "status": "already-matches-ES2M",
-      "sha256": "d6755f5389e5cf29e1f07d0400913e7902e6b294baa6b11ae66ee1d6e69cf389"
-    },
-    {
-      "path": "custom/legacy_npc/ou_yan_wu_ji.c",
-      "status": "already-matches-ES2M",
-      "sha256": "bd4215fa88e8e28291542815148a9f156340ce213de4886f26c6a0be42684414"
-    },
-    {
       "path": "custom/legacy_npc/red_lady.c",
       "status": "already-matches-ES2M",
       "sha256": "263d5910aabc15d1ec911d30db037a896c103aee09eaa9081ead06c9ba53304a"
-    },
-    {
-      "path": "custom/legacy_npc/ren_xiao_xiao.c",
-      "status": "already-matches-ES2M",
-      "sha256": "7a0385ee193a43187d67aa13a9441e3df7cc5aca23bf76cd65ce0a6c4876eab1"
     },
     {
       "path": "custom/legacy_npc/rong_shi_guo.c",
@@ -2317,16 +4153,6 @@
       "path": "custom/legacy_npc/senkun_tez.c",
       "status": "already-matches-ES2M",
       "sha256": "651f86381363190ee39cc195c58346f0c46445e60d16cb926683121308d56eca"
-    },
-    {
-      "path": "custom/legacy_npc/shao_chu_san.c",
-      "status": "already-matches-ES2M",
-      "sha256": "68bc03e40ae0898607c1dd4b3b3e197bb56baf499ac6b39fd6f17e4f17c1030d"
-    },
-    {
-      "path": "custom/legacy_npc/si_ma_cheng_du.c",
-      "status": "already-matches-ES2M",
-      "sha256": "c09703cc1388d802f7fed0dae155db36e107a6634c98f6bb111e49494d7d3d8d"
     },
     {
       "path": "custom/legacy_npc/soldier_leader.c",
@@ -2359,11 +4185,6 @@
       "sha256": "99478ce3c16d5a24e64026d0824d142c9cf999a9cd57ef2d9f22af3562549973"
     },
     {
-      "path": "custom/legacy_npc/tiger_trainer.c",
-      "status": "already-matches-ES2M",
-      "sha256": "c07ac27eb2fca5d783266162d89e99c60fbcdc31efa176e15378560460608ab6"
-    },
-    {
       "path": "custom/legacy_npc/wang_yean.c",
       "status": "already-matches-ES2M",
       "sha256": "9c6b0a26d895818730d2e6db7aebe96b7f75681d3036c8a4fce5d7fe1396b8e4"
@@ -2374,29 +4195,9 @@
       "sha256": "338366238979ea1985f00e33bcd2cb49ce7a271235d37455bbdd328d0ff2e3b9"
     },
     {
-      "path": "custom/legacy_npc/xiao_li_ying.c",
-      "status": "already-matches-ES2M",
-      "sha256": "5c77bb92796c485d4918a4ff06ce8a846d1a9965a07713c2914c7bd4fd2569b1"
-    },
-    {
-      "path": "custom/legacy_npc/xiao_yin.c",
-      "status": "already-matches-ES2M",
-      "sha256": "5c71c9102216ee2736065f2d081aa6b46c69ca39167a4b4d5d290b32ad415f29"
-    },
-    {
-      "path": "custom/legacy_npc/xie_qing_xiang.c",
-      "status": "already-matches-ES2M",
-      "sha256": "c1cea4f364b9c073354f5ffe22d94ee2a0eeacf8de19ca70fbe4f4166da45d23"
-    },
-    {
       "path": "custom/legacy_npc/xing_long.c",
       "status": "already-matches-ES2M",
       "sha256": "4f621199d29b3a14331a1bdf5a0850f7be5bb465bd9b95da1f9191c9973b18ef"
-    },
-    {
-      "path": "custom/legacy_npc/xu_xiao_e.c",
-      "status": "already-matches-ES2M",
-      "sha256": "c5d9b76f5a9a6e7679948e70ea408e4f15b6e2a5ae65f202221ec642274dfe26"
     },
     {
       "path": "custom/legacy_npc/yaksa.c",
@@ -2407,16 +4208,6 @@
       "path": "custom/legacy_npc/yaksa_king.c",
       "status": "already-matches-ES2M",
       "sha256": "a1a37ec1cfc40e8dd520c18fe3bcf9af8fface1428a187737eb3fd8132d1bf0b"
-    },
-    {
-      "path": "custom/legacy_npc/yan_kuang_phon.c",
-      "status": "already-matches-ES2M",
-      "sha256": "f105d641e86e0ee030461ab4dfe6d6c49dd1c2ea96caf12ebecd5ef7580fc4bc"
-    },
-    {
-      "path": "custom/legacy_npc/yan_she.c",
-      "status": "already-matches-ES2M",
-      "sha256": "82601bce4c1adf8921d05b05fda325380cc830b235894b61f45e417eeb8c26f5"
     },
     {
       "path": "custom/legacy_npc/yen_hong.c",
@@ -2437,36 +4228,6 @@
       "path": "custom/legacy_npc/yu_wen.c",
       "status": "already-matches-ES2M",
       "sha256": "df5876761171d27a1b4d8ba24ca359eb79fb31f543153c46b129d6b292443de0"
-    },
-    {
-      "path": "custom/legacy_npc/zhang_jun_ren.c",
-      "status": "already-matches-ES2M",
-      "sha256": "05db0f61cdb986d0a0e5ade283c0447e75afcf2cffc1648bc5571e8d9423b24d"
-    },
-    {
-      "path": "custom/legacy_npc/zhang_xiao_qian.c",
-      "status": "already-matches-ES2M",
-      "sha256": "c9a9937ac881ea6649b410f514a5af870c07155c7b6f7c12effcf64e44dd871b"
-    },
-    {
-      "path": "custom/legacy_npc/zhang_yun.c",
-      "status": "already-matches-ES2M",
-      "sha256": "e46c99c89c7bdf2939088ba182935493f33cecc6c4c4a2f33c49458769b9e1b7"
-    },
-    {
-      "path": "custom/legacy_npc/zhao_xiao_jiu.c",
-      "status": "already-matches-ES2M",
-      "sha256": "c945ae5f63579c3010e298eb3247c61d6e2426eeec2b5fefa95a7975ef33f331"
-    },
-    {
-      "path": "custom/legacy_npc/zhong_chu.c",
-      "status": "already-matches-ES2M",
-      "sha256": "50923066045ef262df9f2069a868995a9f5c49b85c23e7680d5a45f299484bd7"
-    },
-    {
-      "path": "custom/legacy_npc/zhong_hao.c",
-      "status": "already-matches-ES2M",
-      "sha256": "380cff1dd19d57d530dc26c44b630a1edd87ee0b793c14a28418a70031f9b9a9"
     },
     {
       "path": "custom/legacy_npc/zombie_warrior.c",
@@ -2534,11 +4295,6 @@
       "sha256": "fce28e44e0bcebe08db3168fec142d6ad175f630b9214af408f30f081c1a2d0f"
     },
     {
-      "path": "custom/weapon/axe/hell_twibil.c",
-      "status": "already-matches-ES2M",
-      "sha256": "1964ce93d05056d5f1ea22cf78fe4aa6c26ed0ccee4bc3ff7c91851631fa8ea1"
-    },
-    {
       "path": "custom/weapon/axe/holy_axe.c",
       "status": "already-matches-ES2M",
       "sha256": "9dcafe45ebb84ce7517c87194c0e0a63ed679a8aec499a6dd824512af4b33f1a"
@@ -2547,11 +4303,6 @@
       "path": "custom/weapon/axe/red_axe.c",
       "status": "already-matches-ES2M",
       "sha256": "e06a8c495b232915a354a850175658810c706cfc278af7fdfff973260906d76e"
-    },
-    {
-      "path": "custom/weapon/blade/black_kris.c",
-      "status": "already-matches-ES2M",
-      "sha256": "655ae8165da2873d513f7203d7083be63f1951fca4dc593f8073129579f1ca10"
     },
     {
       "path": "custom/weapon/blade/blade_of_dragon.c",
@@ -2582,11 +4333,6 @@
       "path": "custom/weapon/blade/blue_poison_blade.c",
       "status": "already-matches-ES2M",
       "sha256": "7ef438bca45ef966c14692a2545e71c2fb75597250584ffae0f7bbb92b954485"
-    },
-    {
-      "path": "custom/weapon/blade/butterfly_kris.c",
-      "status": "already-matches-ES2M",
-      "sha256": "9a812c4ae95be04fadbd794a4179454204b6bb64170659ec28e41100e1bdb6ad"
     },
     {
       "path": "custom/weapon/blade/ceremonial_moon.c",
@@ -2629,21 +4375,6 @@
       "sha256": "d1b591866adeaa7a69b38638b249a3730e1d3fc16fbdc7bbbb4949007a160753"
     },
     {
-      "path": "custom/weapon/blade/fire_gods_wings.c",
-      "status": "already-matches-ES2M",
-      "sha256": "a35cac1ca04549d97cc3a0b1d3c3bbfbdec007f3eb4558e1b1416c83d2b9bf12"
-    },
-    {
-      "path": "custom/weapon/blade/flame_weapon.c",
-      "status": "already-matches-ES2M",
-      "sha256": "85ea32d1163bb63ad54a7e99ef9d6ce955b9baf839c88467fea702af9d8d9454"
-    },
-    {
-      "path": "custom/weapon/blade/flame_weapon_forged.c",
-      "status": "already-matches-ES2M",
-      "sha256": "51a1cdadfcaa5282113bf4f70b8417a954f1d2cf93a062f2ff3f87ca255fae30"
-    },
-    {
       "path": "custom/weapon/blade/ghost_blade.c",
       "status": "already-matches-ES2M",
       "sha256": "510a67d591890888fae5b67048514b8df875d02993462e5179cb0558cfc5afb1"
@@ -2657,11 +4388,6 @@
       "path": "custom/weapon/blade/green_blade.c",
       "status": "already-matches-ES2M",
       "sha256": "7bf4e3285c40af9ca1f63f2dcd15e8859cc24c43f520f656d0d1a40ff74ca82c"
-    },
-    {
-      "path": "custom/weapon/blade/grin_weapon.c",
-      "status": "already-matches-ES2M",
-      "sha256": "6aba5a502c301ece99f7a0d8d2c426dedcb001ca3592746160c10e77bcfc390d"
     },
     {
       "path": "custom/weapon/blade/horse_twohanded_blade.c",
@@ -2724,44 +4450,9 @@
       "sha256": "782c3edc5f5ef7417df0c5d8b2028aef115ca5baf7331cfb3c3a0a58982ee1a5"
     },
     {
-      "path": "custom/weapon/blunt/black_iron_hammer.c",
-      "status": "already-matches-ES2M",
-      "sha256": "20bbdd9ba5575d7e1b79e0e8fa11a56ce2f40aebf000dfbe38ff7d0cb9778555"
-    },
-    {
-      "path": "custom/weapon/blunt/crasher_maul.c",
-      "status": "already-matches-ES2M",
-      "sha256": "534626a4ab8460a72f5906238751cac48d3da8c9bf23e3c7265aad2b34943b10"
-    },
-    {
-      "path": "custom/weapon/blunt/jade_rod.c",
-      "status": "already-matches-ES2M",
-      "sha256": "c88ed678225ec0b1e699e017da6914f40401ef048747ab1441b30324632ffe10"
-    },
-    {
-      "path": "custom/weapon/blunt/skull_heart.c",
-      "status": "already-matches-ES2M",
-      "sha256": "f354d03caf6361f58bce4dfd81eaa3334d8d151819c38a8346a65e37319e9c3c"
-    },
-    {
-      "path": "custom/weapon/blunt/sledge_hammer.c",
-      "status": "already-matches-ES2M",
-      "sha256": "41d1a15c960e2df9c62ad02d77ed5308e96d906458845a1a5f8cfece0be01cce"
-    },
-    {
-      "path": "custom/weapon/blunt/thunder_gods_anger.c",
-      "status": "already-matches-ES2M",
-      "sha256": "dc11187fa9bc0890502ea5f5ec6222b188395c2308ea8b504cb4302c982e1a7f"
-    },
-    {
       "path": "custom/weapon/blunt/whirlwind_blunt.c",
       "status": "already-matches-ES2M",
       "sha256": "c50e4c22a007811c21f63fb99300b46d05f7045efdb4f3d314b8435342d7c4a2"
-    },
-    {
-      "path": "custom/weapon/blunt/wolf_hammer.c",
-      "status": "already-matches-ES2M",
-      "sha256": "63c7b0e4ef80767bcf41d3417beee3aef41a37d2df253b1649f5c3face8da833"
     },
     {
       "path": "custom/weapon/dagger/ancient_dagger.c",
@@ -2819,11 +4510,6 @@
       "sha256": "aaa8a9053ba83c03042b89234c2a67b585bcf081464ba3d698dbff4a27a633a5"
     },
     {
-      "path": "custom/weapon/dagger/dire_spike.c",
-      "status": "already-matches-ES2M",
-      "sha256": "6b0f4b0c8a7089d351f56abfc0ece06c557bfb5f7906de3902c230e8146324b5"
-    },
-    {
       "path": "custom/weapon/dagger/dragon_dagger.c",
       "status": "already-matches-ES2M",
       "sha256": "7d0af3147924558ac2b83bb4b911a67a60aab879b0bb40a15c8a4151cf1b4b80"
@@ -2832,11 +4518,6 @@
       "path": "custom/weapon/dagger/evil_grin_dagger.c",
       "status": "already-matches-ES2M",
       "sha256": "bc3fcdc7782fe762f7dfe6674ea67a2dbcbc83b04d568a57e5b792139b57ab5b"
-    },
-    {
-      "path": "custom/weapon/dagger/fire_dragon_tooth.c",
-      "status": "already-matches-ES2M",
-      "sha256": "6bb103a44f97148bbaba86bd4450262606f28b67b9bd4caecc44af57eb6dabf7"
     },
     {
       "path": "custom/weapon/dagger/lunmay_dagger.c",
@@ -2894,26 +4575,6 @@
       "sha256": "01897552fe3f41ccfd064ddaf1ffe99e012309542c1757efd0feeb2af2c0f81a"
     },
     {
-      "path": "custom/weapon/pike/golden_beast_lance.c",
-      "status": "already-matches-ES2M",
-      "sha256": "132c28a32ba6759557b868915b8a7f9733f7a9d62252fb879558128f41cef98e"
-    },
-    {
-      "path": "custom/weapon/pike/huge_halberd.c",
-      "status": "already-matches-ES2M",
-      "sha256": "8eb473f381f3dcfa7a1395282ffd4c186ac71a06be4da6ef61df70a9ce05fc30"
-    },
-    {
-      "path": "custom/weapon/pike/hydra_lance.c",
-      "status": "already-matches-ES2M",
-      "sha256": "b1bb80f8f5dbcfa7a216169a7211f74b3d1c00c6a0eebe629b5dcf80ca67bc97"
-    },
-    {
-      "path": "custom/weapon/pike/iron_fork.c",
-      "status": "already-matches-ES2M",
-      "sha256": "c85e60ed1f1bc8dff505a1606788e4bcccc9c028906430bc953cfdc42802a05f"
-    },
-    {
       "path": "custom/weapon/pike/iron_pike.c",
       "status": "already-matches-ES2M",
       "sha256": "a9492ce0c36385ffc5996f848fe8643430bfd1cd58488f9017ec4ef746138619"
@@ -2939,21 +4600,6 @@
       "sha256": "01cfabcbad9ad39724bb6f157fc9074699bb5390b0401dff2c9b0fdf7c6d921d"
     },
     {
-      "path": "custom/weapon/pike/steel_short_spear.c",
-      "status": "already-matches-ES2M",
-      "sha256": "f7bd5c53362b917662ba77144d90d1d77fe87d218ed06231c07812c2a8726f11"
-    },
-    {
-      "path": "custom/weapon/pike/war_lance.c",
-      "status": "already-matches-ES2M",
-      "sha256": "e53e5e833d99a0d0716ed1b6d00f424e974b58de69381b024173fe244febf6c4"
-    },
-    {
-      "path": "custom/weapon/pike/wraith_of_warlord.c",
-      "status": "already-matches-ES2M",
-      "sha256": "fc0a0f7ef8fafd33dd0a7616b8494b8ead25ab070590d8db6c9b89f26dd42d2b"
-    },
-    {
       "path": "custom/weapon/pike/yaksa_pike.c",
       "status": "already-matches-ES2M",
       "sha256": "a3efa76715377fc431323e3a4f140be18a3e6b4f3db7a6cdcc6962b16650ab14"
@@ -2964,19 +4610,9 @@
       "sha256": "e606c3eb9f6e30a1d125aef5c23cad6fca96ceb919dfa68df71ede02c372dfba"
     },
     {
-      "path": "custom/weapon/staff/black_spark.c",
-      "status": "already-matches-ES2M",
-      "sha256": "aae27f2a8c12b6eeb9754a3a6d24a97b35cff9da39d872526e99f2af00a02cb5"
-    },
-    {
       "path": "custom/weapon/staff/cane_of_spirit.c",
       "status": "already-matches-ES2M",
       "sha256": "b1965d172c2f60d3d833369bb98646848a0f7ded677a39646d7c7dad6b1e3ddc"
-    },
-    {
-      "path": "custom/weapon/staff/celestial_bull_cane.c",
-      "status": "already-matches-ES2M",
-      "sha256": "085ada884bdecd3c306d37ed33baa3397ff2ed628c41da6a03af984d01968f67"
     },
     {
       "path": "custom/weapon/staff/copper_staff.c",
@@ -2984,49 +4620,14 @@
       "sha256": "3bd7a9ae59c38707788ea604fd8d98fe5d53a7b9397d057bf0b5d9e69af52388"
     },
     {
-      "path": "custom/weapon/staff/dragon_head_cane.c",
-      "status": "already-matches-ES2M",
-      "sha256": "4f88f88350f76f013798d473f632bd33b51fa5a164a1c3884caa6a3f550ccb20"
-    },
-    {
       "path": "custom/weapon/staff/flame_staff.c",
       "status": "already-matches-ES2M",
       "sha256": "3ea38c071bada08e4a568b68ff2a2946217a31d5e99781a37d101c52bd90446a"
     },
     {
-      "path": "custom/weapon/staff/flower_cane.c",
-      "status": "already-matches-ES2M",
-      "sha256": "f30eb4b2a506da571640ff56f2f539a464fde209de40fe0ce58d1c3e36d5746b"
-    },
-    {
-      "path": "custom/weapon/staff/golden_dragon_cane.c",
-      "status": "already-matches-ES2M",
-      "sha256": "f216b9a5a2ef838e1176d3a06eecc1db4099b77cab65e09cd8abeea015f2787f"
-    },
-    {
-      "path": "custom/weapon/staff/incantation_umbrella.c",
-      "status": "already-matches-ES2M",
-      "sha256": "65bd6d19951f1805954ee7bd375cb44377e3c0a29243e93313c1296b5127b390"
-    },
-    {
       "path": "custom/weapon/staff/long_staff.c",
       "status": "already-matches-ES2M",
       "sha256": "1edf61b394e9a4c8ce6724c040ca01ade338b084145408417dfe09a6ca5ba909"
-    },
-    {
-      "path": "custom/weapon/staff/rainlords_tooth.c",
-      "status": "already-matches-ES2M",
-      "sha256": "029565c2207ed5a508fbfc7fe78402fad7f3736fc44be8bfd27b5686673972ef"
-    },
-    {
-      "path": "custom/weapon/staff/rainlords_tooth_awakened.c",
-      "status": "already-matches-ES2M",
-      "sha256": "4f2dce6aad2baead02ff38f7a84607a94a988b89283a15c02f8ebb836c129eed"
-    },
-    {
-      "path": "custom/weapon/staff/rainlords_tooth_invoke.c",
-      "status": "already-matches-ES2M",
-      "sha256": "5079f1c9d945c93480b65378033407d6a68f3153a0cdc7518fbe18d6ba2b821c"
     },
     {
       "path": "custom/weapon/staff/rune_staff.c",
@@ -3062,11 +4663,6 @@
       "path": "custom/weapon/sword/armor_dragon_sword.c",
       "status": "already-matches-ES2M",
       "sha256": "9a26e5a0109003c3a8281779c4b5acf679ce2d3247cc894b64ab6684825cf887"
-    },
-    {
-      "path": "custom/weapon/sword/black_shortsword.c",
-      "status": "already-matches-ES2M",
-      "sha256": "bb6be46e1070ad93aa4dc9445090b94d818c89ebb59d64772665d5776fdb68a0"
     },
     {
       "path": "custom/weapon/sword/broadsword.c",
@@ -3224,11 +4820,6 @@
       "sha256": "aed3acca93ba7bbf11216ea69cab60fb6036d3248423bfae9320d3ebdb1491b2"
     },
     {
-      "path": "custom/weapon/sword/storm_lords_feather.c",
-      "status": "already-matches-ES2M",
-      "sha256": "f96163dc03f763cb24cb3a72bb8dad8a474528e5264760cf418dbf60ace58141"
-    },
-    {
       "path": "custom/weapon/sword/sword_of_destiny.c",
       "status": "already-matches-ES2M",
       "sha256": "94d96990a63f27f40f79a7550f4137e94c2d061e2c2f69fc13a0c03f3cc61980"
@@ -3292,11 +4883,6 @@
       "path": "custom/weapon/whip/dragon_whip.c",
       "status": "already-matches-ES2M",
       "sha256": "8c7b0f276c29852be5ab6f5be13cb8fcb6c8bef12a6af1763cff1e37c5222dcc"
-    },
-    {
-      "path": "custom/weapon/whip/fishing_stick.c",
-      "status": "already-matches-ES2M",
-      "sha256": "ab1596c4d7719d4174f0013c92e40973d86104c1e47392af96a1d354159f4514"
     },
     {
       "path": "custom/weapon/whip/god_whip.c",
@@ -3382,11 +4968,6 @@
       "path": "custom/zhenwu/obj/fire_gauntlets.c",
       "status": "already-matches-ES2M",
       "sha256": "72b261b7f677cdbeff1c0281761084b0c25b35f553495cac645fdad4c31eab90"
-    },
-    {
-      "path": "custom/zhenwu/obj/great_axe_of_mighty.c",
-      "status": "already-matches-ES2M",
-      "sha256": "7d462a519883bacfb4edb2cf8a5e843b1529edeeeab34c64856c919b2341885f"
     },
     {
       "path": "custom/zhenwu/obj/short_pike.c",
@@ -3504,11 +5085,6 @@
       "sha256": "5994c000b0cd32d0f07ed6482e797f09f720580f71716c7727b262c8fbdc7bdd"
     },
     {
-      "path": "d/baihua/npc/dou_foo.c",
-      "status": "already-matches-ES2M",
-      "sha256": "5a73db9e4a27ce40f4543e97fd1f4dafaf86b020605a8074bd3cb0ca58af2335"
-    },
-    {
       "path": "d/baihua/npc/girl.c",
       "status": "already-matches-ES2M",
       "sha256": "d6a9c343b96046115d1b7a42ba0b9a2fc9a5d71742dddf55540173aa4a1114c6"
@@ -3517,11 +5093,6 @@
       "path": "d/baihua/npc/gong_sun_zhi.c",
       "status": "already-matches-ES2M",
       "sha256": "e1839188add1912eb4168b131548c3b933e4c419e570bda09c1b5bf9e5ce8f8b"
-    },
-    {
-      "path": "d/baihua/npc/innkeeper.c",
-      "status": "already-matches-ES2M",
-      "sha256": "dfaf9a266551ea3148c3d00268b48dd15107b0c2d895888b4a6802d7e0152d96"
     },
     {
       "path": "d/baihua/npc/kao_yeu.c",
@@ -3544,29 +5115,9 @@
       "sha256": "ee9a28a68900b20b6e9b8eabf969fca147f5223f9b7cd2e43cb6416cb60b07bd"
     },
     {
-      "path": "d/baihua/npc/obj/ling_tzi.c",
-      "status": "already-matches-ES2M",
-      "sha256": "eba450c24576c13ca9011a4c40ba422f28e90b18f492c9e797953014bd41fa68"
-    },
-    {
-      "path": "d/baihua/npc/obj/rainbow_ribbon.c",
-      "status": "already-matches-ES2M",
-      "sha256": "ebbecefbbd9adc2b048015546e0623973b62da8f3026f70fd9f6b2be44db8894"
-    },
-    {
-      "path": "d/baihua/npc/obj/ringmail.c",
-      "status": "already-matches-ES2M",
-      "sha256": "58c5d2087df7c0ed2674fe6ff54128265842ce7f7dac00438563a10adebe2914"
-    },
-    {
       "path": "d/baihua/npc/obj/shennong_dagger.c",
       "status": "already-matches-ES2M",
       "sha256": "0c01265cf1d79e3c4293dad1d209ad100bcde8f59ad34f065d2c1cf7edff7cc2"
-    },
-    {
-      "path": "d/baihua/npc/obj/shepherd_cane.c",
-      "status": "already-matches-ES2M",
-      "sha256": "9d91e1318365e1dcbb192d0b65df9e50ba037c09051adff28e24379097ca05c9"
     },
     {
       "path": "d/baihua/npc/obj/sinia_staff.c",
@@ -3587,16 +5138,6 @@
       "path": "d/baihua/npc/san.c",
       "status": "already-matches-ES2M",
       "sha256": "92e261e99d6418c26b9be3e1ba8b6fc4c4ea7d3e796f575f2405f09f2087c321"
-    },
-    {
-      "path": "d/baihua/npc/shepherd.c",
-      "status": "already-matches-ES2M",
-      "sha256": "d920d348fbae5df5b8394f4adcc26130796a95a9d6bf881c8b39b6d40b55f0af"
-    },
-    {
-      "path": "d/baihua/npc/student.c",
-      "status": "already-matches-ES2M",
-      "sha256": "2567d0a98d47dfb588267f81494132dc73800ffae125d2db528f62b20a4c7404"
     },
     {
       "path": "d/baihua/npc/traveller.c",
@@ -3699,11 +5240,6 @@
       "sha256": "1f9ca0d53dc3a6f487097d4be3a6c74a8444e49efbdcd220e6b5924cb8dbd973"
     },
     {
-      "path": "d/baobao/npc/chong_bai_hu.c",
-      "status": "already-matches-ES2M",
-      "sha256": "96ad3ea475c795fa5d743da693db3ff839f779192ec09d732fe93904bb722b0a"
-    },
-    {
       "path": "d/baobao/npc/gong_sun_wei.c",
       "status": "already-matches-ES2M",
       "sha256": "01a4f8a23d7a728aa1f35e6915578b7ae00e546ed839e410785ecccfdd764468"
@@ -3712,11 +5248,6 @@
       "path": "d/baobao/npc/ma_zhong_shen.c",
       "status": "already-matches-ES2M",
       "sha256": "3b90533a662f48338b67189c4eea1ae721f1b86cc1718560068c9045e3b69135"
-    },
-    {
-      "path": "d/baobao/npc/o_yan_zhi.c",
-      "status": "already-matches-ES2M",
-      "sha256": "84c018877e0b8fa35bc55c7ba61d2b6f7e1a6b0ecf033db3df9ed68c0833173e"
     },
     {
       "path": "d/baobao/npc/obj/angry_whip.c",
@@ -3777,11 +5308,6 @@
       "path": "d/baobao/npc/obj/tiger_plate.c",
       "status": "already-matches-ES2M",
       "sha256": "7478c3281c27068ad0b75547b6c37f6080a56739c54a9a5e4d1de7f734c3fc25"
-    },
-    {
-      "path": "d/baobao/npc/shi_yu.c",
-      "status": "already-matches-ES2M",
-      "sha256": "cba7f9d614366ab6bab7b880d084bbae440853246ce40859775f78f014198af9"
     },
     {
       "path": "d/baobao/npc/si_ma_lei.c",
@@ -3904,24 +5430,9 @@
       "sha256": "183c59e7bb15f9709a6e9d2eda3ff65f97c672f43efddc0cc4b81e28dd4e1de2"
     },
     {
-      "path": "d/fengcheng/npc/hua_zi_yi.c",
-      "status": "already-matches-ES2M",
-      "sha256": "37da29593c6927ad570380cb136b84761ba4d985273cf6a40e3327f1b89e23e7"
-    },
-    {
-      "path": "d/fengcheng/npc/li_ru.c",
-      "status": "already-matches-ES2M",
-      "sha256": "0503c6120ad0fa01c2de871eee4984c05bf3859515b345eec6f5323f7baf8257"
-    },
-    {
       "path": "d/fengcheng/npc/obj/numinous_sword.c",
       "status": "already-matches-ES2M",
       "sha256": "81addaf918c293b6cd8a1fe063bcc560fb7dd1eac5c57a70a065bd69f768ebc6"
-    },
-    {
-      "path": "d/fengcheng/npc/obj/offering.c",
-      "status": "already-matches-ES2M",
-      "sha256": "daff160a381acdb1de384bbf296a16d1e8d9c2991cccc9d4a70644af2183809a"
     },
     {
       "path": "d/fengcheng/npc/obj/purple_helmet.c",
@@ -4149,21 +5660,6 @@
       "sha256": "d38d2bdefbdf6bb82339ed09b9fd1e75ad58e6be110a2ed43044fd3d856063b9"
     },
     {
-      "path": "d/kangping/npc/innkeeper.c",
-      "status": "already-matches-ES2M",
-      "sha256": "2c62d1b018f413ad0f983ec3d0c3abaab013307589dbe3b344534fc323ed5e16"
-    },
-    {
-      "path": "d/kangping/npc/kid.c",
-      "status": "already-matches-ES2M",
-      "sha256": "af630da2ab856ed0beb8f0a5b3d6f6fb43b3c87fe8f286bf03c9290f9756c450"
-    },
-    {
-      "path": "d/kangping/npc/liuh_chuen_fon.c",
-      "status": "already-matches-ES2M",
-      "sha256": "8c031119a5afcaba148610bf11dd912e25c8c8a9b8ec5adf253b6f94779023fe"
-    },
-    {
       "path": "d/kangping/npc/obj/magic_armor.c",
       "status": "already-matches-ES2M",
       "sha256": "25a9132179b766af0f6ecf24592b198ab6966de65b876a74e834537ae0776d31"
@@ -4187,11 +5683,6 @@
       "path": "d/kangping/npc/old_taoist.c",
       "status": "already-matches-ES2M",
       "sha256": "d16032eec612be38a57033617b5d8f0c65fef4e9221711ba20af798930fd9366"
-    },
-    {
-      "path": "d/kangping/npc/ou_yan_wu_ji_2.c",
-      "status": "already-matches-ES2M",
-      "sha256": "23ef53f5874b470716aa9d95f106755bd22142a7f9351849d1184a0381a76803"
     },
     {
       "path": "d/kangping/square.c",
@@ -4289,29 +5780,9 @@
       "sha256": "d0fdac090b308065fe6d9bed4e96ee16220c2fe79ddc2ca384ad51eb7071b7ff"
     },
     {
-      "path": "d/lee/npc/bandit_chief.c",
-      "status": "already-matches-ES2M",
-      "sha256": "87f475ede848bf6f25bb9de08971e3489e6228f9fad4e886386d3de0612cd5f9"
-    },
-    {
-      "path": "d/lee/npc/bandit_fourth.c",
-      "status": "already-matches-ES2M",
-      "sha256": "a202c9c6f180ab5f734ea0d2cfe28f3191dade0d343b68930a23b985b5241342"
-    },
-    {
       "path": "d/lee/npc/bandit_scout.c",
       "status": "already-matches-ES2M",
       "sha256": "0bada6bdb0c2647b090082a27f37c0c336936896fc5773a0df1090d454576d7a"
-    },
-    {
-      "path": "d/lee/npc/bandit_second.c",
-      "status": "already-matches-ES2M",
-      "sha256": "ca2b89f00482ab6e4f32e93336d4de3430a3e5d2a3e7c03decb9bdcafab7dc98"
-    },
-    {
-      "path": "d/lee/npc/bandit_third.c",
-      "status": "already-matches-ES2M",
-      "sha256": "9ba7e0c9e53d704e72c3310da4963ce63b6364e656c1926d741d5e38b56df8d4"
     },
     {
       "path": "d/lee/npc/bandit_thug.c",
@@ -4319,74 +5790,14 @@
       "sha256": "4df10182035ad13ea76055b5e1ad212ca0fb8fc3bdf3a7b85c9a450cb8c4a2e3"
     },
     {
-      "path": "d/lee/npc/child.c",
-      "status": "already-matches-ES2M",
-      "sha256": "15ea476ae68fce2c6f4c674eb28f3ac8bd22135336fc1eb1ddb318b54ed1d961"
-    },
-    {
-      "path": "d/lee/npc/du_feng_ling.c",
-      "status": "already-matches-ES2M",
-      "sha256": "a5cf2a033e139192bbc7723fe9f6a1d65b4de6f84fe22d9c267b872cd65a2357"
-    },
-    {
-      "path": "d/lee/npc/farmer.c",
-      "status": "already-matches-ES2M",
-      "sha256": "1c3b2eaac88638566a1fabe01a2a4005c8d21487237f637fcafb8c01643ab19e"
-    },
-    {
       "path": "d/lee/npc/fierce_bandit.c",
       "status": "already-matches-ES2M",
       "sha256": "1d93eac5ba5ecbafdd9afafd1c6596c642d13650efa7b8c11e1c515efd3f1728"
     },
     {
-      "path": "d/lee/npc/guard.c",
-      "status": "already-matches-ES2M",
-      "sha256": "2be3d4fbb47c2bb715dd0e6eecc2c9d4f92bbce5131f4f37cddfa861664d67c2"
-    },
-    {
-      "path": "d/lee/npc/hawthorn_seller.c",
-      "status": "already-matches-ES2M",
-      "sha256": "d3f2150a1ec56d9c214248d950fe3b21134eac099cbc860258cf0b1477729660"
-    },
-    {
-      "path": "d/lee/npc/herb_boy.c",
-      "status": "already-matches-ES2M",
-      "sha256": "2706ce7f84fc528380116839d6d3d065e5bdbca392e70cb0d7c9b6f9a45acefa"
-    },
-    {
-      "path": "d/lee/npc/hunter.c",
-      "status": "already-matches-ES2M",
-      "sha256": "e2aa27d083273920882a356e0c562004cb86da855779de10cf7a958df92eecf4"
-    },
-    {
       "path": "d/lee/npc/lee_hsu_hsien.c",
       "status": "already-matches-ES2M",
       "sha256": "de3d6fb6521a5cb19246b3ca83b799520a1aaa99add120dd0db69ec432a71430"
-    },
-    {
-      "path": "d/lee/npc/lee_xiao_tian.c",
-      "status": "already-matches-ES2M",
-      "sha256": "ddcf4b85adb4653030fa7a18cdbe3441a389997fad98efb7dcaf6e6b018375b1"
-    },
-    {
-      "path": "d/lee/npc/lee_yen.c",
-      "status": "already-matches-ES2M",
-      "sha256": "6a41ba4d809908c508cc714761361577ce77a16bc5c5487e489512810d9dd8ed"
-    },
-    {
-      "path": "d/lee/npc/lee_yong.c",
-      "status": "already-matches-ES2M",
-      "sha256": "12fb091e78ef6689a2c249bebe7292afc8f0400e24f1f84be8270ceafc81f899"
-    },
-    {
-      "path": "d/lee/npc/lee_zhong.c",
-      "status": "already-matches-ES2M",
-      "sha256": "85d0a6cfb4753caa29a3824d60850a8b9ff6ce1122b825b5ee5db8c446f816e4"
-    },
-    {
-      "path": "d/lee/npc/li_ban_xian.c",
-      "status": "already-matches-ES2M",
-      "sha256": "7b1ba92e908671240155872618ecca5366ad772495b6ae4921ce2e9923dbaaa7"
     },
     {
       "path": "d/lee/npc/nee_cheng.c",
@@ -4449,16 +5860,6 @@
       "sha256": "c69a6a0428613e0475cce3e24c0d5b4dc354fc45ab304879408e055081b18e06"
     },
     {
-      "path": "d/lee/npc/obj/heaven_dew.c",
-      "status": "already-matches-ES2M",
-      "sha256": "13a61f5c51e9ae95ef68d84aa34a82537d49c6cec435bc55448b72788c590aec"
-    },
-    {
-      "path": "d/lee/npc/obj/hemp_boots.c",
-      "status": "already-matches-ES2M",
-      "sha256": "02d903426311cd13e55105a6569e6fba1d4e8f11738285396138811cdf1b8510"
-    },
-    {
       "path": "d/lee/npc/obj/horn_blade.c",
       "status": "already-matches-ES2M",
       "sha256": "2abe1b4bc1cafd3e9f6740b2192ded154003aafd97b4c493eb8928846bf38129"
@@ -4482,11 +5883,6 @@
       "path": "d/lee/npc/obj/leather_boots.c",
       "status": "already-matches-ES2M",
       "sha256": "8f69352a23a5c0120328d566366620331d66e7bbbe43053055a41138cec37cac"
-    },
-    {
-      "path": "d/lee/npc/obj/medicine_bottle.c",
-      "status": "already-matches-ES2M",
-      "sha256": "03fb0049cf83ddfaa801f8d11f8902a4c6efee498bdee981372c73ed44b9f5e0"
     },
     {
       "path": "d/lee/npc/obj/sheepskin_legs.c",
@@ -4514,11 +5910,6 @@
       "sha256": "8d514bfc32ee662968eff707aac73794f433ba90f4b3dfe0a504830a95a27289"
     },
     {
-      "path": "d/lee/npc/obj/tight_cloth.c",
-      "status": "already-matches-ES2M",
-      "sha256": "b4daead7ecf7be980d68ff40cfa2cd0e2ce160e122917e41fbb0e6e2d2ccda8d"
-    },
-    {
       "path": "d/lee/npc/obj/warm_jade_girdle.c",
       "status": "already-matches-ES2M",
       "sha256": "ffcfbf77c935dd26eb924965fb9c840f42a3b47210a6f04b8cdcb7ed09fadb1d"
@@ -4539,24 +5930,9 @@
       "sha256": "4fa683c3a2681f15be6115b3b89e7247a0cd66ce0ccab28bd90884daeeeb3fad"
     },
     {
-      "path": "d/lee/npc/teacher.c",
-      "status": "already-matches-ES2M",
-      "sha256": "0cc144d6ab38552bce58573a9bcdf40bb9aaeb173f20c39ce0a372f2b6a9cf61"
-    },
-    {
       "path": "d/lee/npc/traveller.c",
       "status": "already-matches-ES2M",
       "sha256": "02246d933d5f03bcdac3abe5c55666a2954909a7cb38ad1a06a1ff687e953d5e"
-    },
-    {
-      "path": "d/lee/npc/waiter.c",
-      "status": "already-matches-ES2M",
-      "sha256": "7546a150def90d11102e27a3d2fc4dfd2e03a5263d00bfe79fa40d8400de9be1"
-    },
-    {
-      "path": "d/lee/npc/woman.c",
-      "status": "already-matches-ES2M",
-      "sha256": "6d42b838d2e7a6ea153818256d017aa1e4ef79643cf882ede1513e4f922019f1"
     },
     {
       "path": "d/lee/nroad1.c",
@@ -4622,11 +5998,6 @@
       "path": "d/lee/street2.c",
       "status": "already-matches-ES2M",
       "sha256": "50ea237a82351c80be38eeb97105208098bb39f2d1a993e015e4b47dea588db5"
-    },
-    {
-      "path": "d/lee/watermelon_n2.c",
-      "status": "already-matches-ES2M",
-      "sha256": "39bd2bb416a02be79caed8aa37b5cba31e59199c37b56097196c66b89cf55b63"
     },
     {
       "path": "d/lee/watermelon_n3.c",
@@ -4724,26 +6095,6 @@
       "sha256": "d6ddc995197598bb046cbede02195cf6b7bb8b42fb1ef6633f9b4bdb7b47ffa7"
     },
     {
-      "path": "d/mengjia/npc/meng_jiang_hong.c",
-      "status": "already-matches-ES2M",
-      "sha256": "1edc69d396c7314b4760fd692e208bed9a9ca3e746cba95a753c8f20e09ba0ba"
-    },
-    {
-      "path": "d/mengjia/npc/meng_yi_rou.c",
-      "status": "already-matches-ES2M",
-      "sha256": "49e454a91a1a4663b181cc52793b6efcee527c7e0d211dbe6e16ec79c1aaa924"
-    },
-    {
-      "path": "d/mengjia/npc/meng_zhao_zhan.c",
-      "status": "already-matches-ES2M",
-      "sha256": "671a6c4429c69c44ce15e538e662f43fdf59b69b6e8343afcc71419d616d0542"
-    },
-    {
-      "path": "d/mengjia/npc/obj/butterfly_stiletto.c",
-      "status": "already-matches-ES2M",
-      "sha256": "84408e0c6fc61991380bae114babe1b0d9124cf006dd7eeb1851ff689479dcb7"
-    },
-    {
       "path": "d/mengjia/npc/obj/copper_sword.c",
       "status": "already-matches-ES2M",
       "sha256": "235eb8a369f400ccfd19f70c5c2da6cf5497c80f974c05e94d1adc952f9bbd5b"
@@ -4814,29 +6165,9 @@
       "sha256": "7f206f67bbf86392e417a1e7cc2b2c18ddfd140848254f57230c24ee1d73788a"
     },
     {
-      "path": "d/npc/ghost/mountain_sprite.c",
-      "status": "already-matches-ES2M",
-      "sha256": "8731b0bad31220bacc45656c020cfad432da0a107cc8691cfd25be1b34d509c1"
-    },
-    {
       "path": "d/npc/ghost/std_ghost.c",
       "status": "already-matches-ES2M",
       "sha256": "6481c26d8065a0a19a72c8811d7dafb3b083aae88b353fe4c1bf9f0d452e8552"
-    },
-    {
-      "path": "d/npc/ghost/tiger_thrall.c",
-      "status": "already-matches-ES2M",
-      "sha256": "e4bba4f24d5b8bfb375f09cc74e46459fb70576d5d9be4fe8c41cabe42b1ab7c"
-    },
-    {
-      "path": "d/npc/ghost/wandering_soul.c",
-      "status": "already-matches-ES2M",
-      "sha256": "67bff976616f58dc74529c230d5b60234795072a59502ea5a25cc34dfcc1ab4f"
-    },
-    {
-      "path": "d/npc/ghost/water_goblin.c",
-      "status": "already-matches-ES2M",
-      "sha256": "89524c940252c0a2a705965223e93173f8b87687656da07d306a186ef9e19432"
     },
     {
       "path": "d/npc/ghost/wronged_ghost.c",
@@ -5059,11 +6390,6 @@
       "sha256": "99ce090446856616e966f17b6a10e3b28690d80c28e1025c3b37adf099e6928d"
     },
     {
-      "path": "d/npc/obj/sister_letter.c",
-      "status": "already-matches-ES2M",
-      "sha256": "84933463b3c6df469e9814f44f6c01495e68aaf44319799bcb7b027892f37d36"
-    },
-    {
       "path": "d/npc/obj/smock.c",
       "status": "already-matches-ES2M",
       "sha256": "aa84282e77e96e78e9602cd46735a4e10a464f8c58671c30a8145fa8a1839c04"
@@ -5147,11 +6473,6 @@
       "path": "d/npc/squirrel.c",
       "status": "already-matches-ES2M",
       "sha256": "4910d8c5e3466ef4bd8d9fa2d7a6c65211a82d8aa3b870a2b9937467d4774249"
-    },
-    {
-      "path": "d/npc/stone_lion.c",
-      "status": "already-matches-ES2M",
-      "sha256": "75288c5c9de2cc11c3aabe7772c3a793a614c7d782fb96df10856939be91859e"
     },
     {
       "path": "d/npc/wild_dog.c",
@@ -5359,11 +6680,6 @@
       "sha256": "bf623731ff6881f0082abc680eaa8c3a13f1796b689564fde1ab5ffb22044113"
     },
     {
-      "path": "d/oldpine/npc/lin_yuchan.c",
-      "status": "already-matches-ES2M",
-      "sha256": "e818bd928c94870ad54a72120a74a7f797e4bcf4c641f0a72dd7e0706fc4b468"
-    },
-    {
       "path": "d/oldpine/npc/little_bear.c",
       "status": "already-matches-ES2M",
       "sha256": "3ecc016b95077abdb6254e0bd1cca28b235fc31b858cd84530b6668d29470919"
@@ -5409,11 +6725,6 @@
       "sha256": "dc8db74addaf869368b9e587e8858c70c30a62b178fe33f9bf326ad4bef4056e"
     },
     {
-      "path": "d/oldpine/npc/obj/wither_zenstaff.c",
-      "status": "already-matches-ES2M",
-      "sha256": "7cfabfcdad10fe349e58495cd4b719e56423f42bfdaebc8b07e170e38faa8e56"
-    },
-    {
       "path": "d/oldpine/npc/rat.c",
       "status": "already-matches-ES2M",
       "sha256": "10e65b82bca9740a9371db0004c3df25e3bcc8c977709a60fa2d9bbe8f9bd007"
@@ -5442,11 +6753,6 @@
       "path": "d/oldpine/npc/wolf.c",
       "status": "already-matches-ES2M",
       "sha256": "6b0ada23ad834e3810bf2782a6e08146e2953ef0ef4c4b77c16a32c498ebdcdf"
-    },
-    {
-      "path": "d/oldpine/npc/xue_biao.c",
-      "status": "already-matches-ES2M",
-      "sha256": "4accbbe501f96cdbe3b6bed80c24b27354564efae351a027fc4a527c50bbac68"
     },
     {
       "path": "d/oldpine/path0.c",
@@ -5654,11 +6960,6 @@
       "sha256": "54b0e101a6c87176a214ba6da3edb3d4efb06dc963d36c2daff56d9ef91ba907"
     },
     {
-      "path": "d/qiaoyin/npc/cao_xuanzhi.c",
-      "status": "already-matches-ES2M",
-      "sha256": "e259a6b105aadc5beafd3ef9fb9f828a5ac8c4cad41655e6562101cf21272a7f"
-    },
-    {
       "path": "d/qiaoyin/npc/chaxigol.c",
       "status": "already-matches-ES2M",
       "sha256": "5fd9589d795816336d867ab9c63138363ed5c6bd6bdacc54fbfd4bfcc03a4bc6"
@@ -5667,11 +6968,6 @@
       "path": "d/qiaoyin/npc/crone.c",
       "status": "already-matches-ES2M",
       "sha256": "81516e3e4be9b6c8f2ebd98951aa1965997e19a86c21fcce6431653b82410a95"
-    },
-    {
-      "path": "d/qiaoyin/npc/doo_yeng.c",
-      "status": "already-matches-ES2M",
-      "sha256": "db523946e65305bb7758aff7edfe974c17fcf98cb8eb068ce189524107688b6b"
     },
     {
       "path": "d/qiaoyin/npc/fortune_teller.c",
@@ -5687,16 +6983,6 @@
       "path": "d/qiaoyin/npc/han_wen_suei.c",
       "status": "already-matches-ES2M",
       "sha256": "d93004e64e415c50e9e614e85cc489ef14916c71e3fb893b71c64361a981119c"
-    },
-    {
-      "path": "d/qiaoyin/npc/hsiao_bi_chen.c",
-      "status": "already-matches-ES2M",
-      "sha256": "b14fb0ffd6a15108aab319bde24914ec080c7ba46b120f3ed99aaeccba6aba7d"
-    },
-    {
-      "path": "d/qiaoyin/npc/hsiao_lang_sheng.c",
-      "status": "already-matches-ES2M",
-      "sha256": "17e14c2ddfb049b067bd8aebc2fcc7c9a98f685b99bb8ee34dbbdddacaaa6b41"
     },
     {
       "path": "d/qiaoyin/npc/jiang_hsuren.c",
@@ -5797,16 +7083,6 @@
       "path": "d/qiaoyin/npc/obj/white_helmet.c",
       "status": "already-matches-ES2M",
       "sha256": "ea3c3d29b4fd0bf744169e67a847aac6451f2e4901cf53d7bdb689e0fc2a58db"
-    },
-    {
-      "path": "d/qiaoyin/npc/old_ho.c",
-      "status": "already-matches-ES2M",
-      "sha256": "a7aff3fe4c0752213be76a7f44bfab2cb4ca3b4a680351c063d335bb98f9ac9f"
-    },
-    {
-      "path": "d/qiaoyin/npc/oldman.c",
-      "status": "already-matches-ES2M",
-      "sha256": "17f4d2a71068e43733daa459bc2d46d88442cd94bc22f117f5e8a9c3f516dc53"
     },
     {
       "path": "d/qiaoyin/npc/smith.c",
@@ -6004,16 +7280,6 @@
       "sha256": "a9ee41cdfc72a422168abfb98fce00e3f6bf0ba0d13051b052eb7c7a8a207a62"
     },
     {
-      "path": "d/qiaoyin_east/npc/stone_stake.c",
-      "status": "already-matches-ES2M",
-      "sha256": "7851a2d266568315c3b4649197fd820cf251eb42e0c89158f8fdf1580457d62e"
-    },
-    {
-      "path": "d/qiaoyin_east/npc/tianfong.c",
-      "status": "already-matches-ES2M",
-      "sha256": "7d4e854959122ab769efa2312a0a6019df547a206382c60994d0627b0f294b56"
-    },
-    {
       "path": "d/qiaoyin_east/npc/wu_dauton.c",
       "status": "already-matches-ES2M",
       "sha256": "57b29b23a2f253f41d6061e0d9527ca5fb891460ff371a7ff4b153338daf3a74"
@@ -6084,11 +7350,6 @@
       "sha256": "10897e459f006ba41ba37e6fca245a6d3a6505ce7aa1ae5deffe349219eda1fe"
     },
     {
-      "path": "d/shuiyue/npc/innkeeper.c",
-      "status": "already-matches-ES2M",
-      "sha256": "2fbac6a09b1fd1dcaa6f6b1766e9d9d0a3d53aa604b28e813f91603b7c392a51"
-    },
-    {
       "path": "d/shuiyue/npc/leopard.c",
       "status": "already-matches-ES2M",
       "sha256": "d95aef6474269881c33afdba6ef666ec3d3197a097565cd6571df54344c4e9fe"
@@ -6109,11 +7370,6 @@
       "sha256": "5a3f1aff806aa3530375c33acd71a2d18e1cf20aed95d40a50a4fb2f0ceed696"
     },
     {
-      "path": "d/shuiyue/npc/old_tu.c",
-      "status": "already-matches-ES2M",
-      "sha256": "048ddaadb732f51700d3edbb780c0be0811f442ab576249469ffce9797b581f5"
-    },
-    {
       "path": "d/shuiyue/npc/wei_feng.c",
       "status": "already-matches-ES2M",
       "sha256": "d642dbbfc8e7863bdd8fe6865c5ddc189195ead26c093c87280b9e8d3cea0e3a"
@@ -6122,11 +7378,6 @@
       "path": "d/shuiyue/npc/yu_tian_shan.c",
       "status": "already-matches-ES2M",
       "sha256": "b226f5dd0e0f52c3d26eadf7ad550b52810ce862f06eb3aff538a6a59d65b5ca"
-    },
-    {
-      "path": "d/shuiyue/obj/tea_pot.c",
-      "status": "already-matches-ES2M",
-      "sha256": "2fc38d250e2cfd91bfdb81b5f225f9b6757525a9e36c71a87427bf61272cca69"
     },
     {
       "path": "d/shuiyue/sky_tree.c",
@@ -6304,19 +7555,9 @@
       "sha256": "28af2e97d0a38875f99ac83134e4094bd9ede90e0d730ed01b8c064ca2b167c3"
     },
     {
-      "path": "d/snow/npc/fire_taoist.c",
-      "status": "already-matches-ES2M",
-      "sha256": "035aeed0582f18b354104252c481646aace7c12cc7df404ad5a16dd62c9aafd3"
-    },
-    {
       "path": "d/snow/npc/foreman.c",
       "status": "already-matches-ES2M",
       "sha256": "3a4f81f986a8dfdac7ce1402245c191d5bbe696422376f6d58c26eb5247b7d90"
-    },
-    {
-      "path": "d/snow/npc/freeze_taoist.c",
-      "status": "already-matches-ES2M",
-      "sha256": "3312d466870df4bebd8157c9810c1666b37fb11b79b1ce76bca95bfddf09354c"
     },
     {
       "path": "d/snow/npc/gammer.c",
@@ -6399,24 +7640,9 @@
       "sha256": "5d829d0f7ac6fd96086046280df230011394815863ee3b093af69ed00ae4dc1f"
     },
     {
-      "path": "d/snow/npc/obj/iron_hammer.c",
-      "status": "already-matches-ES2M",
-      "sha256": "2d87ca0fc5fc7da84ec4539b5abd5323c9967dc16b1acdc38cf13831da78fbe4"
-    },
-    {
       "path": "d/snow/npc/obj/large_blade.c",
       "status": "already-matches-ES2M",
       "sha256": "c84c7d5beb332312a0042cb4f6f102b459774a068c0db8646a6679fc058746e8"
-    },
-    {
-      "path": "d/snow/npc/obj/note.c",
-      "status": "already-matches-ES2M",
-      "sha256": "3dcef7d676a9a50d014d3c36ed70e05410eefe512c0b165ac2d9d77392da7f91"
-    },
-    {
-      "path": "d/snow/npc/obj/quake_hammer.c",
-      "status": "already-matches-ES2M",
-      "sha256": "89640a4e20bb01917cfe8070d7c1010515141a920a2293a64be0b04532bf0510"
     },
     {
       "path": "d/snow/npc/obj/shovel.c",
@@ -6457,16 +7683,6 @@
       "path": "d/snow/npc/smith.c",
       "status": "already-matches-ES2M",
       "sha256": "d5e9cc9a3745fa27d23c6267cbbb2bf0db58fecc65b703a4c206bc0023681cc8"
-    },
-    {
-      "path": "d/snow/npc/storm_taoist.c",
-      "status": "already-matches-ES2M",
-      "sha256": "731ecb69483b804720618fb0cfc3e427dc7b242d5527cb752a73880242f06743"
-    },
-    {
-      "path": "d/snow/npc/thunder_taoist.c",
-      "status": "already-matches-ES2M",
-      "sha256": "80c9f0231bee4075e7d5fea28397579d8b63c0f82e5daa1fe420ee3e25aaf384"
     },
     {
       "path": "d/snow/npc/woman.c",
@@ -6694,11 +7910,6 @@
       "sha256": "529aa30868af7636978acbd6e0d402ea8c4395bd41b6dbd6da095ae69546520e"
     },
     {
-      "path": "d/snowkeep/npc/blademan.c",
-      "status": "already-matches-ES2M",
-      "sha256": "8a7c49ee457f471b7685e0d0de38ee75a8290a22e3c5514a4644815782cbeecf"
-    },
-    {
       "path": "d/snowkeep/npc/chu_xang_when.c",
       "status": "already-matches-ES2M",
       "sha256": "699df0c2a9ef65362f62a9b2940e441c262e43334fd194e65fa3369f028a45c0"
@@ -6742,11 +7953,6 @@
       "path": "d/snowkeep/npc/obj/brass_key.c",
       "status": "already-matches-ES2M",
       "sha256": "bf467de65fd73c65f6c335d82cf0725f8f50556c35ca4c433d9378025e001dce"
-    },
-    {
-      "path": "d/snowkeep/npc/obj/change_cane.c",
-      "status": "already-matches-ES2M",
-      "sha256": "46d9a8aca250f0ca1892dd7a89acd212b8695bf261f6c6f3c6ae568b9629e882"
     },
     {
       "path": "d/snowkeep/npc/obj/cool_iron_dagger.c",
@@ -7129,36 +8335,6 @@
       "sha256": "6b4743f620c73f9b8397867241e78d0739cc9e596f455b29b45e56118bb3ba23"
     },
     {
-      "path": "d/swaylan/forest/npc/bandit_captain.c",
-      "status": "already-matches-ES2M",
-      "sha256": "853aba41714e2beb6f0c09fa87bd497de37fa5de66a818a5090f1b010378fb44"
-    },
-    {
-      "path": "d/swaylan/forest/npc/bandit_chief.c",
-      "status": "already-matches-ES2M",
-      "sha256": "60af376a4f08c040177ad62edcd669a0a6e0ca3e4710dbb9bb18d3bbbe94fe2d"
-    },
-    {
-      "path": "d/swaylan/forest/npc/bandit_general.c",
-      "status": "already-matches-ES2M",
-      "sha256": "048c7f8502298ca2c72ddcc75a98ef59434beeac825f83baab25e694d0b9de32"
-    },
-    {
-      "path": "d/swaylan/forest/npc/bandit_leader.c",
-      "status": "already-matches-ES2M",
-      "sha256": "b7fa3fbd402835447f6a8f1f4c434841dd3e425df3ea08afac939218555a83a6"
-    },
-    {
-      "path": "d/swaylan/forest/npc/cooker.c",
-      "status": "already-matches-ES2M",
-      "sha256": "6eca8f69d3d94061af2e543909c0bc3535233950710f24c4f06f15bb2ecfd96f"
-    },
-    {
-      "path": "d/swaylan/forest/npc/obj/bi_jade_armor.c",
-      "status": "already-matches-ES2M",
-      "sha256": "b52a935168ae98120f6c2305e0599b2763e1da70460de18f61518298c850ecfc"
-    },
-    {
       "path": "d/swaylan/forest/npc/obj/black_jade_pendant.c",
       "status": "already-matches-ES2M",
       "sha256": "75d7ce2618c685923f64808627e4a01948dfdda003c1d22088b052e2e17a3d57"
@@ -7324,11 +8500,6 @@
       "sha256": "b7f4b0b13fb5f4ebc392d9ea4554b3ea666c9267fb054995ff0f1db227145439"
     },
     {
-      "path": "d/swaylan/lunmay/npc/obj/silver_platemail_of_frost.c",
-      "status": "already-matches-ES2M",
-      "sha256": "7eda6c65cb115f04be835dd84dad529d46c2af73672c53c2fadd2600878d7379"
-    },
-    {
       "path": "d/swaylan/lunmay/npc/obj/sword_of_frost_edge.c",
       "status": "already-matches-ES2M",
       "sha256": "a0c6d47e4f7cdace082a0cf9816f1b6ffd9c3139ed4eb4dffbd5c5d205456ccd"
@@ -7352,11 +8523,6 @@
       "path": "d/swaylan/lunmay/npc/obj/white_robe.c",
       "status": "already-matches-ES2M",
       "sha256": "550fbaba430cefe76815a4cb8acaaeb1587a2d202d8410842eb4ca77c4288c13"
-    },
-    {
-      "path": "d/swaylan/lunmay/npc/stake.c",
-      "status": "already-matches-ES2M",
-      "sha256": "535489fddfa1c3d250a21e801b057437272ab21812825cd6c7d9c058422011e8"
     },
     {
       "path": "d/swaylan/lunmay/path.c",
@@ -7414,11 +8580,6 @@
       "sha256": "76cf1dbac874175e6239059178674e70fb5fff79f24da1ca271d31d6b5886a38"
     },
     {
-      "path": "d/swaylan/npc/li_zai_yan.c",
-      "status": "already-matches-ES2M",
-      "sha256": "500128f5af6e055d2e3e6215a3e4d846769bdf22949d4a466e5618d77cf4cf71"
-    },
-    {
       "path": "d/swaylan/npc/man.c",
       "status": "already-matches-ES2M",
       "sha256": "f564ee35209b5421cb2be846c5d5c72ebff9b133102bb6af976f9ab63b95e7b8"
@@ -7437,11 +8598,6 @@
       "path": "d/swaylan/npc/obj/chrysanthemum_skin.c",
       "status": "already-matches-ES2M",
       "sha256": "ebc84decd5b25b709d2cf1718e3e300a9a6f8537c764a8c9c42987afc77b4cf8"
-    },
-    {
-      "path": "d/swaylan/npc/obj/chrysanthemum_wine.c",
-      "status": "already-matches-ES2M",
-      "sha256": "a11557e84c91a1f2752d02c6867c37db4135737cab776eb3a02cfa9dd358260c"
     },
     {
       "path": "d/swaylan/npc/obj/fishing_stick.c",
@@ -7479,11 +8635,6 @@
       "sha256": "9ae1dd24b51373bf445e29fdba5e9fd1085a23cb65a37b9b6303b31c3d9edeb2"
     },
     {
-      "path": "d/swaylan/npc/obj/white_wine.c",
-      "status": "already-matches-ES2M",
-      "sha256": "7c79d837431018b58563dab3469e6bf797f07b4d78c46669a9f4dea9891dbc1e"
-    },
-    {
       "path": "d/swaylan/npc/pawn_guard.c",
       "status": "already-matches-ES2M",
       "sha256": "e4f4e0698376c633cb25272c28c9ed9676b3defca35ad39889df4ce633258a86"
@@ -7494,16 +8645,6 @@
       "sha256": "5888a1e763c27ff0a66656b327334ac66c7c5c0ef053f198615a243ff1668ced"
     },
     {
-      "path": "d/swaylan/npc/smith.c",
-      "status": "already-matches-ES2M",
-      "sha256": "7434acd3bb2dff6ecf8d372c80f69bd7afd006fe7081a7da29d4c4d4378f2ddd"
-    },
-    {
-      "path": "d/swaylan/npc/swordman.c",
-      "status": "already-matches-ES2M",
-      "sha256": "1d89b66f7efc365cd497a6cf2e4d4d3855d4c1426a6dad268575b4360c7e8215"
-    },
-    {
       "path": "d/swaylan/npc/waiter.c",
       "status": "already-matches-ES2M",
       "sha256": "65584a4600774276d563f1932a43f789cc7f439afc4cdf983f696669013f37f6"
@@ -7512,11 +8653,6 @@
       "path": "d/swaylan/npc/woman.c",
       "status": "already-matches-ES2M",
       "sha256": "66054bf95a73374be221f6442f3bbc3c626ac84f902c600cfe08a2c000c1d770"
-    },
-    {
-      "path": "d/swaylan/npc/zhang_ling.c",
-      "status": "already-matches-ES2M",
-      "sha256": "a825ccffe8123e5bd20d05dfdfcfb4b706a8eca9b474839bfd9459e5a91ff2ce"
     },
     {
       "path": "d/swaylan/old_ferry.c",
@@ -7532,11 +8668,6 @@
       "path": "d/swaylan/smithy.c",
       "status": "already-matches-ES2M",
       "sha256": "6260b9474d2dbac1663ede5d8d76154b587d1964df1ee535d7f92d1fd7c59c2d"
-    },
-    {
-      "path": "d/swaylan/south_gate.c",
-      "status": "already-matches-ES2M",
-      "sha256": "9e660f9fdeee12fa554503b8e710daace243852b2a83a511aa3b6f6242c08efd"
     },
     {
       "path": "d/swaylan/south_street1.c",
@@ -7587,11 +8718,6 @@
       "path": "d/swaylan/temple/main_hall.c",
       "status": "already-matches-ES2M",
       "sha256": "6bd012fe9141ff11643bc8e606065b5c0c5ef789c44c40f4b7334154ce21f42a"
-    },
-    {
-      "path": "d/swaylan/temple/npc/abbot.c",
-      "status": "already-matches-ES2M",
-      "sha256": "fb692f9db81ad922b641fbe72b109b97ddf49a621ce95030d9d59b4f27552a6e"
     },
     {
       "path": "d/swaylan/temple/npc/obj/dabei_robe.c",
@@ -7689,11 +8815,6 @@
       "sha256": "6fe5c56851145b35987dca6f147b567fdb16302045c0df7e3cf3c0acf26a3111"
     },
     {
-      "path": "d/taiyi/npc/hsuan_ching.c",
-      "status": "already-matches-ES2M",
-      "sha256": "0fa00096f5fee07e7ed7eb48b65f61fd3478b51ad9a79856f9c1e83f8d7271e3"
-    },
-    {
       "path": "d/taiyi/npc/obj/black_cloth_boots.c",
       "status": "already-matches-ES2M",
       "sha256": "21c24940036138183d8a51a2941e228d9848a29b3b7928f284f7fe61da361390"
@@ -7702,16 +8823,6 @@
       "path": "d/taiyi/npc/obj/shome_sword.c",
       "status": "already-matches-ES2M",
       "sha256": "5a5f8e36d9c56ab490b1e3e0039c3162a2b664e69e03139d6a7b63a764047336"
-    },
-    {
-      "path": "d/taiyi/npc/pilgrim.c",
-      "status": "already-matches-ES2M",
-      "sha256": "b6f95e5e0a92db0b12004a052fa4b0cfa19f93b8be9e0d1680cc48ea27f42d68"
-    },
-    {
-      "path": "d/taiyi/npc/shang_ching.c",
-      "status": "already-matches-ES2M",
-      "sha256": "d03f1cf4a7c1bd5d93b9922025936f011dd4bb61a19ccdc781195473713c385a"
     },
     {
       "path": "d/taiyi/npc/taoist_leader.c",
@@ -7822,11 +8933,6 @@
       "path": "d/tianshan/npc/mountain_god.c",
       "status": "already-matches-ES2M",
       "sha256": "e78d42d973415b2df563484c56635a059a8eaf33ef5372afcd7fee4c0391a384"
-    },
-    {
-      "path": "d/tianshan/npc/obj/senxu.c",
-      "status": "already-matches-ES2M",
-      "sha256": "b816c70ca62d313d0b4795484fe96f196a657ca972dc2f46adbba4840f3be41c"
     },
     {
       "path": "d/tianshan/peach_grove.c",
@@ -8074,19 +9180,9 @@
       "sha256": "2ca39b72d88b1b4fd0d0879d304c8f38123091658396771d64a0bd973ac0bbc9"
     },
     {
-      "path": "d/wutang/npc/guo_boo.c",
-      "status": "already-matches-ES2M",
-      "sha256": "d20bed0f2792804adbb7ea85e4c144f0ac2d673326c9fd52af14bb86d2a20698"
-    },
-    {
       "path": "d/wutang/npc/huyen_guan.c",
       "status": "already-matches-ES2M",
       "sha256": "f64dde141531816dcc5e4c1d447e178c0a0ab893fb8faed75803da1c6ee9bccc"
-    },
-    {
-      "path": "d/wutang/npc/jeweller.c",
-      "status": "already-matches-ES2M",
-      "sha256": "f065425dc5c5534e936ec8844d090276f469befde5c53e19215d80285c573327"
     },
     {
       "path": "d/wutang/npc/keeper.c",
@@ -8102,11 +9198,6 @@
       "path": "d/wutang/npc/lu_estimator.c",
       "status": "already-matches-ES2M",
       "sha256": "8d97ca62f99cd7bf27f3187bf991a887dee1123e0f80ea247252e6fbdaf37c1a"
-    },
-    {
-      "path": "d/wutang/npc/obj/bamboo_fishing_rod.c",
-      "status": "already-matches-ES2M",
-      "sha256": "f5f40385682b0b4af5dcb75cf446036b4e4dd60a91323b9c24a49bf864966a0a"
     },
     {
       "path": "d/wutang/npc/obj/black_mandarin_jacket.c",
@@ -8127,11 +9218,6 @@
       "path": "d/wutang/npc/obj/dragon_needle.c",
       "status": "already-matches-ES2M",
       "sha256": "5002cf93d376c60db4f0c04bb31e53df8ebed5fa9b733b08a07ccbb241548031"
-    },
-    {
-      "path": "d/wutang/npc/obj/drinkblood.c",
-      "status": "already-matches-ES2M",
-      "sha256": "28257f444945449fcd3ed18639679407e63662c9d3b2438e991aac30f9c8c34f"
     },
     {
       "path": "d/wutang/npc/obj/embroidery_dress.c",
@@ -8167,21 +9253,6 @@
       "path": "d/wutang/npc/obj/red_robe.c",
       "status": "already-matches-ES2M",
       "sha256": "b4d77d9c5e8288c17832b4a0435ff04710048e89f4649202c213558bc06f448e"
-    },
-    {
-      "path": "d/wutang/npc/obj/red_scarf.c",
-      "status": "already-matches-ES2M",
-      "sha256": "b27b3dcdd7dc668acb685afcde3e35fd51b483bed0803ba6a7a130c96df138c5"
-    },
-    {
-      "path": "d/wutang/npc/obj/short_axe_of_bloodmoon.c",
-      "status": "already-matches-ES2M",
-      "sha256": "3a97c509a7781676942927ccd1abf16a79554fe38621c9fb2b50ac881606c58c"
-    },
-    {
-      "path": "d/wutang/npc/obj/silk_fishing_stick.c",
-      "status": "already-matches-ES2M",
-      "sha256": "f431ffddeb3c89750eefa7c562015fccb2537b8702fd2feb14d4735c3fd70033"
     },
     {
       "path": "d/wutang/npc/obj/staff_of_wisdom.c",
@@ -8224,59 +9295,9 @@
       "sha256": "3139d404ef8c2edb7c53c9305a88c5e65259e5ea5275c7b771a717c089d4fa7f"
     },
     {
-      "path": "d/wutang/npc/old_fire.c",
-      "status": "already-matches-ES2M",
-      "sha256": "f651e569cced82a778651fe8db228a70aedea7308c68525b451bec296ce85628"
-    },
-    {
-      "path": "d/wutang/npc/old_woman.c",
-      "status": "already-matches-ES2M",
-      "sha256": "28ea315a929109595d54a8fa695ac6b119190f512fe720ba0435d7f6e93946d4"
-    },
-    {
-      "path": "d/wutang/npc/oldman.c",
-      "status": "already-matches-ES2M",
-      "sha256": "e0efac3517723893b76a8bc1011d921919587ce6c9da0d376e0d6843c8e859a5"
-    },
-    {
-      "path": "d/wutang/npc/red_taoist.c",
-      "status": "already-matches-ES2M",
-      "sha256": "d070972180d917ffd527c7936d236a8277aba9cc36e24f139e60eef17264ee11"
-    },
-    {
-      "path": "d/wutang/npc/ro.c",
-      "status": "already-matches-ES2M",
-      "sha256": "a2fc8ed253907464484adb75da0bb19a6bc68afaec017d795ccd91f4598672bd"
-    },
-    {
-      "path": "d/wutang/npc/royalist.c",
-      "status": "already-matches-ES2M",
-      "sha256": "f8040e85438e46b8dd0a0fa60933f359ee0b0acf8993b182f70676eccd44b2dd"
-    },
-    {
-      "path": "d/wutang/npc/seller.c",
-      "status": "already-matches-ES2M",
-      "sha256": "ce137efca559f514693a0637c35ddaaa5fb2d6b4824c36f50b44ffba10bc1c37"
-    },
-    {
       "path": "d/wutang/npc/sheep.c",
       "status": "already-matches-ES2M",
       "sha256": "54f245d9a1f5c4ef269860ebaa7c2e993adc59b0a30bfa29d40a600434a31c18"
-    },
-    {
-      "path": "d/wutang/npc/shepherd.c",
-      "status": "already-matches-ES2M",
-      "sha256": "a325c0744fae38c57e2412decee179c8b4b07ff8196ebe4d2a9a3933cc4471e0"
-    },
-    {
-      "path": "d/wutang/npc/smoke_fisher.c",
-      "status": "already-matches-ES2M",
-      "sha256": "0dbaaa4dd45ce5a8e7252f4dd3797ca072a404ea1ccf9f7627e4bf5547b88d43"
-    },
-    {
-      "path": "d/wutang/npc/tao.c",
-      "status": "already-matches-ES2M",
-      "sha256": "3dca81f17517897be4289e9fbc1b9d0475e0a5c034817931f34ae23ee6fd9399"
     },
     {
       "path": "d/wutang/npc/town_god.c",
@@ -8289,29 +9310,9 @@
       "sha256": "723d0f71d6048ef80963e56a36741c55fa7c3f0ec4ce9639600a35603eb8adde"
     },
     {
-      "path": "d/wutang/npc/white_taoist.c",
-      "status": "already-matches-ES2M",
-      "sha256": "cbb276a1847a02fc154f91fa5ad6d0edcf6a7e4d952a06a7407f833abb48c17a"
-    },
-    {
-      "path": "d/wutang/npc/yaesae.c",
-      "status": "already-matches-ES2M",
-      "sha256": "9f65e1b0265866b17bcd72e060a8f17c44d35d4e4d25eaf1f9939017e5428336"
-    },
-    {
       "path": "d/wutang/npc/yang_zlin.c",
       "status": "already-matches-ES2M",
       "sha256": "88ae579052c27cc3d2b3b82cdb46d12b7fb726fa24f9c77cc0da2d219a6a9ede"
-    },
-    {
-      "path": "d/wutang/npc/young_gentleman.c",
-      "status": "already-matches-ES2M",
-      "sha256": "63d9b3008c968fc126fb80300916063700e3aa5098d50d0c70d42bf8d5f32a81"
-    },
-    {
-      "path": "d/wutang/npc/young_man.c",
-      "status": "already-matches-ES2M",
-      "sha256": "1e4d719edb505f6127e2fa5cc5741f1c00a125a24dc4b1be5dfebd09db11f7e0"
     },
     {
       "path": "d/wutang/npc/young_scholar.c",
@@ -8322,11 +9323,6 @@
       "path": "d/wutang/npc/yung_tai.c",
       "status": "already-matches-ES2M",
       "sha256": "f1b496cbbd44ff2cd8e8a1ee77fc4ba78da716be76d3e298653ba4c33017dfc2"
-    },
-    {
-      "path": "d/wutang/obj/golden_plaque.c",
-      "status": "already-matches-ES2M",
-      "sha256": "5c669111ecb6048101c6be020059d8dd8b2094ec01e45448e286b3859cb7221c"
     },
     {
       "path": "d/wutang/path_e.c",
@@ -8474,11 +9470,6 @@
       "sha256": "fe8d04e38f9427a55177b4e686305705b52ea826609a1a147ddf92084b2d44a9"
     },
     {
-      "path": "d/ziyan/inner_hall.c",
-      "status": "already-matches-ES2M",
-      "sha256": "dd37c329e0e9da460d3cb527e42008fd6eb6d346ee34ff9c77872490a8380356"
-    },
-    {
       "path": "d/ziyan/jail.c",
       "status": "already-matches-ES2M",
       "sha256": "af62e00ea1529ce2171b53781030172752f8800ffe683e8bcc1826ff5c4e6304"
@@ -8514,24 +9505,9 @@
       "sha256": "f54e8915f17fc1d8cc0849f9aa28865ea8fa8900942180df70f3424aab732948"
     },
     {
-      "path": "d/ziyan/npc/herbalist.c",
-      "status": "already-matches-ES2M",
-      "sha256": "ba971da505c0074686db44864e3b3ab227bfc38a7af6b16fe717ddbe60c7af8c"
-    },
-    {
-      "path": "d/ziyan/npc/huang.c",
-      "status": "already-matches-ES2M",
-      "sha256": "4a29f24dddc4a058a05892da7ffa80ae030c5a546503e53978bd0db3bc80bd11"
-    },
-    {
       "path": "d/ziyan/npc/lin_yu_lun.c",
       "status": "already-matches-ES2M",
       "sha256": "9756f46b0b433c0c36cec0fef6893fbecbb21161cb7c0f5aeb06bc474d08b17c"
-    },
-    {
-      "path": "d/ziyan/npc/obj/baijiu.c",
-      "status": "already-matches-ES2M",
-      "sha256": "d3a22fefad041defa54c5eee8ca7f535f154d337d07c975cbcaeb568c9679b9d"
     },
     {
       "path": "d/ziyan/npc/obj/blackcloud_axe.c",
@@ -8564,11 +9540,6 @@
       "sha256": "0eecba96e5983378c4529da1a96e862be01e74a7bc4e73bb722c803ec805add6"
     },
     {
-      "path": "d/ziyan/npc/obj/secret_letter.c",
-      "status": "already-matches-ES2M",
-      "sha256": "a5445f55c499bfa474a6c6c15abc7651c1009cab32076a5c089166d2fabb3c9d"
-    },
-    {
       "path": "d/ziyan/npc/obj/silkworm_tunic.c",
       "status": "already-matches-ES2M",
       "sha256": "68340d1500e6bf50a222f34d322f6d747395368fd75a4d6fd383a91a71e49f28"
@@ -8584,11 +9555,6 @@
       "sha256": "b2082e96ca06db335afc38717478e11ef55817176d8933dd3ba7f588049a7d9c"
     },
     {
-      "path": "d/ziyan/npc/obj/white_wine.c",
-      "status": "already-matches-ES2M",
-      "sha256": "33db213df00d568b2a64875a8eda4a22905c0607ad78f31f41fa8f34ff382f0a"
-    },
-    {
       "path": "d/ziyan/npc/obj/wyvern_axe.c",
       "status": "already-matches-ES2M",
       "sha256": "25c2b4464f1f5b8ec3d64b20140e2d5f0ad61531576415f9a5dabddc636f7d06"
@@ -8602,11 +9568,6 @@
       "path": "d/ziyan/npc/yamen_guard.c",
       "status": "already-matches-ES2M",
       "sha256": "b698013cdcf23a29683c11ca553a9afcc4b3d270b84b031f100a42ffbb60832d"
-    },
-    {
-      "path": "d/ziyan/npc/zhao_hong_chun.c",
-      "status": "already-matches-ES2M",
-      "sha256": "b3e44f4c252cd3f130accffe18b7e19138f755ce942d1f2ca89ac0d3c913505e"
     },
     {
       "path": "d/ziyan/obj/bloody_letter.c",
@@ -8854,11 +9815,6 @@
       "sha256": "9bd25748be3dc56826826152d4f078a4b4dddcbc908ee50c5b741154ef9a2c24"
     },
     {
-      "path": "daemon/misc/lee_raid_d.c",
-      "status": "already-matches-ES2M",
-      "sha256": "342d2b9c967811bfc6c4d838d970666ae46f3079453670a06e27bf026aac8b32"
-    },
-    {
       "path": "daemon/misc/npc_power.c",
       "status": "already-matches-ES2M",
       "sha256": "fbc7deb612ca3dd3654989971d41c08667387ecbe951733c2fcd50328d6d60f4"
@@ -8917,11 +9873,6 @@
       "path": "daemon/race/dingling.c",
       "status": "already-matches-ES2M",
       "sha256": "ae92c305099e09f4a754383034d2a5ecb6a2b4619fe5f6195cfe1d8ea942c679"
-    },
-    {
-      "path": "daemon/race/headless/dance.c",
-      "status": "already-matches-ES2M",
-      "sha256": "6678848c4870945050b71813964ee0e3b8e9c3e3603f7c60ca86ba40dd5620b0"
     },
     {
       "path": "daemon/race/headless.c",
@@ -9419,11 +10370,6 @@
       "sha256": "21cd777f9e2918d9032d91332a32dd9847b38e3af9870603cb18ea55a98a65de"
     },
     {
-      "path": "daemon/skill/taoism-spells.c",
-      "status": "already-matches-ES2M",
-      "sha256": "7dda15468d003d2d0a9d71edb1a7d7f34355eca5e841cfa91ed3ccbe0cd613e7"
-    },
-    {
       "path": "daemon/skill/taoism-storm.c",
       "status": "already-matches-ES2M",
       "sha256": "02a2c7b8f52b35aa857db1cbf62deff9597bc44576076d70207c6b0cf107f6f0"
@@ -9432,11 +10378,6 @@
       "path": "daemon/skill/taoism-thunder.c",
       "status": "already-matches-ES2M",
       "sha256": "f9b13c999954e339137f9c6ea8b28c0fc48d0bcb1c61ee0fdb1bf0f89a138a1f"
-    },
-    {
-      "path": "daemon/skill/taoism_of_darkness.c",
-      "status": "already-matches-ES2M",
-      "sha256": "d8d93fdbf1136bb1fca0ccacb8aba9f61f6201c55650ef1cfb1d2f1607394b31"
     },
     {
       "path": "daemon/skill/taoism_of_dunja.c",
@@ -9974,11 +10915,6 @@
       "sha256": "3e855e6b3aad829f75b920a8aea735d3458ac5e4e21e30c3cacc68c73df23122"
     },
     {
-      "path": "docs/help/soldier.ber.txt",
-      "status": "already-matches-ES2M",
-      "sha256": "487f73d4dafcf98fc2c701071b3e0a9ff1c853699e03a4a35711cb1d4714c4e5"
-    },
-    {
       "path": "docs/help/soonlight_axe.txt",
       "status": "already-matches-ES2M",
       "sha256": "eb4d97ee8ec387c400148164feae4739e46d01914a9a7e1dfc3f75331f30058d"
@@ -9987,11 +10923,6 @@
       "path": "docs/help/taiyie.txt",
       "status": "already-matches-ES2M",
       "sha256": "a2b8953c710b83eedfdcf199fcc4255dc36b62ab9fb4efe36b3f769fd7c8e234"
-    },
-    {
-      "path": "docs/help/taoism_of_darkness.txt",
-      "status": "already-matches-ES2M",
-      "sha256": "b48c6203e04c0dd22b88a4fcda239e4bd4c7838afdd911548ac8ae7eb054e2da"
     },
     {
       "path": "docs/help/taoism_of_dunja.txt",
@@ -10009,26 +10940,6 @@
       "sha256": "41c596e8c7faa01f44c14820f5cb0d72632129468820b88f016bb1ad44839cdd"
     },
     {
-      "path": "docs/help/taoist.fire.txt",
-      "status": "already-matches-ES2M",
-      "sha256": "688af2102624f798fe73f42542fc9451aedf7d7db8e1e90c9ea85d44ab8135a0"
-    },
-    {
-      "path": "docs/help/taoist.freeze.txt",
-      "status": "already-matches-ES2M",
-      "sha256": "24785b979264f236cb67a03b651ccbb51a6fd8d7e3482de73617c9ed57cccf75"
-    },
-    {
-      "path": "docs/help/taoist.storm.txt",
-      "status": "already-matches-ES2M",
-      "sha256": "3ec9ee2c5b34b214faf0f77006eceeef7430ad8b0a43f96229f22b1557b5ff68"
-    },
-    {
-      "path": "docs/help/taoist.thunder.txt",
-      "status": "already-matches-ES2M",
-      "sha256": "3721cc55f1e73d6739a23b72414fcc5c500cf6f1bad4b095cc8e425defa6c999"
-    },
-    {
       "path": "docs/help/thief.longye.txt",
       "status": "already-matches-ES2M",
       "sha256": "a3cd634bdab2b200b14e7125aa30850dc318edccdbdfd327c1fe421546fcaa1b"
@@ -10042,11 +10953,6 @@
       "path": "docs/help/tiger.txt",
       "status": "already-matches-ES2M",
       "sha256": "dae1038bb6b613fddafa0cf1f49d5192bef6c01a6c7d4a995b0d4ce12d6bb7bc"
-    },
-    {
-      "path": "docs/help/topics.txt",
-      "status": "already-matches-ES2M",
-      "sha256": "f70dcaaab10a79954cb41d9b7bbd723c04166b14cbfe6a05891108f4e0f87699"
     },
     {
       "path": "docs/help/uenfon.txt",
@@ -10162,11 +11068,6 @@
       "path": "feature/char/action.c",
       "status": "already-matches-ES2M",
       "sha256": "032e2c28c3f5ed1c99c847c7993332f0893fd8da96da856237c08dcc60d7fbb9"
-    },
-    {
-      "path": "feature/char/attack.c",
-      "status": "already-matches-ES2M",
-      "sha256": "bc1ca65a8bf71b61b211b927784669688ba9797d0180ee84b6fe9e7cfe4ad950"
     },
     {
       "path": "feature/char/combat.c",
@@ -10619,19 +11520,9 @@
       "sha256": "b95151e1bf724c735c9ad3e113c97be83bbb267f6114d0abf0a1e1bc148a9f19"
     },
     {
-      "path": "obj/alchemist/major_heal_pill.c",
-      "status": "already-matches-ES2M",
-      "sha256": "6245cdeddb926e6556965eb0d8d75116b037124d79b6d692dd01980b8031bac6"
-    },
-    {
       "path": "obj/alchemist/mana_pill.c",
       "status": "already-matches-ES2M",
       "sha256": "ab37a693124138389ee75dfa6b52a500110907aab07b378fc1d63bb778e241f2"
-    },
-    {
-      "path": "obj/alchemist/minor_heal_pill.c",
-      "status": "already-matches-ES2M",
-      "sha256": "176c72c9df60de15fb69ed238cb7820aedcc67f047ed1b81910b5104c25bc9f3"
     },
     {
       "path": "obj/alchemist/mix_recipe.c",
@@ -10879,156 +11770,6 @@
       "sha256": "4efb48c1365871f5d633d8153aa127528d34e0cef4f596b05684eff5cd82ae2d"
     },
     {
-      "path": "obj/books/anthology_of_classical_prose.c",
-      "status": "already-matches-ES2M",
-      "sha256": "4ad185030bd0cf800379ca427153686628a1b39d05f0a549823aea4d3366351b"
-    },
-    {
-      "path": "obj/books/book_of_afterlife.c",
-      "status": "already-matches-ES2M",
-      "sha256": "aa567521ea78572276368f472d1bbc6ab6d66211d9b9d3dde3a0e06a49ea100f"
-    },
-    {
-      "path": "obj/books/book_of_almsdeed_story.c",
-      "status": "already-matches-ES2M",
-      "sha256": "42d1ce6ff6605009e12a9d7b8aad80781911ec9f0510dd4ab3ee04b5c61c5081"
-    },
-    {
-      "path": "obj/books/book_of_ambush.c",
-      "status": "already-matches-ES2M",
-      "sha256": "499a06d735bb5665b3eb9c27b3c2e5aca8e1acae9e2ddc35b264594a86eb3ef1"
-    },
-    {
-      "path": "obj/books/book_of_anatomy.c",
-      "status": "already-matches-ES2M",
-      "sha256": "2229073eb484708056c7ffcf3576dc2f485cf3d194560d5600ffd67ac43ff06d"
-    },
-    {
-      "path": "obj/books/book_of_assault.c",
-      "status": "already-matches-ES2M",
-      "sha256": "abc60d642aba9eb63b4f6565b8e0d1240bed97a9435fcceb130fff2731ddf99b"
-    },
-    {
-      "path": "obj/books/book_of_buddha.c",
-      "status": "already-matches-ES2M",
-      "sha256": "337769bb1fc7f1c7590246c8795ea9c8c3e7237e2d3db938c17e6b578e49d879"
-    },
-    {
-      "path": "obj/books/book_of_buddhology.c",
-      "status": "already-matches-ES2M",
-      "sha256": "70fbce6a1a1073d75008ab2b607d14a7f13da913e072adbaea7f59f9e1276200"
-    },
-    {
-      "path": "obj/books/book_of_eight_meridians.c",
-      "status": "already-matches-ES2M",
-      "sha256": "ee6568156a03d86a404d186b617ac39aeecffb5b40dfb09305c564f14afb2fc8"
-    },
-    {
-      "path": "obj/books/book_of_five_meridians.c",
-      "status": "already-matches-ES2M",
-      "sha256": "2a5ab41d093ae17f7b82b4f944159a6900fd8f2dcc3b8fa4723dfbc24c886055"
-    },
-    {
-      "path": "obj/books/book_of_herbal_meridians.c",
-      "status": "already-matches-ES2M",
-      "sha256": "ef48423136ba3ec3639666b6f7bc0d738e027d90dac4df37e98ff7bc71296087"
-    },
-    {
-      "path": "obj/books/book_of_life.c",
-      "status": "already-matches-ES2M",
-      "sha256": "552d285f03ad8e215d50b5a03fada6b0706c67e6177024487fc7b4730b4dc85c"
-    },
-    {
-      "path": "obj/books/book_of_mercy.c",
-      "status": "already-matches-ES2M",
-      "sha256": "027b293e0f8cee4a1c77fb8c11506a69655bbbf821b73d195d4a7934345914ae"
-    },
-    {
-      "path": "obj/books/book_of_pulse_notes.c",
-      "status": "already-matches-ES2M",
-      "sha256": "5ed6b5cb51c2d9b6726c5e60bab0ff0ac81b452b6d5e128889ff6528dd05b4cb"
-    },
-    {
-      "path": "obj/books/book_of_wordless_sutra.c",
-      "status": "already-matches-ES2M",
-      "sha256": "37dd4f0dba7e2aeb8fc3e208efb279831517189c1fc9d69d80a7b704917c5038"
-    },
-    {
-      "path": "obj/books/canon_of_true_words.c",
-      "status": "already-matches-ES2M",
-      "sha256": "5133f732b433e6c801a31da266a509f6197d7bca091e6012920a752a3318c110"
-    },
-    {
-      "path": "obj/books/compendium_of_translations.c",
-      "status": "already-matches-ES2M",
-      "sha256": "16a7da572eeb2d3571ce4ce0e8cefe5350c17f2590e09eab06494c106b3f8d1f"
-    },
-    {
-      "path": "obj/books/manual_of_six_yin_and_eight_trigrams.c",
-      "status": "already-matches-ES2M",
-      "sha256": "9c2590d7f76028ab51dd22545f50c5e89b5e45d84dd96d0994a8f6cd7f655760"
-    },
-    {
-      "path": "obj/books/nameless_ancient_tome.c",
-      "status": "already-matches-ES2M",
-      "sha256": "29c0543c8d9da9eae7b8a5c4f98a538c512936763b408f4b45742f57191cbb63"
-    },
-    {
-      "path": "obj/books/simple_guide_to_words.c",
-      "status": "already-matches-ES2M",
-      "sha256": "8e3f6f88de52a832b0bdebc79c7d041b6c1c08d8421bac6f44650843bb7b3220"
-    },
-    {
-      "path": "obj/books/strange_tales_of_the_celestial_court.c",
-      "status": "already-matches-ES2M",
-      "sha256": "13c7250cc3c038d48ff5c032a8f8e2695d3971427e41b452bfe27927c69be3ca"
-    },
-    {
-      "path": "obj/books/studies_of_famous_mountains.c",
-      "status": "already-matches-ES2M",
-      "sha256": "519e95d2bdac5b4eed14d2d399e4bff5a1226c24f487df459d9998e4b10c4cfb"
-    },
-    {
-      "path": "obj/books/the_five_numbers.c",
-      "status": "already-matches-ES2M",
-      "sha256": "d7334c3f0776af86e401a602664080b0563069e1c0dfab5b1e1e158101995d4a"
-    },
-    {
-      "path": "obj/books/the_literary_mind_and_carving_of_dragons.c",
-      "status": "already-matches-ES2M",
-      "sha256": "1a6b605dcc14603239b802e6b31c200dd8250998f35835e9c5974fedeff02f73"
-    },
-    {
-      "path": "obj/books/travel_notes.c",
-      "status": "already-matches-ES2M",
-      "sha256": "64b688bbc6f7ed2c11d3d109faf7fbf05254ac555db6769f85da981e2930e4c0"
-    },
-    {
-      "path": "obj/books/treatise_on_words.c",
-      "status": "already-matches-ES2M",
-      "sha256": "0f70fa8069247922f3bf58ac6e643875e069cea48906f3b6aefbb7ad7a33a17e"
-    },
-    {
-      "path": "obj/books/verses_of_the_thirteen_spirits.c",
-      "status": "already-matches-ES2M",
-      "sha256": "eae2a691d9f89edcb921b226fb5c35f1397283b8047e430fec5078909b736dee"
-    },
-    {
-      "path": "obj/books/water_dragon_canon.c",
-      "status": "already-matches-ES2M",
-      "sha256": "428117f0cbc4a31aa4be7fe726448ebf03d65d8edd6be3b6da0f563222f3784e"
-    },
-    {
-      "path": "obj/books/yellow_mountain_chess_manual.c",
-      "status": "already-matches-ES2M",
-      "sha256": "c7f3e3bbb576004620ec93072d07a53e02e9c85bf69bd1c79dec583ab8800249"
-    },
-    {
-      "path": "obj/books/yin_yang_canon.c",
-      "status": "already-matches-ES2M",
-      "sha256": "bc9726fb4e2c651c8de6cd1e5a21705442b2fe0badfbfb9b52c9dcfb3188d1ce"
-    },
-    {
       "path": "obj/bottle.c",
       "status": "already-matches-ES2M",
       "sha256": "9d626bb0b6bfc6947c301669f2ab3378de808d2046877caf77032246ecfa21d5"
@@ -11244,11 +11985,6 @@
       "sha256": "2e3d3b009f9f8fbad9e4032ac6b9b9dcb6008ad3c45868fdc640e2b878f0fd9f"
     },
     {
-      "path": "obj/npc/garrison.c",
-      "status": "already-matches-ES2M",
-      "sha256": "a5da930e497cfa4fc9df5b9af0bc7d72c6091a5b3ca52a7da455c20b07b7c1a5"
-    },
-    {
       "path": "obj/obj/firework.c",
       "status": "already-matches-ES2M",
       "sha256": "a555f2a0a1c49b37ca0ede66170f0eaa255ee7f9ddc07b4c3af567f1cbaeb7ca"
@@ -11445,37 +12181,37 @@
       "path": "custom/zhenwu/npc/lu_xinien.c",
       "status": "preserved-KING-ES2M-Zhenwu-merged",
       "king_sha256": "37ce1c839d8204695373e7a8724f9e0eb4fb37a5e6a587bf14a034129c0735fd",
-      "es2m_sha256": "6a8ae85796d6c0d3bba41a959d722e00f97dcfd9ca478eedfedd89d487844c55"
+      "es2m_sha256": "aff8455c26d6667ea1a77fac9c6a93392653d896e8b69568bba11491f285fa9c"
     },
     {
       "path": "custom/zhenwu/npc/mee_pei.c",
       "status": "preserved-KING-ES2M-Zhenwu-merged",
       "king_sha256": "b618ff898186c62c124cf0c01b2dcb66ca330d2ed9cdaeb1ef72ccea19b6e302",
-      "es2m_sha256": "1cb436733f89c1310b9ebe8ee341b32c684553d79257827cd31d2b9fa823eeb2"
+      "es2m_sha256": "31772f5da533b765110a2dd600addc8ac701501ffd80aa553f75383069f74b5e"
     },
     {
       "path": "custom/zhenwu/npc/soldier.c",
       "status": "preserved-KING-ES2M-Zhenwu-merged",
       "king_sha256": "efa0f39f6097811a19ab679453cb0d7b51dd2c2fa7fb85b6a668d649700bd9f1",
-      "es2m_sha256": "86ed17ae16164a2e96f03c7778a5e1f4e3a2cff84f5cdcb323e53784b92a82b1"
+      "es2m_sha256": "22c35640578c6de837e44594480e8f152e5a9a751cbc649b3dd363532a1c8e7f"
     },
     {
       "path": "custom/zhenwu/npc/target_stake.c",
       "status": "preserved-KING-ES2M-Zhenwu-merged",
       "king_sha256": "344b3738c8b8cd36da753e6af6a2bfab0a20ca5c422ff6cf85b2e28208868b72",
-      "es2m_sha256": "5b36ea99e34566ff31e493db4482e9cceb5979ed158ecc5463f6b027e2b2b357"
+      "es2m_sha256": "8b6567d27960d96c23ad8e29cafdfa45fa0faed62eade2fba49a78af3f89c981"
     },
     {
       "path": "custom/zhenwu/npc/zhenwu_soldier.c",
       "status": "preserved-KING-ES2M-Zhenwu-merged",
       "king_sha256": "08aa953791f07c18f933684c6da69f7da8eab17e4135e9391add667531683edd",
-      "es2m_sha256": "9e0e09c9e4bf0dfe12fb52bbd7f062897a1d4c4d3b369163e420101e2b9e7017"
+      "es2m_sha256": "012a7b6e160b0a82b9befda8d2b3414d33cb7422201badb1b5e49a603604356e"
     },
     {
       "path": "custom/zhenwu/obj/recruit_stone.c",
       "status": "preserved-KING-ES2M-Zhenwu-merged",
       "king_sha256": "fcc4ee993c9a3023fe8c4cf74ccaa009b61ccc7d0d15a252b2ac001c46adf777",
-      "es2m_sha256": "fcc4ee993c9a3023fe8c4cf74ccaa009b61ccc7d0d15a252b2ac001c46adf777"
+      "es2m_sha256": "f1fb1931410de7e71a093cd34616331b16f9c72748704d55d24adcaaf19940b6"
     },
     {
       "path": "d/lee/creek.c",
@@ -11511,7 +12247,7 @@
       "path": "d/lee/watermelon_n1.c",
       "status": "preserved-KING-LEE-topology-compatibility",
       "king_sha256": "17f60f9bf4d547ce9685528cb6dcbd4225e180d6b3c56631218ad87dd08f79db",
-      "es2m_sha256": "4b501ffc45675032bf13b37a65e0ad275e42e6fa66bb248d38ec603be65550ba"
+      "es2m_sha256": "5b6dfa49813a99bafaaa1173a3b6d028ef1c4cd237068fb80d439c8863ecff7f"
     },
     {
       "path": "d/lee/watermelon_s3.c",
@@ -12148,7 +12884,7 @@
     {
       "path": "d/snow/npc/obj/note.c",
       "status": "ES2M-differs-from-pinned-original",
-      "source_sha256": "3dcef7d676a9a50d014d3c36ed70e05410eefe512c0b165ac2d9d77392da7f91",
+      "source_sha256": "b81e6f5e4fb2e9f90d19388dc068556a6893090af56393582ae534972749112c",
       "original_sha256": "39934d88f9abc00f7b079a99bdec739a26c90f10b087afa8864cc5697a897f04"
     },
     {
@@ -12394,7 +13130,7 @@
     {
       "path": "data/chinese.o",
       "status": "ES2M-differs-from-pinned-original",
-      "source_sha256": "4681e9c6922b7bca0485bfd2d3019f2cac55180f34958d99196e3a3f2cd45f4e",
+      "source_sha256": "b7b6b7ebcd73f4099ff83da3b28aa4b006f5daa96ed139f91725b10a9873ff8e",
       "original_sha256": "196f1177ccf9d7558e4daa975a220408b259c8f244df9ccb83e23767700614f2"
     },
     {
@@ -12406,7 +13142,7 @@
     {
       "path": "docs/help/topics.txt",
       "status": "ES2M-differs-from-pinned-original",
-      "source_sha256": "f70dcaaab10a79954cb41d9b7bbd723c04166b14cbfe6a05891108f4e0f87699",
+      "source_sha256": "f7437c6e38c903715ba4e349f1306c4f02ff957f23788e1815538b56223a6b39",
       "original_sha256": "653b8c1e8acc589e08a4ec3c7267755496206f8700d71e22bc40453bec08f42b"
     },
     {
@@ -12418,7 +13154,7 @@
     {
       "path": "feature/char/attack.c",
       "status": "ES2M-differs-from-pinned-original",
-      "source_sha256": "bc1ca65a8bf71b61b211b927784669688ba9797d0180ee84b6fe9e7cfe4ad950",
+      "source_sha256": "2b99b93ca5b087482100ade7ba9b97f1bdbb9e2f7aaa9d3b75b881e32267d408",
       "original_sha256": "65cff4caea2c89e473c190b62a26a4a5ee24d9ef99cd5b4395f640fcb94866a2"
     },
     {
@@ -12684,6 +13420,12 @@
       "status": "ES2M-differs-from-pinned-original",
       "source_sha256": "2e3d3b009f9f8fbad9e4032ac6b9b9dcb6008ad3c45868fdc640e2b878f0fd9f",
       "original_sha256": "a19faff62ec50c04f3a2160dacb01e7a38df28d65a46a748673b663eacad0808"
+    },
+    {
+      "path": "obj/npc/garrison.c",
+      "status": "ES2M-differs-from-pinned-original",
+      "source_sha256": "f4ac27012ba05898f134f6c4ea32e3eff55aa02e8651a0f92cb654d29c3bba92",
+      "original_sha256": "a5da930e497cfa4fc9df5b9af0bc7d72c6091a5b3ca52a7da455c20b07b7c1a5"
     },
     {
       "path": "obj/user.c",

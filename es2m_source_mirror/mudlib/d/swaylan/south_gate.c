@@ -13,6 +13,7 @@ LONG
     );
     set("exits", ([
         "north" : __DIR__"south_street3",
+        "south" : "/d/wuwei/road1",
     ]));
     set("objects", ([
         __DIR__"npc/gate_guard" : 4,
