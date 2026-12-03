@@ -2,7 +2,7 @@
   "purpose": "ES2M 最新原始 Mudlib 唯讀鏡像；不得直接視為 Original ES2，也不直接取代 KING 專屬資料。",
   "source_repository": "wolfer168/es2-webmud",
   "source_branch": "main",
-  "source_commit": "b5182ee3ef2e04225417f1bee07a618efdf55d46",
+  "source_commit": "b4b651cdc19ba23edf98959db45906e331b02012",
   "source_path": "source/upstream/mudlib/",
   "mirror_path": "es2m_source_mirror/mudlib/",
   "file_count": 2406,
@@ -600,8 +600,8 @@
     },
     {
       "path": "cmds/std/get.c",
-      "size": 6868,
-      "sha256": "cb8b0624f4f9e92a8133351a62964b50c75a48d28e5039d1f7404b627d581d69"
+      "size": 7006,
+      "sha256": "4426b39f160b67849dde70957b11a9d1246fed0ad1a1babd8c4ab836b3375db2"
     },
     {
       "path": "cmds/std/give.c",
@@ -8510,8 +8510,8 @@
     },
     {
       "path": "d/wuwei/granary.c",
-      "size": 2579,
-      "sha256": "700f47323b2b335d04a8f010581d1eb90589fe56d13cea162e577c609ca046e8"
+      "size": 2603,
+      "sha256": "c3d749b0fce9ef1de1f900de2bade11022619ebf609ae48a5aabb651cb53c196"
     },
     {
       "path": "d/wuwei/hospital.c",
@@ -8875,8 +8875,8 @@
     },
     {
       "path": "d/wuwei/stable.c",
-      "size": 2131,
-      "sha256": "92350915331b3427fbc25819177c7143c3b68c3330822d11db8fd6073e10aaa5"
+      "size": 2137,
+      "sha256": "9bb5ac657413fcbd091a8087573697d6b80dd920c494bbee73080fe17e478f9b"
     },
     {
       "path": "d/wuwei/tent_main.c",
@@ -11185,18 +11185,18 @@
     },
     {
       "path": "obj/alchemist/aquapill.c",
-      "size": 2277,
-      "sha256": "06b852b71b780d1f60039fef6c1e3e2494fc3948a2716f06c12a4ebe96457d0c"
+      "size": 2473,
+      "sha256": "4a2ea7ec6a1c210df9eea8d407663c51ddf0c09fd24557e27ef4a29467908d0c"
     },
     {
       "path": "obj/alchemist/black_pill.c",
-      "size": 2200,
-      "sha256": "6c24f4a9e6ad6efc11f705f8fc235fc716846fe62c8a4a224830b75187e3e5c8"
+      "size": 2396,
+      "sha256": "d7fffa49fa1b8cebcf60aa205523d777c8625bed78b08bcfc483a8d451a5ae97"
     },
     {
       "path": "obj/alchemist/green_pill.c",
-      "size": 3209,
-      "sha256": "cc918e57d96715cd8ad62858d005f4fea2dc55701246d4a3a777b79e2654e990"
+      "size": 3405,
+      "sha256": "c4123531a76893be5211c3378046bf35680013c84c19da3e2e9fd74f606e6843"
     },
     {
       "path": "obj/alchemist/heat_ash.c",
@@ -11220,23 +11220,23 @@
     },
     {
       "path": "obj/alchemist/lavage_pill.c",
-      "size": 1789,
-      "sha256": "b95151e1bf724c735c9ad3e113c97be83bbb267f6114d0abf0a1e1bc148a9f19"
+      "size": 1985,
+      "sha256": "155a519b2927430c97cb680c05f2e54212f7b0381bc8bccc48ce68ac55b9e806"
     },
     {
       "path": "obj/alchemist/major_heal_pill.c",
-      "size": 2422,
-      "sha256": "49394e3114e5fb1b2c12407b7b886927a2fb9f5fde0718cf1aa73de3bf89a7cc"
+      "size": 2618,
+      "sha256": "542eb3c1c8669b9120571e2a10dc52151b4d81bd09f82f7004165bebbde0a3b9"
     },
     {
       "path": "obj/alchemist/mana_pill.c",
-      "size": 2477,
-      "sha256": "ab37a693124138389ee75dfa6b52a500110907aab07b378fc1d63bb778e241f2"
+      "size": 2673,
+      "sha256": "6e37fcd799f5c066b3c4881c0ea404db6691cfbebf1405cc47d1fbacf4337866"
     },
     {
       "path": "obj/alchemist/minor_heal_pill.c",
-      "size": 2480,
-      "sha256": "ecc5c275942721c19a9e0cada2c45621b8914f067b4fc563fb1c849e07825dc2"
+      "size": 2676,
+      "sha256": "dcc37e0edd425c328685adc1d8e7badb2149cb3515406ac4729f961ff7260286"
     },
     {
       "path": "obj/alchemist/mix_recipe.c",
@@ -11315,13 +11315,13 @@
     },
     {
       "path": "obj/alchemist/refresh_pill.c",
-      "size": 2184,
-      "sha256": "085c78730364aa988e99e7cb6ef519e47fc7ebd9be790648f4564ec9de541dfc"
+      "size": 2380,
+      "sha256": "9bf06c9d6b6100ee61c295d6441e8ec1d5ef3f32fb50d9bea89f0b6d1a138a68"
     },
     {
       "path": "obj/alchemist/relax_pill.c",
-      "size": 2340,
-      "sha256": "a1ae159eedd8a6ceaa59fd8a05d051ddcb97441a1439ab6589e20685b99a494f"
+      "size": 2536,
+      "sha256": "2c76721684cc09e77ffb5573190275cc1eb4327007907850c8acfcbd74319280"
     },
     {
       "path": "obj/area/obj/axe.c",
@@ -12040,7 +12040,7 @@
     }
   ],
   "policy": [
-    "更新前固定以 wolfer168/es2-webmud main 最新核對 commit b5182ee3ef2e04225417f1bee07a618efdf55d46 為來源。",
+    "更新前固定以 wolfer168/es2-webmud main 最新核對 commit b4b651cdc19ba23edf98959db45906e331b02012 為來源。",
     "鏡像只保留來源 Mudlib 當前存在的檔案。",
     "KING runtime overlay 依來源同路徑覆蓋；不刪除來源中不存在的 KING 專屬檔案。",
     "Pinned Original ES2 checkout 僅供比較，絕不修改。",
