@@ -56,13 +56,15 @@ def main() -> None:
         "custom/wizroom/npc/pill_boy.c",
         "custom/zhenwu/npc/obj/qiyong_military_manual.c",
         "d/snowkeep/npc/obj/yulan_military_treatise.c",
-        "data/chinese.o",
-        "data/emoted.o",
     ):
         assert (SOURCE / rel).is_file(), f"SOURCE_MISSING: {rel}"
         assert (RUNTIME / rel).is_file(), f"KING_RUNTIME_MISSING: {rel}"
 
-    print("ES2M_20261206_KING_INTEGRATION_PASS furnace=3/3 clan_core=8/8 other_new_files=7/7")
+    # .o 是來源資料鏡像中的編譯資料，不當作 LPC Runtime overlay 檔案複製。
+    for rel in ("data/chinese.o", "data/emoted.o"):
+        assert (SOURCE / rel).is_file(), f"SOURCE_DATA_MISSING: {rel}"
+
+    print("ES2M_20261206_KING_INTEGRATION_PASS furnace=3/3 clan_core=8/8 lpc_new_files=5/5 source_data=2/2")
     print("STATUS=SOURCE_RUNTIME_STATIC_CONTRACT; GAMEPLAY_REQUIRES_DRIVER_E2E")
 
 if __name__ == "__main__":
