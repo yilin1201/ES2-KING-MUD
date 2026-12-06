@@ -28,6 +28,18 @@ on:
       - 'scripts/test_es2m_latest_martial_lpc_load.sh'
       # 同步程式異動時，也執行 ES2M／KING 既有相容性回歸測試。
       - 'scripts/sync_es2m_new_files_to_king.py'
+      - 'scripts/test_es2m_20261206_furnace_and_clan_integration.py'
+      - 'es2m_source_mirror/mudlib/daemon/misc/heat_b.h'
+      - 'es2m_source_mirror/mudlib/daemon/misc/heat_commands.c'
+      - 'es2m_source_mirror/mudlib/obj/alchemist/heat_furnace.c'
+      - 'es2_king_expansion/runtime/mudlib/daemon/misc/heat_b.h'
+      - 'es2_king_expansion/runtime/mudlib/daemon/misc/heat_commands.c'
+      - 'es2_king_expansion/runtime/mudlib/obj/alchemist/heat_furnace.c'
+      - 'es2_king_expansion/runtime/mudlib/cmds/arch/clanset.c'
+      - 'es2_king_expansion/runtime/mudlib/d/snow/clan_*.c'
+      - 'es2_king_expansion/runtime/mudlib/d/snow/clan_room.h'
+      - 'es2_king_expansion/runtime/mudlib/daemon/board/clan_board.c'
+      - 'es2_king_expansion/runtime/mudlib/daemon/misc/clan_d.c'
       - 'Dockerfile'
   pull_request:
     paths:
@@ -54,6 +66,18 @@ on:
       - 'scripts/test_es2m_latest_martial_lpc_load.sh'
       # 同步程式異動時，也執行 ES2M／KING 既有相容性回歸測試。
       - 'scripts/sync_es2m_new_files_to_king.py'
+      - 'scripts/test_es2m_20261206_furnace_and_clan_integration.py'
+      - 'es2m_source_mirror/mudlib/daemon/misc/heat_b.h'
+      - 'es2m_source_mirror/mudlib/daemon/misc/heat_commands.c'
+      - 'es2m_source_mirror/mudlib/obj/alchemist/heat_furnace.c'
+      - 'es2_king_expansion/runtime/mudlib/daemon/misc/heat_b.h'
+      - 'es2_king_expansion/runtime/mudlib/daemon/misc/heat_commands.c'
+      - 'es2_king_expansion/runtime/mudlib/obj/alchemist/heat_furnace.c'
+      - 'es2_king_expansion/runtime/mudlib/cmds/arch/clanset.c'
+      - 'es2_king_expansion/runtime/mudlib/d/snow/clan_*.c'
+      - 'es2_king_expansion/runtime/mudlib/d/snow/clan_room.h'
+      - 'es2_king_expansion/runtime/mudlib/daemon/board/clan_board.c'
+      - 'es2_king_expansion/runtime/mudlib/daemon/misc/clan_d.c'
       - 'Dockerfile'
 
 permissions:
@@ -78,3 +102,5 @@ jobs:
         run: bash -n scripts/test_es2m_latest_martial_lpc_load.sh
       - name: Verify pinned ES2M snapshot contracts
         run: python3 scripts/test_es2m_update_snapshot.py
+      - name: Verify ES2M 2026-12-06 furnace and clan runtime integration
+        run: python3 scripts/test_es2m_20261206_furnace_and_clan_integration.py
