@@ -244,6 +244,10 @@ valid_write(string file, object user, string func)
 
 #ifdef	SAVE_USER
 
+    // 玩家升級或 backup 指令時，把自己的存檔複製成 .backup（2026-12-05）。
+    if( func=="cp" && file==user_data(euid) + ".backup" )
+	return 1;
+
     if( func=="save_object"
     &&  (file==user_data(euid) || file==login_data(euid)
 	|| file==mail_data(euid)) )

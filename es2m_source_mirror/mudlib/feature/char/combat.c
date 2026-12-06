@@ -32,7 +32,8 @@ query_strength (string application)
     switch(application) {
     case "attack":	// Strength to perform an attack.
 	return query_attr("str") * query_attr("cor") * 150
-		+ query_stat("kee") * 30;
+		+ query_stat("kee") * 30
+		+ query_temp("apply/strength");   // 暫時力道加成（狂擊亂鬥，使用者同意，2026-12-04）
     case "defense":	// Strength to defense against attack.
 	return query_attr("str") * query_attr("cps") * 150
 		+ query_stat("kee") * 30;
@@ -308,6 +309,8 @@ private int parry_attack(int strength, object from)
         int mult = (int)daemon->parry_multiplier(this_object());
         if( mult > 1 ) max *= mult;
     }
+    // 狂擊亂鬥的攻勢毫無章法、難以防禦：對手的格擋上限打 5 折（使用者同意，2026-12-04）。
+    if( objectp(attacker) && attacker->query_temp("berserking") ) max /= 2;
     if( max < 1 ) return 0;
 
     block = 1 + random(max);
@@ -478,9 +481,13 @@ receive_damage (int damage, object from, object attacker)
         string stat;
         object ob;
 
-	// fix all exhausted stats to zero.
+	// 比試落敗（不是 kill）：氣、精、神被打成負值也不昏倒，落敗時補正回 0；
+	// kill 狀態的負值照舊昏倒。形體仍留 1，避免死亡。
         foreach(stat, ob in flag)
-            set_stat_current(stat, 1);
+            set_stat_current(stat, stat == "HP" ? 1 : 0);
+
+	// 比試輸了疲勞 +10（疲勞到 80 就不能再用 fight 指令主動比試，見 cmds/std/fight.c）。
+	if( userp(this_object()) ) supplement_stat("fatigue", 10);
 
 	clear_statistic_flags();
 

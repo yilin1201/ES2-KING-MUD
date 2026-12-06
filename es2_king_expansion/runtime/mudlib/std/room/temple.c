@@ -6,7 +6,10 @@ author: Annihilator <taedlar@gmail.com>
 
 inherit ROOM;
 
+// 原本是空的，蓋掉了 ROOM 的 setup()：房間沒有設定 euid，也不會重置，
+// 房間裡的 NPC（例如寶蓮寺住持）生不出來。改為沿用 ROOM 的 setup()（2026-12-05）。
 void setup() {
+  ::setup();
 }
 
 void init() {

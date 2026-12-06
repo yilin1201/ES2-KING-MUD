@@ -3,9 +3,16 @@
 #include <ansi.h>
 inherit F_CLEAN_UP;
 
+// 玩家聯署建幫暫時關閉，程式保留（docs/CLAN_HALL.md，使用者指示 2026-12-06）；
+// 幫派一律由巫師以 clanset 設立。日後要開放，把 0 改成 1。
+#define ESTABLISH_OPEN 0
+
 int main(object me, string arg)
 {
 	object who;
+
+	if( !ESTABLISH_OPEN )
+		return notify_fail("開宗立派之事﹐眼下一律由天朝統一安排﹐暫不受理。\n");
 
 	if( !arg ) {
 		if( me->query("level") < 50 
@@ -134,7 +141,7 @@ private void confirm_rank(string yn, object me)
         me->save();
 #endif
 	message("system", HIW"天朝公告: "+me->query("clan/clan_name")
-	+"已由"+me->name()+"創立完成, 開始招收幫眾!!\n"NOR, users());
+	+"已由"+me->name()+"創立完成, 開始招收幫眾!!\n"NOR, filter_array(users(), (: environment($1) :)));
 	mark = new("/obj/clan_symbol");
 	mark->move(me);
 	return;		

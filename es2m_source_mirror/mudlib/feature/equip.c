@@ -216,7 +216,7 @@ inflict_damage(int strength, object victim)
     class damage_parameter dam;
     object owner;
     string skill;
-    int damage, weight, max_bonus, bonus = 0;
+    int damage, weight, max_bonus, bonus = 0, exp;
 
 
     owner = environment();
@@ -256,10 +256,14 @@ inflict_damage(int strength, object victim)
         damage = dam->multipler * dam->range;
         // 重擊術經驗（使用者定案，2026-10-12）：
         // random(1+加成上限) × (1 + 重擊術等級/20) × 膂力/5，
-        // 每把武器各自判定，雙持時兩手都可獲得；improve_skill() 另乘人物等級加成。
-        owner->improve_skill("powerblow", random(1 + max_bonus)
+        // 每把武器各自判定，雙持時兩手都可獲得；另乘人物等級加成。
+        // 武器是一般物品，沒有權限呼叫玩家受保護的 improve_skill()（會出錯並讓
+        // 玩家心跳停掉、不再出招），改用不受保護、算法相同的 improve_skill_exact()；
+        // 原本 improve_skill() 點數為 0 時算 1，這裡照舊（2026-12-05）。
+        exp = random(1 + max_bonus)
             * (1 + owner->query_skill("powerblow", 1) / 20)
-            * owner->query_attr("str") / 5);
+            * owner->query_attr("str") / 5;
+        owner->improve_skill_exact("powerblow", exp > 0 ? exp : 1);
     }
     else damage = dam->multipler * (1+random(dam->range));
 

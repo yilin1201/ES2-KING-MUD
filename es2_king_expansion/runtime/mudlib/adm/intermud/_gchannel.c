@@ -60,7 +60,7 @@ void
 send(string ch, string id, string name, string msg, int emote, function flt)
 {
     string mid;
-    mapping info, mud;
+    mapping info, mud, list;
 
     SECURED_INTERMUD_API;
 
@@ -76,7 +76,11 @@ send(string ch, string id, string name, string msg, int emote, function flt)
 
     if( emote ) info["EMOTE"] = "YES";
 
-    foreach(mid, mud in INTERMUD_D->query_mudlist())
+    // 還沒跟任何 MUD 取得聯繫時，列表是 0，不必送出（2026-12-05）。
+    list = INTERMUD_D->query_mudlist();
+    if( !mapp(list) ) return;
+
+    foreach(mid, mud in list)
     {
 	if( ! evaluate( flt, mud ) ) continue;
 	INTERMUD_D->send_event(mud["HOSTADDRESS"], mud["PORTUDP"],

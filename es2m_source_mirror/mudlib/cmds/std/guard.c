@@ -28,8 +28,27 @@ int main(object me, string arg)
         }
 
         if( arg=="cancel" ) {
-                write("Ok.\n");
+                object *items;
+                int i, n = 0;
+
+                // guard cancel 取消一切保護：保護的人物，以及看守中的物品（不論在哪個房間）。
+                items = me->query_temp("guard_items");
+                if( !arrayp(items) ) items = ({});
+                items += all_inventory(environment(me));
+                for( i = 0; i < sizeof(items); i++ ) {
+                        if( !objectp(items[i]) ) continue;
+                        if( items[i]->query_temp("guard_owner") != getuid(me) ) continue;
+                        items[i]->delete_temp("guard_owner");
+                        write("你不再看守" + items[i]->name() + "。\n");
+                        n++;
+                }
+                me->delete_temp("guard_items");
+                if( me->query_guarding() ) {
+                        write("你不再保護" + me->query_guarding()->name() + "。\n");
+                        n++;
+                }
                 me->guard_ob(0);
+                if( !n ) write("你現在並沒有保護任何人或看守任何東西。\n");
                 return 1;
         }
 
@@ -48,6 +67,11 @@ int main(object me, string arg)
                 if( ob->query("no_get") )
                         return notify_fail(ob->name() + "不需要你看守。\n");
                 ob->set_temp("guard_owner", getuid(me));
+                // 記下看守的物品，讓 guard cancel 能一併取消。
+                if( !arrayp(me->query_temp("guard_items")) )
+                        me->set_temp("guard_items", ({}));
+                me->set_temp("guard_items",
+                        filter_array(me->query_temp("guard_items"), (: objectp :)) + ({ ob }));
                 write("你開始看守著" + ob->name() + "，除了你沒有人能拿走。\n");
                 return 1;
         }
@@ -76,10 +100,10 @@ int help(object me)
 guard <物品> 可以看守地上的東西（容器也可以）：看守期間只有你能拿走，別人
 拿取會被擋下；容器被看守時，別人拿不走容器，也拿不出裡面的東西，但依然可以
 從裡面取水來喝。你離開房間後看守暫時失效，回到房間又會自動生效，不必重下指
-令。用 guard cancel <物品> 可以取消看守。
+令。用 guard cancel <物品> 可以只取消看守那樣東西。
 
-要取消 guard 模式﹐可以用 guard cancel﹐不加任何參數則顯示你目前所保護的對
-象‧
+guard cancel 會取消一切保護，包括你保護的人物，以及所有看守中的物品；不加
+任何參數的 guard 則顯示你目前所保護的對象。
 TEXT
         );
         return 1;

@@ -38,6 +38,10 @@ private void create()
     mm_minus = 40;
     mm_coef  = 10;
 
+    /* 中文名稱登記到字典：skills 等指令顯示中文（字典沒載到新的 data/chinese.o 時也不會顯示英文）。 */
+    if( to_chinese("survival") == "survival" ) CHINESE_D->add_translate("survival", "野戰技巧");
+    if( to_chinese("strategy") == "strategy" ) CHINESE_D->add_translate("strategy", "戰術兵法");
+
     DAEMON_D->register_skill_daemon("survival");
     setup();
 }
@@ -59,7 +63,7 @@ private int check_member(object me)
     return is_faction(me, FACTION) && !me->query("soldier/from_fighter");
 }
 
-/* 急救：戰鬥中不能用；耗 50 神，自己停頓 1 tick；精 += dex × 等級 / 50，氣 += con × 等級 / 40。 */
+/* 急救：戰鬥中不能用；耗 50 神，自己停頓 1 tick；精 += dex × 戰術兵法等級 / 50，氣 += con × 戰術兵法等級 / 20（使用者指示，2026-12-04）。 */
 private int do_first_aid(object me)
 {
     int lv, gin, kee;
@@ -69,9 +73,9 @@ private int do_first_aid(object me)
     if( me->query_stat("sen") <= AID_COST )
         return notify_fail("你的神不足﹐沒法靜下心來處理傷口。\n");
 
-    lv  = me->query_skill("survival", 1);
+    lv  = me->query_skill("strategy", 1);   // 戰術兵法（基本技能）的等級
     gin = me->query_attr("dex") * lv / 50;
-    kee = me->query_attr("con") * lv / 40;
+    kee = me->query_attr("con") * lv / 20;
 
     me->consume_stat("sen", AID_COST);
     message_vision(HIY "$N週身傷痕纍纍﹐無奈只好暫時退卻﹐緊急處理自己的傷口。\n" NOR, me, 0, 1);
