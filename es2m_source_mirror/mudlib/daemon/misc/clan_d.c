@@ -1,10 +1,11 @@
-// /daemon/misc/clan_d.c — 幫派信物與幫派專屬房間的管理。
+// /daemon/misc/clan_d.c — 幫派身分令牌（原名幫派信物）與幫派專屬房間的管理。
 // 設計見 docs/CLAN_HALL.md（使用者指示，2026-12-06）。
 //
 // 負責四件事：
 //   1. 幫派房間：/d/clan 的十二個範本（大門、大廳、珍寶閣、庫房內、演武場、木樁林、靈丹閣、練功房），
 //      每個幫派第一次有人進去時才各複製一份，之後一直留著；不同幫派的複本互相看不到、走不過去。
-//   2. checkin：在雪亭鎮廣場西邊，持有信物的幫眾進入自己幫派的大門；巫師可指定幫派。
+//   2. checkin：在雪亭驛（/d/snow/post_office），持有信物的幫眾進入自己幫派的大門；巫師可指定幫派。
+//      入口 2026-12-14 從雪亭鎮廣場西邊搬到雪亭驛（使用者指示）。
 //   3. 還陽補發：被殺時信物毀掉，主人還陽、醒過來後自動補一個；多帶的信物整理成一個。
 //   4. 幫派佈告欄：每個幫派的大廳各掛一面，留言依幫派序號分開存（使用者指示，2026-12-07）。
 //   5. 離線發放與回收：巫師用 clanset 處理不在線上的人時，先記在這裡，
@@ -16,10 +17,12 @@
 
 inherit F_SAVE;
 
-#define SYMBOL       "/obj/clan_symbol"
+#define SYMBOL       "/obj/clan_mark"
 #define CLAN_BOARD   "/daemon/board/clan_board"
 #define CLANSET_CMD  "/cmds/arch/clanset"
-#define ENTRANCE     "/d/snow/square_w"
+#define ENTRANCE     "/d/snow/post_office"
+// 已經不是幫眾、起點卻還在幫派大廳的人，改落在這裡（沒有跟著入口搬家）。
+#define LEFT_ROOM    "/d/snow/square_w"
 // 每個幫派的房間：代號 -> 範本，十二間各一個範本，放在 /d/clan（使用者指示，2026-12-07）。
 #define ROOM_FILES   ([ "gate"     : "/d/clan/gate", \
                         "hall"     : "/d/clan/hall", \
@@ -192,10 +195,10 @@ private void dissolve_member(object who, string name, int keep_symbol)
     object ob;
 
     apply_clan(who, "none");
-    if( who->query("startroom") == NEW_HALL ) who->set("startroom", ENTRANCE);
+    if( who->query("startroom") == NEW_HALL ) who->set("startroom", LEFT_ROOM);
     if( !keep_symbol )
-        while( objectp(ob = present("clan symbol", who)) ) destruct(ob);
-    tell_object(who, HIY "你所屬的" + name + "已經解散﹐那枚幫派信物也已收回。\n" NOR);
+        while( objectp(ob = present("clan mark", who)) ) destruct(ob);
+    tell_object(who, HIY "你所屬的" + name + "已經解散﹐那塊身分令牌也已收回。\n" NOR);
 }
 
 // 解散幫派。回傳該幫派原本的序號（佈告欄 clan_N 的 N），失敗回傳 0。
@@ -247,10 +250,10 @@ private void fix_startroom(object owner)
     string room = owner->query("startroom");
 
     if( !stringp(room) || strsrch(room, LEGACY_PREFIX) != 0 ) return;
-    owner->set("startroom", stringp(owner->query("clan/clan_name")) ? NEW_HALL : ENTRANCE);
+    owner->set("startroom", stringp(owner->query("clan/clan_name")) ? NEW_HALL : LEFT_ROOM);
 }
 
-// ---------- 信物載入時的處理（/obj/clan_symbol.c 的 autoload 呼叫） ----------
+// ---------- 令牌載入時的處理（/obj/clan_mark.c 的 autoload 呼叫） ----------
 
 // 回傳 0 表示這枚信物不該存在（已被回收），由信物自行消失。
 int settle(object owner)
@@ -264,9 +267,9 @@ int settle(object owner)
         map_delete(pending, id);
         save();
         if( name == "none" )
-            tell_object(owner, HIY "你被除去了幫籍﹐那枚幫派信物也已收回。\n" NOR);
+            tell_object(owner, HIY "你被除去了幫籍﹐那塊身分令牌也已收回。\n" NOR);
         else
-            tell_object(owner, HIY "你收到一枚" + name + "的幫派信物﹐從此便是" + name + "的一員了。\n" NOR);
+            tell_object(owner, HIY "你收到一塊" + name + "的身分令牌﹐從此便是" + name + "的一員了。\n" NOR);
     }
     // 離線時幫派被解散了。
     if( is_dissolved(name = owner->query("clan/clan_name")) )
@@ -398,7 +401,7 @@ object query_room_by_file(string name, string file)
     return query_room(name, "gate");
 }
 
-// checkin：信物與廣場西邊（巫師用）都呼叫這裡。
+// checkin：信物與雪亭驛（巫師用）都呼叫這裡。
 int do_checkin(object me, string arg)
 {
     string name;
@@ -413,7 +416,7 @@ int do_checkin(object me, string arg)
         name = arg;
     } else {
         name = me->query("clan/clan_name");
-        if( !stringp(name) || (!wizardp(me) && !present("clan symbol", me)) ) {
+        if( !stringp(name) || (!wizardp(me) && !present("clan mark", me)) ) {
             if( wizardp(me) )
                 return notify_fail(sizeof(query_clans())
                     ? "要去哪一個幫派﹖目前的幫派有﹕" + implode(query_clans(), "、") + "\n"
@@ -428,7 +431,7 @@ int do_checkin(object me, string arg)
     if( !objectp(hall = query_room(name, "gate")) )
         return notify_fail("一時之間﹐你竟找不著回幫的門路。\n");
 
-    message("vision", me->name() + "朝四下望了一眼﹐身形一閃﹐便不知去向。\n", env, me);
+    // 離開時不給原地的人看到任何敘述（使用者指示，2026-12-14）。
     if( !me->move(hall) ) return 1;
     message("vision", me->name() + "走了進來。\n", hall, me);
     return 1;

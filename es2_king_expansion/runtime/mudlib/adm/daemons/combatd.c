@@ -361,6 +361,12 @@ fight (object me, object victim, string skill, mapping action, object weapon)
     if( ( userp(me) && !interactive(me) ) 
     || ( userp(victim) && !interactive(victim) ) ) return 0;
 
+    // 比試已宣告勝負（雙方收招），也不是 kill，就不再出手，不必每套武功各自檢查。
+    // 對手剛落敗、勝負還沒宣告（同一回合）時，這一回合剩下的招式照打完
+    // （使用者指示，2026-12-11、2026-12-12）。
+    if( !me->is_fighting(victim) && !me->is_killing(victim)
+    &&  !victim->query_temp("fight_lose_pending") ) return 0;
+
     me->set_combat_message(action["action"]);
     me->set_temp("last_action", action);
 
@@ -458,7 +464,8 @@ fight (object me, object victim, string skill, mapping action, object weapon)
 
         me->set_temp("absorb_message", 0);
         victim->delete_temp("parry_result");
-        if( !action["must_hit"] && !dummy )
+        /* 招式帶 no_parry（例如多羅葉掌）時可以閃躲，但不讓對方格擋（使用者同意，2026-12-12）。 */
+        if( !action["must_hit"] && !action["no_parry"] && !dummy )
             strength -= (int)victim->absorb(ability, strength,
                     weapon ? weapon : me);
         absorb_msg = me->query_temp("absorb_message");
@@ -674,8 +681,9 @@ start_aggressive (object me, object obj)
     me->attack(obj);
 }
 
-// 阿修羅與 NPC 相遇時主動出手：出手機率 = 100 - 定力 x 3（最低 30%）。
-// 只用 fight，不用 kill：雙方都不會下死手，打輸只會昏倒，玩家可以 halt 停手。
+// 阿修羅與人（NPC 或其他玩家）相遇時主動出手：出手機率 = 100 - 定力 x 3（最低 30%）。
+// 只用 fight，不用 kill：雙方都不會下死手，最多打到一方比試落敗，玩家可以 halt 停手。
+// 對玩家出手不必對方同意（使用者指示，2026-12-13）。
 void
 start_ashura (object me, object obj)
 {
@@ -683,7 +691,7 @@ start_ashura (object me, object obj)
 
     if( !me || !obj ) return;
 
-    if( !userp(me) || userp(obj)                // 只有阿修羅玩家對 NPC
+    if( !userp(me) || me == obj                 // 只有阿修羅玩家會主動出手
     ||  me->is_fighting()                       // Are we busy fighting?
     ||  !living(me) || !living(obj)             // Are we capable for a fight?
     ||  !interactive(me)                        // Is player net dead?
@@ -693,6 +701,19 @@ start_ashura (object me, object obj)
     ||  obj->query("life_form") == "ghost"
     ||  !obj->visible(me)                       // 看不見的對象不會出手
     )   return;
+
+    /* 比照 fight 指令的限制：自己太疲勞或氣力已盡不出手；對方剛落敗（氣是 0）不再找他。 */
+    if( me->query_stat("fatigue") >= 80
+    ||  (me->query_stat_maximum("kee") > 0 && me->query_stat_current("kee") <= 0)
+    ||  (obj->query_stat_maximum("kee") > 0 && obj->query_stat_current("kee") <= 0) )
+        return;
+
+    /* 對玩家：對方要在線上、不是自己的師父，也不是正在跟自己打。 */
+    if( userp(obj)
+    &&  ( !interactive(obj)
+       || me->is_apprentice_of(obj)
+       || obj->is_fighting(me) ) )
+        return;
 
     chance = 100 - (int)me->query_attr("cps") * 3;
     if( chance < 30 ) chance = 30;

@@ -9,10 +9,10 @@ void create()
     set_name("幽冥刀", ({ "styx blade", "blade" }));
     set_weight(4000);
     init_damage(2, 13, 80, 0, "blade");
-    init_damage(2, 6, 80, 0, "secondhand blade");
+    init_damage(2, 13, 80, 0, "secondhand blade");
 
     if( !clonep() ) {
-        set("wield_as", ({ "secondhand blade", "blade" }));
+        set("wield_as", ({ "blade", "secondhand blade" }));
         set("unit", "把");
         set("value", 70000);
         set("long",

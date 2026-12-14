@@ -260,7 +260,9 @@ absorb (int ability, int strength, object from)
  *   超過對方         → 格擋，傷害減少（1 + 招架等級 / 20）%
  *   達到對方 2.5 倍  → 完全擋下，不受傷
  * 學過重擋（heavy_parry）時格擋力道上限放大：對方有內功 ×5，沒有 ×2。
- * 空手也可以格擋。招架等級沿用 query_skill("parry")（有 enable 招架武功時取平均）。
+ * 空手（含野獸、空手的 NPC）只能格擋空手的攻擊，擋不了兵器；拿兵器的人兩種都能格擋。
+ * 空手面對兵器時不格擋，也不得招架經驗（使用者指示，2026-12-14）。
+ * 招架等級沿用 query_skill("parry")（有 enable 招架武功時取平均）。
  * 結果記在自己的 temp：parry_result（1 格擋、2 完全擋下）、parry_reduce（減傷 %），
  * 由 COMBAT_D->fight() 讀取。
  * enable 在招架上的武功可以實作：
@@ -284,6 +286,18 @@ private int parry_force_bonus()
     return bonus;
 }
 
+/* 手上是否拿著兵器（裝備中的兵器記在 temp 的 weapon/<種類>）。 */
+private int holding_weapon()
+{
+    mapping w;
+    mixed ob;
+
+    if( !mapp(w = query_temp("weapon")) ) return 0;
+    foreach(ob in values(w))
+        if( objectp(ob) && environment(ob) == this_object() ) return 1;
+    return 0;
+}
+
 private int parry_attack(int strength, object from)
 {
     object attacker, daemon;
@@ -291,6 +305,14 @@ private int parry_attack(int strength, object from)
     int sk, max, block, full, reduce;
 
     if( strength < 1 ) return 0;
+
+    // 空手擋不了兵器（from 不是人物就是兵器）；空手對空手照常格擋（使用者指示，2026-12-14）。
+    // 這時戰鬥訊息顯示「招架不住」，其他沒擋到的情況照舊是「招架不及」。
+    if( !from->is_character() && !holding_weapon() ) {
+        attacker = environment(from);
+        if( objectp(attacker) ) attacker->set_temp("absorb_message", "$n招架不住");
+        return 0;
+    }
 
     attacker = from->is_character() ? from : environment(from);
 
@@ -412,6 +434,10 @@ receive_damage (int damage, object from, object attacker)
     kill_mode = objectp(attacker) ? attacker->is_killing(this_object()) : 0;
     from_type = objectp(from) ? from->query("material") : "unknown";
 
+    // 比試剛落敗、勝負還沒宣告（同一回合）：對手剩下的招式照打照顯示，但氣精神已在底線，
+    // 不再往下扣，免得被打成負值而昏倒（使用者指示，2026-12-12）。
+    if( !kill_mode && query_temp("fight_lose_pending") ) return damage;
+
     // Damage this character according the life form it is in.
     // Currently the default form is living, which is, damage kee.
     switch( query("life_form") ) {
@@ -473,8 +499,12 @@ receive_damage (int damage, object from, object attacker)
     //    code to check, so let give it a chance in next turn.)
     // 3. This character is exhausting in next turn.
     //
+    // 4. 雙方還在交手中。比試一判落敗就收招（remove_all_enemy），之後不在交手中，
+    //    連擊剩下的招式再打中也不會重複判定落敗（使用者指示，2026-12-11）。
+    //    沒有出手者（非戰鬥來源的傷害）照舊判定。
     if(	!kill_mode 
     &&	!is_killing()
+    &&	(!objectp(attacker) || is_fighting(attacker))
     &&	mapp(flag = query_exhausted())
     &&	(flag["gin"] || flag["kee"] || flag["sen"] || flag["HP"]) )
     {
@@ -494,10 +524,28 @@ receive_damage (int damage, object from, object attacker)
         // ask all enemy to stop, they've done enough.
         remove_all_enemy();
 
-        call_out("lose_fight", 0, attacker);
+        // 勝負等這一回合的招式打完才宣告（settle_lose_fight）。宣告前，對手這一回合
+        // 剩下的招式照打（見 COMBAT_D->fight()）；宣告後一律停手（使用者指示，2026-12-12）。
+        set_temp("fight_lose_pending", 1);
+        call_out("settle_lose_fight", 0, attacker);
         return damage;
     }
 
     return damage;
+}
+
+// settle_lose_fight()
+//
+// 宣告比試落敗。同一回合剩下的招式可能又把氣、精、神打成負值，這裡再補正一次
+// （形體留 1），然後才宣告勝負；之後不在交手中，任何招式都不再出手。
+void
+settle_lose_fight (object attacker)
+{
+    foreach(string st in ({ "gin", "kee", "sen" }))
+        if( query_stat_maximum(st) && query_stat(st) < 0 ) set_stat_current(st, 0);
+    if( query_stat_maximum("HP") && query_stat("HP") < 1 ) set_stat_current("HP", 1);
+    clear_statistic_flags();
+    delete_temp("fight_lose_pending");
+    this_object()->lose_fight(attacker);
 }
 
