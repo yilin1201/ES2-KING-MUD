@@ -2,19 +2,9 @@
 
 #include <npc.h>
 inherit F_FIGHTER;
+inherit F_BANDIT;   // 土匪檔：預設主動攻擊，殺死的軍人得到戰場功勳
 
 // 看到玩家就下殺手（照老松林土匪）。
-void init()
-{
-    object ob = this_player();
-
-    ::init();
-    if( objectp(ob) && userp(ob) && living(this_object()) && !is_fighting(ob)
-    &&  !environment()->query("no_fight") && visible(ob) ) {
-        kill_ob(ob);
-    }
-}
-
 void create()
 {
     seteuid(getuid());
@@ -31,7 +21,6 @@ LONG
     set_skill("dodge", 20);
     set_skill("parry", 20);
     set_skill("unarmed", 20);
-    set("bounty", ([ "military service": 45 ]));   // 擊殺者獲得戰場功勳
     set_power("B");
     setup();
     carry_object("/obj/area/obj/longsword")->wield();

@@ -2,6 +2,7 @@
 
 #include <npc.h>
 inherit F_FIGHTER;
+inherit F_BANDIT;   // 土匪檔：預設主動攻擊，殺死的軍人得到戰場功勳
 
 void create()
 {
@@ -22,8 +23,8 @@ LONG
     set_skill("dodge", 100);
     set_skill("parry", 100);
     set_skill("unarmed", 100);
-    set("bounty", ([ "military service": 1000 ]));
     set_power("A");
+    set("attitude", "peaceful");   // 不主動攻擊（土匪檔預設主動攻擊，使用者指示 2026-12-17）
     setup();
     carry_object("/d/swaylan/forest/npc/obj/needle_sword")->wield();      // 雙鬢鋏
     carry_object("/d/swaylan/forest/npc/obj/dragon_jade_robe")->wear();    // 龍鱗璧玉袍

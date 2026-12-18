@@ -3,6 +3,7 @@
 
 #include <npc.h>
 inherit F_FIGHTER;
+inherit F_BANDIT;   // 土匪檔：預設主動攻擊，殺死的軍人得到戰場功勳
 
 void create()
 {

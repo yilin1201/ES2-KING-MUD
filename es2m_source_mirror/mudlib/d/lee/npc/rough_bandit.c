@@ -19,11 +19,9 @@ void create()
     map_skill("blade", "rough-blade");
     map_skill("secondhand blade", "rough-blade");
     map_skill("parry", "rough-blade");
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 100 ]));
     set_power("A");
     setup_raider();
     setup();
-    carry_object("/d/lee/npc/obj/goat_blade")->wield("blade");
-    carry_object("/d/lee/npc/obj/horn_blade")->wield("secondhand blade");
+    carry_object("/d/npc/obj/goat_blade")->wield("blade");
+    carry_object("/d/npc/obj/horn_blade")->wield("secondhand blade");
 }

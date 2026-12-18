@@ -11,6 +11,7 @@ LEGACY NPC. 名稱、英文 ID、敘述、年紀、性別、種族、裝備取�
 #include "/daemon/misc/heat_b.h"
 
 inherit "/custom/legacy_npc/legacy_npc";
+inherit "/feature/npc/bandit.c";   // 土匪檔（F_BANDIT）：預設主動攻擊，殺死的軍人得到戰場功勳
 
 void create()
 {
@@ -32,7 +33,6 @@ void create()
         "刀在手更如虎添翼, 近年來不少高手魂飛虎紋刀下, 在武林中已\n"
         "是惡名昭彰, 他正滿臉邪氣惡狠狠地盯著你。\n");
     set("custom_faction", "fighter.tiger");   // 虎刀門（docs/martial_arts/門派武功對照表.md）
-    set("legacy_aggressive", 1);   // 2026-12-13 使用者指示：張霸是土匪，見到房間裡的玩家都會出手
     set_attr("cor", 45);
     set_attr("str", 40);
     set_attr("con", 60);   // 根骨 60
@@ -42,8 +42,6 @@ void create()
     map_skill("force", "tiger force");
     set_stat_maximum("gin", 1500);
     set_stat_maximum("kee", 2000);
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 1000 ]));
     set_power("S");
     setup();
     set_recovery(3);   // 吃三次藥（共用機制，見 std/char/npc.c）
@@ -63,14 +61,22 @@ void create()
 }
 
 // 跟玩家見面就催動瘋虎強盛勢。
+// 見到玩家就催動瘋虎功。延後一下再催，讓玩家先看到房間敘述：init() 在玩家移動途中就會被呼叫，
+// 那時房間敘述還沒顯示（使用者回報，2026-12-17）。
 void init()
 {
     object ob = this_player();
 
     ::init();
-    if( objectp(ob) && userp(ob) && living(this_object()) && visible(ob)
-    &&  !query_temp("tiger_force/powerup") )
-        exert_function("powerup");
+    if( objectp(ob) && userp(ob) )
+        call_out("powerup_on_sight", 1, ob);
+}
+
+void powerup_on_sight(object ob)
+{
+    if( !objectp(ob) || !living(this_object()) || environment(ob) != environment() ) return;
+    if( !ob->visible(this_object()) || query_temp("tiger_force/powerup") ) return;
+    exert_function("powerup");
 }
 
 // 被玩家打死：先留遺言，再橫刀自刎（取代一般的死亡訊息），屍體旁掉出張霸的人頭。

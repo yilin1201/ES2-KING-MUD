@@ -18,10 +18,8 @@ void create()
     set_skill("rough-blade", 70);
     map_skill("blade", "rough-blade");
     map_skill("parry", "rough-blade");
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 80 ]));
     set_power("B");
     setup_raider();
     setup();
-    carry_object("/d/lee/npc/obj/goat_blade")->wield("blade");
+    carry_object("/d/npc/obj/goat_blade")->wield("blade");
 }

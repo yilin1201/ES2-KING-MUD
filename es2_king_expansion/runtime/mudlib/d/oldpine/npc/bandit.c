@@ -3,20 +3,10 @@
 #include <npc.h>
 
 inherit F_FIGHTER;
+inherit F_BANDIT;   // 土匪檔：預設主動攻擊，殺死的軍人得到戰場功勳
 
 
 // 看到玩家就下殺手（kill），玩家昏倒後也會繼續攻擊直到死亡。
-void init()
-{
-    object ob = this_player();
-
-    ::init();
-    if( objectp(ob) && userp(ob) && living(this_object()) && !is_fighting(ob)
-    &&  !environment()->query("no_fight") && visible(ob) ) {
-        kill_ob(ob);
-    }
-}
-
 void create()
 {
     seteuid(getuid());
@@ -33,8 +23,6 @@ LONG
     set_skill("dodge", 20);
     set_skill("parry", 20);
     set_skill("unarmed", 20);
-    // 擊殺者獲得戰場功勳。
-    set("bounty", ([ "military service": 15 ]));
     set_power("C");
     setup();
     carry_object("/obj/area/obj/blade")->wield();
