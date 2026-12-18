@@ -1,5 +1,5 @@
 name: Sync ES2M Files Into KING Overlay
-# 2026-12-15：依使用者授權同步 ES2M 最新來源；來源 HEAD 5023fb647442d0951c44ac4142a41483d8fd388f，KING 單向整合。
+# 2026-12-19：依使用者授權同步 ES2M 最新來源；來源 HEAD 8a1b2aafbff4e86dae83f78dc41d18e1478efce5，KING 單向整合。
 
 on:
   push:
@@ -41,9 +41,9 @@ jobs:
         run: |
           set -euo pipefail
           git clone --no-checkout https://github.com/wolfer168/es2-webmud.git /tmp/es2m-latest
-          git -C /tmp/es2m-latest checkout --detach 5023fb647442d0951c44ac4142a41483d8fd388f
+          git -C /tmp/es2m-latest checkout --detach 8a1b2aafbff4e86dae83f78dc41d18e1478efce5
           ES2M_COMMIT=$(git -C /tmp/es2m-latest rev-parse HEAD)
-          test "$ES2M_COMMIT" = "5023fb647442d0951c44ac4142a41483d8fd388f"
+          test "$ES2M_COMMIT" = "8a1b2aafbff4e86dae83f78dc41d18e1478efce5"
           echo "commit=$ES2M_COMMIT" >> "$GITHUB_OUTPUT"
           test -d /tmp/es2m-latest/source/upstream/mudlib
           mkdir -p es2m_source_mirror/mudlib
@@ -71,7 +71,7 @@ jobs:
               "hash_algorithm": "SHA-256",
               "files": files,
               "policy": [
-                  "更新前固定以 wolfer168/es2-webmud main 已核對 commit 5023fb647442d0951c44ac4142a41483d8fd388f 為來源。",
+                  "更新前固定以 wolfer168/es2-webmud main 已核對 commit 8a1b2aafbff4e86dae83f78dc41d18e1478efce5 為來源。",
                   "鏡像只保留來源 Mudlib 當前存在的檔案。",
                   "KING runtime overlay 依來源同路徑覆蓋；不刪除來源中不存在的 KING 專屬檔案。",
                   "Pinned Original ES2 checkout 僅供比較，絕不修改。",
