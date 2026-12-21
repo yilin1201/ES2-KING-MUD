@@ -37,8 +37,11 @@ def main() -> None:
     require('for suffix in (".c", ".lpc")' in apply_text,
             "套用腳本未兼容 Original／Neolith 的 .c 與 .lpc 檔名差異。")
     require(stake.is_file(), "Expansion 缺少 target_stake.c。")
-    require('set("training_dummy", 1);' in stake.read_text(encoding="utf-8"),
-            "target_stake 沒有標記 training_dummy。")
+    dummy_base = OVERLAY / "feature" / "npc" / "dummy.c"
+    require('inherit "/feature/npc/dummy";' in stake.read_text(encoding="utf-8"),
+            "target_stake 未沿用 ES2M 假人共用基底。")
+    require(dummy_base.is_file() and 'set("training_dummy", 1);' in dummy_base.read_text(encoding="utf-8"),
+            "ES2M 假人共用基底未設定 training_dummy。")
     require(teacher.is_file(), "Expansion 缺少 ES2M 私塾 teacher.c。")
     teacher_text = teacher.read_text(encoding="utf-8")
     require('improve_skill_exact("literate"' in teacher_text,
@@ -81,8 +84,11 @@ def main() -> None:
         require("ES2M TRAINING DUMMY KILL" in kill, "生成 Runtime kill 未套用假人分流。")
         require("ES2M TRAINING DUMMY LOOK" in look and '!obj->query("training_dummy")' in look,
                 "生成 Runtime look 仍顯示假人外貌／年齡。")
-        require(runtime_stake.is_file() and 'set("training_dummy", 1);' in runtime_stake.read_text(encoding="utf-8"),
-                "生成 Runtime 缺少假人物件。")
+        runtime_dummy_base = runtime / "feature" / "npc" / "dummy.c"
+        require(runtime_stake.is_file() and 'inherit "/feature/npc/dummy";' in runtime_stake.read_text(encoding="utf-8"),
+                "生成 Runtime target_stake 未沿用 ES2M 假人共用基底。")
+        require(runtime_dummy_base.is_file() and 'set("training_dummy", 1);' in runtime_dummy_base.read_text(encoding="utf-8"),
+                "生成 Runtime 缺少 ES2M 假人基底的 training_dummy 標記。")
         require("ES2-KING ORIGINAL SCHOLAR UTF-8 COMPATIBILITY" in runtime_teacher,
                 "生成 Runtime 私塾未套用 UTF-8 回答相容修正。")
 
