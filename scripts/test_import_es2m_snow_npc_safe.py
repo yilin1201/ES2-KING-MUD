@@ -26,5 +26,21 @@ class StageTest(unittest.TestCase):
             self.assertEqual(len(result["dependency_review"]),1)
             self.assertEqual((dst/"d/snow/npc/a.c").read_text(),"Original a")
             self.assertFalse((dst/"d/snow/npc/c.c").exists())
+    def test_archived_fallback_stages_removed_npc(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            latest, archive, runtime = (Path(tmp)/"latest", Path(tmp)/"archive", Path(tmp)/"runtime")
+            runtime.mkdir()
+            rel = Path("d/snow/npc/garrison.c")
+            archived = archive / rel
+            archived.parent.mkdir(parents=True, exist_ok=True)
+            archived.write_text("ARCHIVED GARRISON", encoding="utf-8")
+            row = {"source": str(rel), "source_present": True,
+                   "source_kind": "ARCHIVED_ES2M_FALLBACK",
+                   "missing_dependencies": [], "staged_dependencies": []}
+            with patch("import_es2m_snow_npc_safe.audit", return_value={"records": [row]}):
+                result = stage(latest, runtime, archive)
+            self.assertEqual(result["archived_fallback"], [str(rel)])
+            self.assertEqual((runtime / rel).read_text(), "ARCHIVED GARRISON")
+
 if __name__ == "__main__":
     unittest.main()
