@@ -98,3 +98,12 @@
 ## 7. 下一個執行工作
 
 先完成 W0：取得 ES2M 最新來源的完整同步結果、核對 KING overlay 報告，再建立可重現的 Runtime／Web baseline。W0 未通過前，不切換正式服務入口，也不宣稱全面 Web 化完成。
+
+## 8. ES2M 母版同步基準（2026-12-21）
+
+- Original ES2M 上游來源：`wolfer168/es2-webmud` 的 `main`，固定考證版本 `70adc9fa0efa152ed57f39bd36c3ac19893bd18e`。
+- 完整來源鏡像：2,785 個檔案；KING 同路徑資料一律以 ES2M master 為準，新增來源檔直接匯入，差異檔依來源覆蓋。
+- 最新匯入分類：新增 2、覆蓋 3、已一致 2,757；23 個 KING-only 檔案保留在 Expansion 分層，不冒稱 Original ES2M。
+- 振武軍營練武假人改採 ES2M `/feature/npc/dummy` 共用基底，並同步 `feature/char/condition.c` 的 training-dummy 狀態保護；Expansion 內同路徑也維持 ES2M master 格式。
+- Render Web Service 使用 KING 開發分支的 Docker Runtime；環境變數與 Owner Claim Secret 不以資料同步流程覆蓋。部署狀態只依 Render 實際 deployment 與公開健康檢查回報。
+- PR #13 維持 OPEN／NOT MERGED。
