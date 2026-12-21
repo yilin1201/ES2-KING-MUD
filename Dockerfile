@@ -87,6 +87,7 @@ RUN python3 scripts/test_king_yijinjing_damage.py /opt/es2-king/runtime/mudlib
 RUN cd scripts && python3 -m unittest -v test_audit_es2m_snow_npc_batch
 # ES2M Snow NPC source and dependency audit (static evidence, not gameplay PASS).
 RUN python3 scripts/audit_es2m_snow_npc_batch.py \
+    --snapshot /build/repository/es2m_source_mirror/mudlib \
     --runtime /opt/es2-king/runtime/mudlib \
     --output /build/es2m-snow-npc-inventory.json
 # 工頭與木箱採 ES2M 來源，僅補入缺檔；先以隔離測試確認不覆蓋 Original。
