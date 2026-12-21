@@ -142,8 +142,27 @@ if [[ -d "$ES2M_OLDPINE_DIR" ]]; then
     if [[ ! -e "$dst" ]]; then cp "$src" "$dst"; fi
   done
 
+  # 最新 master 有、Runtime 尚缺的老松林檔案只補缺檔，不覆蓋既有內容。
+  while IFS= read -r -d '' src; do
+    rel="${src#"$ES2M_OLDPINE_DIR"/}"
+    dst="$ROOT/mudlib/d/oldpine/$rel"
+    if [[ ! -e "$dst" ]]; then
+      mkdir -p "$(dirname "$dst")"
+      cp -a "$src" "$dst"
+    fi
+  done < <(find "$ES2M_OLDPINE_DIR" -type f -name '*.c' -print0)
+
   python3 "$REPO_ROOT/scripts/test_es2m_oldpine_topology.py" \
     --source "$REPO_ROOT/es2m_source_mirror/mudlib"
+
+  # KING Expansion 專屬 NPC 在來源拓樸檢查後補入，避免誤算為 ES2M master NPC。
+  KING_OLDPINE_NPC_DIR="$REPO_ROOT/es2_king_expansion/runtime/mudlib/d/oldpine/npc"
+  for npc in goat.c squirrel.c; do
+    src="$KING_OLDPINE_NPC_DIR/$npc"
+    dst="$ROOT/mudlib/d/oldpine/npc/$npc"
+    [[ -f "$src" ]] || { echo "KING OLDPINE NPC FAIL: missing $src" >&2; exit 1; }
+    if [[ ! -e "$dst" ]]; then cp "$src" "$dst"; fi
+  done
 
   if [[ -e "$ROOT/mudlib/d/oldpine" ]]; then
     # E2E 重複套用時逐檔驗證 ES2M 來源均存在且 SHA 完全一致；
