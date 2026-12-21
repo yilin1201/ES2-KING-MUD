@@ -93,6 +93,7 @@ RUN python3 scripts/audit_es2m_snow_npc_batch.py \
 RUN cd scripts && python3 -m unittest -v test_import_es2m_snow_foreman
 RUN python3 scripts/import_es2m_snow_foreman.py \
     --snapshot /build/repository/es2m_source_mirror/mudlib \
+    --archive /build/repository/es2m_snapshot/mudlib \
     --runtime /opt/es2-king/runtime/mudlib
 
 # ES2M 雪亭地圖缺檔補入：只加入出口有來源證據的房間，不覆蓋 Original。
