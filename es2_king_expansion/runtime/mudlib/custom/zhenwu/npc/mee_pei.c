@@ -5,28 +5,13 @@ inherit F_SOLDIER;
 
 void create()
 {
-    set_name("米沛", ({"mee-pei", "mee pei", "mee", "pei", "米沛"}));
+    object axe;
+
+    set_name("米沛", ({ "mee-pei", "mee pei", "mee", "pei" }));
     set_race("human");
     set_class("soldier"); set_level(40);
     set("gender", "male");
     set("nickname", "振武軍提督");
-
-    // ES2M 最新 NPC 基礎屬性、狀態與戰鬥技能；保留 KING 軍功傳授劇情。
-    set_attr("str", 40);
-    set_attr("cor", 40);
-    set_attr("con", 40);
-    set_attr("cps", 35);
-    set_attr("dex", 40);
-
-    set_stat_maximum("gin", 600);
-    set_stat_maximum("kee", 800);
-    set_stat_maximum("sen", 200);
-
-    set_skill("berserk", 180);
-    set_skill("dodge", 120);
-    set_skill("parry", 120);
-    set_skill("unarmed", 150);
-    set_skill("twohanded axe", 150);
 
 
 
@@ -35,17 +20,21 @@ void create()
 
     // 狂擊由系統依軍人身分自動加入戰鬥動作（docs/CUSTOM_NPC_SKILL.md），這裡只設施展機率。
     set("chat_chance_combat", 50);
-    set("chat_msg_combat", ({ (: command, "berserk" :) }));
 
     set("long", "米沛是振武軍最高指揮官，身披戰甲，神情沉穩威嚴。他在軍中多年，以實戰與軍功一步步升任主將，看來約五十多歲。軍中傳聞具備相當實力的軍人可向他申請更進一步的職務，但相關條件目前仍待可靠資料補齊。\n");
 
     set_power("A");
     setup();
 
-    carry_object("/custom/zhenwu/obj/steel_boots")->wear();
+    carry_object("/d/npc/obj/steel_boots")->wear();
     carry_object("/custom/zhenwu/obj/fire_gauntlets")->wear();
-    carry_object("/custom/zhenwu/obj/steel_armor")->wear();
-    carry_object("/custom/zhenwu/obj/great_axe_of_mighty")->wield("twohanded axe");
+    carry_object("/d/npc/obj/steel_armor")->wear();
+    // 萬夫莫敵是唯一的一把；被玩家拿走（還在世上）時，米沛重生就改拿精鋼戰斧（照蔚楓的寫法）。
+    axe = carry_object("/custom/zhenwu/obj/great_axe_of_mighty");   // 萬夫莫敵
+    if( !objectp(axe) || environment(axe) != this_object() )
+        axe = carry_object("/custom/zhenwu/npc/obj/steel_axe");     // 精鋼戰斧
+    if( objectp(axe) ) axe->wield("twohanded axe");
+    carry_object("/custom/zhenwu/npc/obj/qiyong_military_manual");   // 【杞庸兵書】（使用者指定，2026-12-04）
     carry_object("/obj/books/book_of_assault");   // 【奇兵精意】（使用者指定，2026-10-16）
 }
 

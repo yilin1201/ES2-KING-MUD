@@ -107,9 +107,7 @@ void close_inn() {
     environment()->close_door ("east");
     environment()->set ("no_fight", 0);
     foreach (ob in all_inventory(environment()) ) {
-        // 保留店小二：兼容 ES2M 新舊 NPC alias，避免打烊時把店小二一併送出客棧。
-        if (ob == this_object() || !ob->is_character() ||
-            ob->id("snow_inn_waiter") || ob->id("waiter") || ob->id("店小二"))
+        if (ob == this_object() || !ob->is_character() || ob->id("snow_inn_waiter"))
             continue;
         ob->move (environment()->query("exits/east"));
     }

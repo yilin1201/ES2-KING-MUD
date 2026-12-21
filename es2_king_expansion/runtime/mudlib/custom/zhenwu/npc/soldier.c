@@ -2,13 +2,9 @@
 inherit F_SOLDIER;
 void create()
 {
-    set_name("小兵", ({"soldier","小兵"}));
+    set_name("小兵", ({ "soldier" }));
     set_race("human");
     set_class("soldier"); set_level(5);
-    // ES2M 最新新兵狀態上限。
-    set_stat_maximum("gin", 120);
-    set_stat_maximum("kee", 100);
-    set_stat_maximum("sen", 40);
     set_skill("twohanded pike", 20);
     set_skill("dodge", 10);
     set_skill("parry", 10);
@@ -19,8 +15,8 @@ void create()
     }));
     set_power("B");
     setup();
-    carry_object("/d/snow/npc/obj/clothboot")->wear();
-    carry_object("/d/snow/npc/obj/helmet")->wear();
-    carry_object("/d/snow/npc/obj/leather_armor")->wear();
-    carry_object("/custom/zhenwu/obj/short_pike")->wield();
+    carry_object("/d/npc/obj/clothboot")->wear();
+    carry_object("/d/npc/obj/helmet")->wear();
+    carry_object("/d/npc/obj/leather_armor")->wear();
+    carry_object("/custom/zhenwu/obj/short_pike")->wield("twohanded pike");  // 會雙握槍法，指定雙握（武器預設改為先單握，2026-12-15）。
 }

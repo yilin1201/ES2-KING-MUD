@@ -5,26 +5,18 @@
 inherit F_SOLDIER;
 void create()
 {
-    set_name("振武軍營士兵", ({"soldier", "振武軍營士兵"}));
+    set_name("振武軍營士兵", ({ "soldier" }));
     set_race("human");
     set_class("soldier");
-    set_level(15);
-    // ES2M 最新振武士兵屬性、狀態與戰鬥技能。
-    set_attr("str", 25);
-    set_attr("cor", 22);
-    set_attr("con", 20);
-    set_stat_maximum("gin", 150);
-    set_stat_maximum("kee", 180);
-    set_stat_maximum("sen", 40);
-    set_skill("dodge", 60);
-    set_skill("parry", 60);
-    set_skill("twohanded pike", 60);
-    set_skill("unarmed", 60);
+    set_level(35);
     set("long", "振武軍營士兵是天朝帝國邊防最基層的步兵。他身穿粗糙皮甲，手執沉重長槍，雖沒有江湖大俠般的絕頂輕功，卻有一身扎實的軍旅外家拳腳，每日都在營邊巡邏警戒。\n");
+    set_skill("berserk", 200);
+    set("chat_chance_combat", 30);
+    set("chat_msg_combat", ({ (: command, "berserk" :) }));
     set_power("C");
     setup();
-    carry_object("/d/snow/npc/obj/clothboot")->wear();
-    carry_object("/d/snow/npc/obj/helmet")->wear();
-    carry_object("/d/snow/npc/obj/leather_armor")->wear();
-    carry_object("/obj/area/obj/pike")->wield();
+    carry_object("/d/npc/obj/clothboot")->wear();
+    carry_object("/d/npc/obj/helmet")->wear();
+    carry_object("/d/npc/obj/leather_armor")->wear();
+    carry_object("/obj/area/obj/pike")->wield("twohanded pike");  // 維持原本的雙握（武器預設改為先單握，2026-12-15）。
 }

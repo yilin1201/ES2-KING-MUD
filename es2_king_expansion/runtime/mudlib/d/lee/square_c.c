@@ -13,14 +13,12 @@ LONG
     );
     set("objects", ([
         "/d/lee/npc/child" : 3,
-        __DIR__"obj/well" : 1
+        "/d/obj/well" : 1
     ]));
-    // 依最新 ES2M LEE_TOPOLOGY.json 補齊李家村道路連接。
     set("exits", ([
         "west" : __DIR__"square_s",
         "north" : __DIR__"square_e",
-        "south" : __DIR__"street1",
-        "east" : __DIR__"watermelon_n1"
+        "south" : __DIR__"street1"
     ]));
     setup();
     replace_program(ROOM);
