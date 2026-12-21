@@ -4,6 +4,7 @@
 ES2M master is authoritative for every matching source path and supplies the
 canonical source format. KING-only additions remain separately classified as
 Expansion extensions; compatibility differences are explicit and audited.
+The pinned source for this run is 70adc9fa0efa152ed57f39bd36c3ac19893bd18e.
 
 ES2M is authoritative for source paths, but the KING-only owner skill-cap
 extension must remain intact until its changes are explicitly merged with
