@@ -5,8 +5,8 @@
   "overlay_root": "es2_king_expansion/runtime/mudlib",
   "source_file_count": 2785,
   "copied_new_count": 2,
-  "overwritten_existing_king_count": 8,
-  "already_matching_count": 2751,
+  "overwritten_existing_king_count": 1,
+  "already_matching_count": 2758,
   "preserved_king_custom_count": 24,
   "runtime_compatibility_patches": [
     "adm/daemons/logind.c: explicit get_gender prompt output for WebTelnet four-argument input_to"
@@ -30,48 +30,6 @@
       "status": "overwritten-existing-KING-file",
       "previous_king_sha256": "e8f7f0c8f9c9eed8d127b73660a057e373c8b833ada02450847aedb14efbd48a",
       "source_sha256": "d383ef900877ace8c7af49eeb017eb4c22d4346a9c0782dbde1837fc88a1d996"
-    },
-    {
-      "path": "d/clan/npc/guest_leader.c",
-      "status": "overwritten-existing-KING-file",
-      "previous_king_sha256": "7982195c2e09a069a7272bb18bed13ea64ba82955c030a2876af960b5f5a970b",
-      "source_sha256": "080d020e54c83e6adbd2a56c9b3c6a86f0b1327e2703ff381cf5d6048a7df548"
-    },
-    {
-      "path": "d/clan/treasure.c",
-      "status": "overwritten-existing-KING-file",
-      "previous_king_sha256": "2a9060de35712c71e3523ce3a72204f5f3d640cfd6b2d8e25388290fab36bb7e",
-      "source_sha256": "aca0160e2a66f5b824e16100226a47b689c3cbbb30dceaaeedc201742c5a0612"
-    },
-    {
-      "path": "daemon/misc/arena_d.c",
-      "status": "overwritten-existing-KING-file",
-      "previous_king_sha256": "36a95dff123434eca251ce8bda859078644e2088b768e44923a64bad197724a7",
-      "source_sha256": "5b72ac3f395a60e1076e4ba830fa6d6a0c56c339f6d34d6a3a3239551a27b065"
-    },
-    {
-      "path": "daemon/skill/alchemy-wealth.c",
-      "status": "overwritten-existing-KING-file",
-      "previous_king_sha256": "7bd9dd8b60bc60607d3ffc2bede1a61e5520129489bbc4066dc93c56f870b42c",
-      "source_sha256": "554d5f234ab5b7288d2b481dc480d6ebff93b45ff430487585093132981b6ef6"
-    },
-    {
-      "path": "docs/help/alchemy-wealth.txt",
-      "status": "overwritten-existing-KING-file",
-      "previous_king_sha256": "dbc29c7c7a37f7a63653acf0bd7d6dfaa45aae4c52e95e28b242b929f31d6306",
-      "source_sha256": "53057ee9af739265518f48525b2c7fca2a79537be44aa60998cba826c74b8bb7"
-    },
-    {
-      "path": "feature/npc/soldier.c",
-      "status": "overwritten-existing-KING-file",
-      "previous_king_sha256": "e99ddbf33a9bc1aa9a6808d8282809b5ee279601e9edc15950bd45e4bf05cc58",
-      "source_sha256": "eb0d147be15fc108184706ea2b37f77ec3fe784d2650aa938e497b37bacbe938"
-    },
-    {
-      "path": "obj/clan_mark.c",
-      "status": "overwritten-existing-KING-file",
-      "previous_king_sha256": "3119918ec9fc7392ce7aec1bf8aedabe9cd93a2f529fc18aff1518babff63b39",
-      "source_sha256": "91c540888284bd641455a7ef85c01db56d09716544ad770307fdfced8214227d"
     }
   ],
   "already_matching": [
@@ -5256,6 +5214,11 @@
       "sha256": "df30f9618fab07062f026f852c3e036022925d6b9b894e55f3ec2a86effbdf49"
     },
     {
+      "path": "d/clan/npc/guest_leader.c",
+      "status": "already-matches-ES2M",
+      "sha256": "080d020e54c83e6adbd2a56c9b3c6a86f0b1327e2703ff381cf5d6048a7df548"
+    },
+    {
       "path": "d/clan/npc/treasure_guard.c",
       "status": "already-matches-ES2M",
       "sha256": "feae692bd908eddb8005f23c3c3f612482bd0fad500612638bcb68725d78e6d8"
@@ -5289,6 +5252,11 @@
       "path": "d/clan/train_s.c",
       "status": "already-matches-ES2M",
       "sha256": "d74d68cbaed65350eaf07bdf34d37bf12d9d2033be14d0a379e5690eaa73289a"
+    },
+    {
+      "path": "d/clan/treasure.c",
+      "status": "already-matches-ES2M",
+      "sha256": "aca0160e2a66f5b824e16100226a47b689c3cbbb30dceaaeedc201742c5a0612"
     },
     {
       "path": "d/clan/vault.c",
@@ -10906,6 +10874,11 @@
       "sha256": "3478dbc78c031445fb1d660128cceee0de5dd56e4735a32f4f17c92badbe28d1"
     },
     {
+      "path": "daemon/misc/arena_d.c",
+      "status": "already-matches-ES2M",
+      "sha256": "5b72ac3f395a60e1076e4ba830fa6d6a0c56c339f6d34d6a3a3239551a27b065"
+    },
+    {
       "path": "daemon/misc/big5_d.c",
       "status": "already-matches-ES2M",
       "sha256": "a903eb7494ea0d18ff3a4f2061b4a1b172282f53002275aeb46add9e4c283886"
@@ -11119,6 +11092,11 @@
       "path": "daemon/skill/alchemy-medication.c",
       "status": "already-matches-ES2M",
       "sha256": "ff80eea1e0b2d4d9e7e636e96b816e939dd9f63f4e7744d56dedd84ea63a74a8"
+    },
+    {
+      "path": "daemon/skill/alchemy-wealth.c",
+      "status": "already-matches-ES2M",
+      "sha256": "554d5f234ab5b7288d2b481dc480d6ebff93b45ff430487585093132981b6ef6"
     },
     {
       "path": "daemon/skill/amazing-needle.c",
@@ -11769,6 +11747,11 @@
       "path": "docs/help/alchemy-medication.txt",
       "status": "already-matches-ES2M",
       "sha256": "10c73435536bdc645a7bca7cbe66b5beb9d1d66fde2f496b12aa5feeed0d3d30"
+    },
+    {
+      "path": "docs/help/alchemy-wealth.txt",
+      "status": "already-matches-ES2M",
+      "sha256": "53057ee9af739265518f48525b2c7fca2a79537be44aa60998cba826c74b8bb7"
     },
     {
       "path": "docs/help/amazing-needle.txt",
@@ -12666,6 +12649,11 @@
       "sha256": "646e3e0bf614da131d428879371deb699182b582b896a5500537c0df1f515dad"
     },
     {
+      "path": "feature/npc/soldier.c",
+      "status": "already-matches-ES2M",
+      "sha256": "eb0d147be15fc108184706ea2b37f77ec3fe784d2650aa938e497b37bacbe938"
+    },
+    {
       "path": "feature/npc/traveler.c",
       "status": "already-matches-ES2M",
       "sha256": "eb734572d5449651e615ee7ff2411e946fb7712d2a90ea9672eec6ef34e2e9df"
@@ -13434,6 +13422,11 @@
       "path": "obj/bottle.c",
       "status": "already-matches-ES2M",
       "sha256": "9d626bb0b6bfc6947c301669f2ab3378de808d2046877caf77032246ecfa21d5"
+    },
+    {
+      "path": "obj/clan_mark.c",
+      "status": "already-matches-ES2M",
+      "sha256": "91c540888284bd641455a7ef85c01db56d09716544ad770307fdfced8214227d"
     },
     {
       "path": "obj/cloth.c",
