@@ -147,7 +147,8 @@ async function enterInnAsPlayer(p) {
     assert.match(await command(p, "east"), /雪亭鎮廣場的西邊/);
     assert.match(await command(p, "west"), /客棧大堂/);
   }
-  assert.match(await command(p, "look waiter"), /店小二|小二/);
+  // 使用 ES2M NPC 正式中文名稱，避免不同 Runtime alias parser 對英文別名的差異。
+  assert.match(await command(p, "look 店小二"), /店小二|小二/);
   console.log(`PLAYER_WORLD_PASS:${p.id}:movement-npc`);
 }
 
