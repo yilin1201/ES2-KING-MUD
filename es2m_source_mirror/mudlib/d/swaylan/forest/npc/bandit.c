@@ -1,0 +1,29 @@
+// /d/swaylan/forest/npc/bandit.c — 密林 NPC：盜賊（依水嵐縣設計表第五批，docs/AREA_SWAYLAN.md）。
+
+#include <npc.h>
+inherit F_FIGHTER;
+inherit F_BANDIT;   // 土匪檔：預設主動攻擊，殺死的軍人得到戰場功勳
+
+// 看到玩家就下殺手（照老松林土匪）。
+void create()
+{
+    seteuid(getuid());
+    set_name("盜賊", ({ "bandit" }));
+    set_race("human");
+    set_class("thief");
+    set_level(10);
+    set("age", 25);
+    set("long", @LONG
+一個滿臉橫肉的盜賊，身穿粗布衣，手裡提著一柄長劍，眼神兇狠，見了生人便撲上來，下手毫不留情。
+LONG
+    );
+    set_skill("sword", 20);
+    set_skill("dodge", 20);
+    set_skill("parry", 20);
+    set_skill("unarmed", 20);
+    set_power("B");
+    setup();
+    carry_object("/obj/area/obj/longsword")->wield();
+    carry_object("/d/npc/obj/coarse_cloth")->wear();
+    carry_money("silver", 5 + random(26));   // 隨機 5～30 兩
+}
