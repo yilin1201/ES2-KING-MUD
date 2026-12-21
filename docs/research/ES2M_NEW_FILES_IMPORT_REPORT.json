@@ -5,9 +5,9 @@
   "overlay_root": "es2_king_expansion/runtime/mudlib",
   "source_file_count": 2785,
   "copied_new_count": 2,
-  "overwritten_existing_king_count": 1,
-  "already_matching_count": 2758,
-  "preserved_king_custom_count": 24,
+  "overwritten_existing_king_count": 3,
+  "already_matching_count": 2757,
+  "preserved_king_custom_count": 23,
   "runtime_compatibility_patches": [
     "adm/daemons/logind.c: explicit get_gender prompt output for WebTelnet four-argument input_to"
   ],
@@ -30,6 +30,18 @@
       "status": "overwritten-existing-KING-file",
       "previous_king_sha256": "e8f7f0c8f9c9eed8d127b73660a057e373c8b833ada02450847aedb14efbd48a",
       "source_sha256": "d383ef900877ace8c7af49eeb017eb4c22d4346a9c0782dbde1837fc88a1d996"
+    },
+    {
+      "path": "custom/zhenwu/obj/great_axe_of_mighty.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "7d462a519883bacfb4edb2cf8a5e843b1529edeeeab34c64856c919b2341885f",
+      "source_sha256": "bb0dde8469e6c53cc79759e24c82e0a33863493bcb71d30ac0a45e070d9c2a99"
+    },
+    {
+      "path": "custom/zhenwu/obj/short_pike.c",
+      "status": "overwritten-existing-KING-file",
+      "previous_king_sha256": "be105d2c0b62e005c1a9ac076186806fe6bd2728f3f46b1a7c8f2c98bf4c16b6",
+      "source_sha256": "aefa6475cb6a2a7cdd0b8ef5c4036afca9f15c853ac30b992e6f71d3628e2c71"
     }
   ],
   "already_matching": [
@@ -3329,19 +3341,14 @@
       "sha256": "8aba6203e12a05b50a14ff94806cdf8b2e6b62dbd673db42a2ee98b9bd6885e9"
     },
     {
+      "path": "custom/zhenwu/npc/target_stake.c",
+      "status": "already-matches-ES2M",
+      "sha256": "8b6567d27960d96c23ad8e29cafdfa45fa0faed62eade2fba49a78af3f89c981"
+    },
+    {
       "path": "custom/zhenwu/obj/fire_gauntlets.c",
       "status": "already-matches-ES2M",
       "sha256": "72b261b7f677cdbeff1c0281761084b0c25b35f553495cac645fdad4c31eab90"
-    },
-    {
-      "path": "custom/zhenwu/obj/great_axe_of_mighty.c",
-      "status": "already-matches-ES2M",
-      "sha256": "bb0dde8469e6c53cc79759e24c82e0a33863493bcb71d30ac0a45e070d9c2a99"
-    },
-    {
-      "path": "custom/zhenwu/obj/short_pike.c",
-      "status": "already-matches-ES2M",
-      "sha256": "aefa6475cb6a2a7cdd0b8ef5c4036afca9f15c853ac30b992e6f71d3628e2c71"
     },
     {
       "path": "custom/zhenwu/room/big_tent.c",
@@ -13848,12 +13855,6 @@
       "status": "preserved-KING-ES2M-Zhenwu-merged",
       "king_sha256": "efa0f39f6097811a19ab679453cb0d7b51dd2c2fa7fb85b6a668d649700bd9f1",
       "es2m_sha256": "5af7db448766be035e7c331af11fb85df9945ad87c17123bd7e4bbec0c59ace0"
-    },
-    {
-      "path": "custom/zhenwu/npc/target_stake.c",
-      "status": "preserved-KING-ES2M-Zhenwu-merged",
-      "king_sha256": "344b3738c8b8cd36da753e6af6a2bfab0a20ca5c422ff6cf85b2e28208868b72",
-      "es2m_sha256": "8b6567d27960d96c23ad8e29cafdfa45fa0faed62eade2fba49a78af3f89c981"
     },
     {
       "path": "custom/zhenwu/npc/zhenwu_soldier.c",
