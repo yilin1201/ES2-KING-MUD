@@ -107,6 +107,7 @@ RUN python3 scripts/import_es2m_snow_rooms_safe.py \
 
 # ES2M 雪亭 NPC：缺檔且依賴已滿足時保守導入；同名 Original 保留。
 RUN cd scripts && python3 -m unittest -v test_import_es2m_snow_npc_safe
+RUN cd scripts && python3 -m unittest -v test_import_es2m_master_missing_files
 RUN python3 scripts/import_es2m_snow_npc_safe.py \
     --snapshot /build/repository/es2m_source_mirror/mudlib \
     --archive /build/repository/es2m_snapshot/mudlib \
@@ -161,8 +162,15 @@ RUN python3 scripts/test_es2m_zhenwu_topology.py es2m_snapshot/mudlib \
     && python3 scripts/test_es2m_zhenwu_recruitment.py es2m_snapshot/mudlib
 
 # V13 ES2M 世界區域 coverage gate：快照新增任何 d/<zone> 都必須先有明確導入策略，避免靜默漏圖。
+# ES2M master 完整 Runtime overlay：只補所有缺檔，保留 Original／KING 同名內容並產生衝突清冊。
+RUN python3 scripts/import_es2m_master_missing_files.py \
+    --source /build/repository/es2m_source_mirror/mudlib \
+    --runtime /opt/es2-king/runtime/mudlib \
+    --report /build/es2m-master-runtime-overlay.json
+
 RUN python3 scripts/test_es2m_world_coverage.py \
-    --snapshot /build/repository/es2m_source_mirror/mudlib
+    --snapshot /build/repository/es2m_source_mirror/mudlib \
+    --runtime /opt/es2-king/runtime/mudlib
 RUN cd scripts && python3 -m unittest -v test_es2m_world_coverage_unit
 
 # V13 ES2M 世界區域：Lee／Oldpine／Wutang 只補入 Runtime 缺檔，禁止覆蓋同名 Original。
