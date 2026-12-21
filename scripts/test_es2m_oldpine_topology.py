@@ -36,7 +36,7 @@ def validate_tree(mudlib: Path, require_snow_link: bool, expected_npc_count: int
     }
     expected_npc_objects = {
         "animitta_kasaya.c", "head_cloth.c", "leather_vest.c", "venison.c",
-        "violet_cloth.c", "violet_hairpin.c", "violet_shoes.c",
+        "plate_gauntlets.c", "violet_cloth.c", "violet_hairpin.c", "violet_shoes.c",
         "voliet_jade.c", "wither_zenstaff.c",
     }
     assert len(rooms) == 50, f"ES2M_OLDPINE_ROOM_COUNT: {len(rooms)}"

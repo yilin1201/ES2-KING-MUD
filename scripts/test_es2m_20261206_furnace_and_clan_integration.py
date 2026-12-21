@@ -13,11 +13,13 @@ FURNACE_FILES = (
 )
 CLAN_FILES = (
     "cmds/arch/clanset.c",
-    "d/snow/clan_arena.c",
-    "d/snow/clan_hall.c",
-    "d/snow/clan_herb.c",
-    "d/snow/clan_room.h",
-    "d/snow/clan_store.c",
+    "d/clan/arena_e.c",
+    "d/clan/arena_w.c",
+    "d/clan/clan_room.h",
+    "d/clan/hall.c",
+    "d/clan/herb_n.c",
+    "d/clan/herb_s.c",
+    "d/clan/vault.c",
     "daemon/board/clan_board.c",
     "daemon/misc/clan_d.c",
 )
@@ -64,7 +66,7 @@ def main() -> None:
     for rel in ("data/chinese.o", "data/emoted.o"):
         assert (SOURCE / rel).is_file(), f"SOURCE_DATA_MISSING: {rel}"
 
-    print("ES2M_20261206_KING_INTEGRATION_PASS furnace=3/3 clan_core=8/8 lpc_new_files=5/5 source_data=2/2")
+    print("ES2M_20261206_KING_INTEGRATION_PASS furnace=3/3 clan_core=10/10 lpc_new_files=5/5 source_data=2/2")
     print("STATUS=SOURCE_RUNTIME_STATIC_CONTRACT; GAMEPLAY_REQUIRES_DRIVER_E2E")
 
 if __name__ == "__main__":
