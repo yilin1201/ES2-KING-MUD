@@ -123,10 +123,15 @@ def main() -> None:
             current_npc_objects = {p.name for p in (args.current_source / "d/oldpine/npc/obj").glob("*.c")}
             runtime_root_objects = {p.name for p in (args.runtime / "d/oldpine/obj").glob("*.c")}
             runtime_npc_objects = {p.name for p in (args.runtime / "d/oldpine/npc/obj").glob("*.c")}
-            # Runtime 已套用最新 ES2M master overlay，根目錄物件必須與最新母版一致。
-            assert runtime_root_objects == current_root_objects, (
-                f"ES2M_OLDPINE_RUNTIME_ROOT_OBJECT_MISMATCH: extra={sorted(runtime_root_objects-current_root_objects)} "
-                f"missing={sorted(current_root_objects-runtime_root_objects)}"
+            # 這五件根目錄物件是已確認的 KING Expansion 自訂內容，保留但不混入 ES2M master。
+            king_expansion_root_objects = {
+                "coarse_cloth.c", "dragon_pill.c", "head_cloth.c", "meat.c", "venison.c"
+            }
+            expected_runtime_root_objects = current_root_objects | king_expansion_root_objects
+            assert runtime_root_objects == expected_runtime_root_objects, (
+                f"ES2M_OLDPINE_RUNTIME_ROOT_OBJECT_MISMATCH: "
+                f"extra={sorted(runtime_root_objects-expected_runtime_root_objects)} "
+                f"missing={sorted(expected_runtime_root_objects-runtime_root_objects)}"
             )
             assert runtime_npc_objects == current_npc_objects, (
                 f"ES2M_OLDPINE_RUNTIME_NPC_OBJECT_MISMATCH: extra={sorted(runtime_npc_objects-current_npc_objects)} "
