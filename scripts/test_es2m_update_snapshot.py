@@ -108,7 +108,7 @@ class TestES2MUpdateSnapshot(unittest.TestCase):
         self.assertIn("this_object()->save();", score)
 
     def test_king_skill_growth_table_matches_es2m_20261011(self):
-        # KING 的技能上限與升級機制維持自訂；僅核對使用者已確認的屬性成長分段。
+        # ES2M-first：核對最新 ES2M 技能成長分段與個人技能上限介面，不再要求舊版 KING 專屬 helper。
         skill = (ROOT / "es2_king_expansion/runtime/mudlib/feature/char/skill.c").read_text(encoding="utf-8")
         for line in [
             "if( value <= 10 ) return 100;",
@@ -121,7 +121,9 @@ class TestES2MUpdateSnapshot(unittest.TestCase):
             "return 10;",
         ]:
             self.assertIn(line, skill)
-        self.assertIn("es2_king_skill_cap()", skill)
+        self.assertIn("int query_personal_skill_cap(string skill)", skill)
+        self.assertIn("int restored_skill_cap(string skill)", skill)
+        self.assertNotIn("es2_king_skill_cap()", skill)
 
 
 if __name__ == "__main__":
