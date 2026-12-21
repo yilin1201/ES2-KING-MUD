@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Sync latest ES2M source into the KING runtime overlay.
 
+ES2M master is authoritative for every matching source path and supplies the
+canonical source format. KING-only additions remain separately classified as
+Expansion extensions; compatibility differences are explicit and audited.
+
 ES2M is authoritative for source paths, but the KING-only owner skill-cap
 extension must remain intact until its changes are explicitly merged with
 the newest ES2M progression implementation.
