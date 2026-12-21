@@ -53,7 +53,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python - <<'PY'
+          # Python 3.12 retains telnetlib; Python 3.13 removed it from the standard library.
+          python3.12 - <<'PY'
           import telnetlib,time,re,sys,os
           ANSI=re.compile(r'\x1b\[[0-9;?]*[ -/]*[@-~]')
           def session(): return telnetlib.Telnet('127.0.0.1',4000,timeout=5)
