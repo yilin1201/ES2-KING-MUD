@@ -207,9 +207,12 @@ patch_once(look, "ES2M TRAINING DUMMY LOOK", patch_look)
 
 # 必須確認 overlay 已提供假人本體；沒有物件時不能把指令支援誤報為完整功能。
 stake = root / "custom/zhenwu/npc/target_stake.c"
-if not stake.exists() or 'set("training_dummy", 1);' not in stake.read_text():
-    raise SystemExit("ES2M TRAINING DUMMY FAIL：Runtime 缺少 target_stake 訓練假人物件。")
-print("ES2M TRAINING DUMMY APPLY PASS／假人戰鬥、fight/kill/look 與物件檢查已套用。")
+dummy_base = root / "feature/npc/dummy.c"
+if not stake.is_file() or 'inherit "/feature/npc/dummy";' not in stake.read_text():
+    raise SystemExit("ES2M TRAINING DUMMY FAIL：target_stake 未沿用 ES2M 假人共用基底。")
+if not dummy_base.is_file() or 'set("training_dummy", 1);' not in dummy_base.read_text():
+    raise SystemExit("ES2M TRAINING DUMMY FAIL：Runtime 缺少 ES2M dummy 基底或 training_dummy 標記。")
+print("ES2M TRAINING DUMMY APPLY PASS／ES2M 假人基底、fight/kill/look 與戰鬥補丁已套用。")
 PY
 
 
