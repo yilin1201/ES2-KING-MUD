@@ -157,7 +157,7 @@ def main() -> None:
                 if args.include_expansion_npcs:
                     expansion_npc_names = {p.name for p in (expansion_area / "npc").glob("*.c")}
             expected_boat_names = current_boat_names | expansion_boat_names
-            current_room_names = {p.name for p in current_area.glob("*.c") if p.stem not in BOAT_ROOMS | INSTANCE_ROOMS}
+            current_room_names = {p.name for p in current_area.glob("*.c") if p.stem not in set(BOAT_ROOMS) | set(INSTANCE_ROOMS)}
             current_instance_names = {p.name for p in current_area.glob("*.c") if p.stem in INSTANCE_ROOMS}
             runtime_instance_names = {p.name for p in runtime_area.glob("*.c") if p.stem in INSTANCE_ROOMS}
             assert runtime_instance_names == current_instance_names, (
@@ -193,7 +193,7 @@ def main() -> None:
             assert runtime_boat_count == source_boat_count, f"ES2M_WUTANG_RUNTIME_BOAT_COUNT: {runtime_boat_count}"
         validate_tree(args.runtime, True, runtime_room_count, runtime_npc_count, runtime_boat_count, runtime_object_count)
         if args.current_source:
-            runtime_room_names = {p.name for p in runtime_area.glob("*.c") if p.stem not in BOAT_ROOMS | INSTANCE_ROOMS}
+            runtime_room_names = {p.name for p in runtime_area.glob("*.c") if p.stem not in set(BOAT_ROOMS) | set(INSTANCE_ROOMS)}
             runtime_boat_names = {p.name for p in runtime_area.glob("*.c") if p.stem in BOAT_ROOMS}
             runtime_npc_names = {p.name for p in (runtime_area / "npc").glob("*.c")}
             assert runtime_room_names == current_room_names, "ES2M_WUTANG_RUNTIME_ROOM_INVENTORY_MISMATCH"
