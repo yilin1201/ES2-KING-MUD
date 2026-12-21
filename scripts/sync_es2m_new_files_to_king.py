@@ -12,7 +12,7 @@ the newest ES2M progression implementation.
 
 本工具將最新 ES2M Mudlib 同步至 KING Runtime Overlay：
 同路徑覆蓋、缺少路徑新增、不刪除 KING-only 檔案。
-保留 KING Owner 300 級技能上限、三項凍結冷梅武功、teacher.c 的 Original race ID rainnar 修正、梅影風 NPC 的入門門檻與種族相容邏輯，以及潛行的 Original API 相容公式；
+保留 KING Owner 300 級技能上限、三項凍結冷梅武功、teacher.c 的 Original race ID rainnar 修正、梅影風 NPC 的入門門檻與種族相容邏輯，以及潛行的 Original API 相容公式；練武假人本體與共用基底改採 ES2M master，KING 專屬行為由 Runtime apply 層處理；
 ES2M 原始版本仍完整保存在來源鏡像，保護檔案逐項記錄於同步報告。
 """
 from __future__ import annotations
@@ -38,8 +38,6 @@ PROTECTED_KING_PATHS = {
     "custom/zhenwu/npc/mee_pei.c",
     "custom/zhenwu/npc/soldier.c",
     "custom/zhenwu/npc/zhenwu_soldier.c",
-    # KING 訓練假人具備專屬 training_dummy 行為，不可被上游同名 dummy NPC 覆蓋。
-    "custom/zhenwu/npc/target_stake.c",
     "custom/zhenwu/obj/recruit_stone.c",
     # 李家村路網：保留 KING 已確認的拓樸修正，避免上游房間程式缺少 LEE_TOPOLOGY 已登錄出口。
     "d/lee/square_s.c",
@@ -74,10 +72,6 @@ KING_ZHENWU_GUARDS = {
         'set_level(15)', 'set_power("C")', 'set_attr("str", 25)',
         'set_attr("cor", 22)', 'set_attr("con", 20)',
         'set_skill("twohanded pike", 60)', 'set_skill("unarmed", 60)',
-    ),
-    "custom/zhenwu/npc/target_stake.c": (
-        'set("training_dummy", 1);', 'int defend(int ability, int strength, object from)',
-        'int absorb(int ability, int strength, object from)', 'varargs int receive_damage(int damage, object from, object attacker)',
     ),
     "custom/zhenwu/obj/recruit_stone.c": (
         'set("custom_faction", "soldier.ber")',
