@@ -49,12 +49,16 @@ jobs:
         run: |
           set -euo pipefail; cd .runtime/original-es2; DRIVER_ABS="$(realpath "$GITHUB_WORKSPACE/$DRIVER")"; "$DRIVER_ABS" -f neolith.conf > "$RUNNER_TEMP/es2-boot.log" 2>&1 & PID=$!; echo "ES2_PID=$PID" >> "$GITHUB_ENV"
           for i in $(seq 1 30); do kill -0 "$PID" 2>/dev/null || break; if nc -z 127.0.0.1 4000; then exit 0; fi; sleep 1; done; cat "$RUNNER_TEMP/es2-boot.log"; exit 1
+      - name: Set up Python 3.12 for Telnet regression
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: M2 regression and M3 persistence/relogin verification
         shell: bash
         run: |
           set -euo pipefail
-          # Python 3.12 retains telnetlib; Python 3.13 removed it from the standard library.
-          python3.12 - <<'PY'
+          # actions/setup-python pins Python 3.12 because telnetlib was removed in Python 3.13.
+          python - <<'PY'
           import telnetlib,time,re,sys,os
           ANSI=re.compile(r'\x1b\[[0-9;?]*[ -/]*[@-~]')
           def session(): return telnetlib.Telnet('127.0.0.1',4000,timeout=5)
