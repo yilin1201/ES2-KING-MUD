@@ -145,7 +145,7 @@ RUN python3 scripts/apply_es2m_armor_persistence_runtime.py \
 # 振武軍營完整程式導入：補入房間／NPC／道具，僅在 Original 註解舊出口時安全連接。
 # 同名衝突或未知外部出口會阻止建置，保留原始檔與衝突清冊。
 RUN python3 scripts/import_es2m_zhenwu_safe.py \
-    --snapshot /build/repository/es2m_snapshot/mudlib \
+    --snapshot /build/repository/es2m_source_mirror/mudlib \
     --runtime /opt/es2-king/runtime/mudlib \
     --output /build/es2m-zhenwu-stage.json
 RUN python3 scripts/test_es2m_zhenwu_topology.py /opt/es2-king/runtime/mudlib \

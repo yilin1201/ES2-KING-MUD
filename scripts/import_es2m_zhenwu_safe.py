@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ES2M 振武軍營：保守補入已考證來源；同名衝突不覆蓋。"""
+"""ES2M 振武軍營：以最新 ES2M master 為準，已知武器衝突明確覆蓋。"""
 import argparse
 import hashlib
 import json
@@ -37,6 +37,12 @@ KING_ZHENWU_MERGED = {
         '強力格擋改由米沛傳授',
     ),
 }
+ES2M_MASTER_OVERWRITE = {
+    # 使用者指定 ES2M master 為唯一母版；兩件武器以最新上游檔案取代舊 Original/King 版本。
+    "custom/zhenwu/obj/great_axe_of_mighty.c",
+    "custom/zhenwu/obj/short_pike.c",
+}
+
 KING_ZHENWU_FORBIDDEN = {
     # 強力格擋不可在徵兵時直接授予；必須由米沛依軍人身分、等級與戰功傳授。
     "custom/zhenwu/obj/recruit_stone.c": (
@@ -49,7 +55,7 @@ def stage(snapshot, runtime):
     source = snapshot / "custom/zhenwu"
     if not source.is_dir() or not runtime.is_dir():
         raise FileNotFoundError("ZHENWU_STAGE_ROOT_MISSING")
-    report = {"staged": [], "identical": [], "overlay_compatible": [], "conflicts_review": [],
+    report = {"staged": [], "identical": [], "overlay_compatible": [], "overwritten_from_es2m_master": [], "conflicts_review": [],
               "conflict_details": [],
               "external_gate": "PENDING", "status": "FILE_STAGE_ONLY_NOT_GAMEPLAY_PASS"}
     for file in sorted(source.rglob("*.c")):
@@ -58,6 +64,9 @@ def stage(snapshot, runtime):
         if target.exists():
             if sha(file) == sha(target):
                 report["identical"].append(str(rel))
+            elif str(rel) in ES2M_MASTER_OVERWRITE:
+                shutil.copy2(file, target)
+                report["overwritten_from_es2m_master"].append(str(rel))
             elif str(rel) in KING_ZHENWU_MERGED:
                 # 已完成逐檔合併：確認 ES2M 新增基礎資料與 KING 專屬規則同時存在。
                 content = target.read_text(encoding="utf-8")
