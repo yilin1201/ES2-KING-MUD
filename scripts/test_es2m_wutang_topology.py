@@ -17,7 +17,7 @@ OPPOSITE = {
 ONE_WAY = {("temple_road_s", "dark_alley_e"), ("yan_gate", "temple_road_n"), ("temple_yard", "temple")}
 BOAT_ROOMS = {"ferry_boat_huang", "ferry_boat_ro"}
 # ES2M 個別乘客實例房間，不屬於五堂鎮固定地圖房間清冊。
-INSTANCE_ROOMS = {"rickshaw_fire"}
+INSTANCE_ROOMS = {"rickshaw_fire": "老火的車", "rickshaw_mouse": "小鼠兒的車"}
 
 
 def read(path: Path) -> str:
@@ -55,7 +55,7 @@ def validate_tree(mudlib: Path, require_runtime_link: bool, expected_room_count:
     area = mudlib / "d/wutang"
     all_root_files = sorted(area.glob("*.c"))
     boat_rooms = [p for p in all_root_files if p.stem in BOAT_ROOMS]
-    rooms = [p for p in all_root_files if p.stem not in BOAT_ROOMS | INSTANCE_ROOMS]
+    rooms = [p for p in all_root_files if p.stem not in BOAT_ROOMS | set(INSTANCE_ROOMS)]
     instance_rooms = [p for p in all_root_files if p.stem in INSTANCE_ROOMS]
     npcs = sorted((area / "npc").glob("*.c"))
     objects = sorted((area / "obj").glob("*.c"))
@@ -72,7 +72,7 @@ def validate_tree(mudlib: Path, require_runtime_link: bool, expected_room_count:
     for instance in instance_rooms:
         code = read(instance)
         assert 'set("map/area", "人力車");' in code, f"ES2M_WUTANG_RICKSHAW_AREA_MISSING: {instance.name}"
-        assert 'set("map/layer", "老火的車");' in code, f"ES2M_WUTANG_RICKSHAW_LAYER_MISSING: {instance.name}"
+        assert f'set("map/layer", "{INSTANCE_ROOMS[instance.stem]}");' in code, f"ES2M_WUTANG_RICKSHAW_LAYER_MISSING: {instance.name}"
         assert 'set("no_fight", 1);' in code, f"ES2M_WUTANG_RICKSHAW_NO_FIGHT_MISSING: {instance.name}"
         assert 'set("exits"' not in code, f"ES2M_WUTANG_RICKSHAW_INSTANCE_MUST_NOT_HAVE_EXITS: {instance.name}"
 
