@@ -45,6 +45,7 @@ KING_ZHENWU_MERGED = {
         'int resist_damage(int damage, object from_ob) { return 0; }',
         'varargs int receive_damage(int damage, object from, object attacker)',
         'void die() { }',
+    ),
     "custom/zhenwu/obj/recruit_stone.c": (
         'set("custom_faction", "soldier.ber")',
         'set("soldier/from_fighter", 1)',
