@@ -34,8 +34,10 @@ KING_ZHENWU_MERGED = {
     # KING Expansion training dummy：沿用 ES2M 區域命名／用途，但保留可訓練、不可反擊／死亡的專屬行為。
     # 此為明確相容層，不把 ES2M master 的來源檔改寫成 KING 版本。
     "custom/zhenwu/npc/target_stake.c": (
+        'inherit "/feature/npc/dummy";',
         'set("training_dummy", 1);',
         'int accept_fight(object who) { return 1; }',
+        'void accept_kill(object ob) { }',
         'void fight_ob(object ob) { }',
         'void kill_ob(object ob) { }',
         'int defend(int ability, int strength, object from) { return 0; }',
@@ -43,7 +45,6 @@ KING_ZHENWU_MERGED = {
         'int resist_damage(int damage, object from_ob) { return 0; }',
         'varargs int receive_damage(int damage, object from, object attacker)',
         'void die() { }',
-    ),
     "custom/zhenwu/obj/recruit_stone.c": (
         'set("custom_faction", "soldier.ber")',
         'set("soldier/from_fighter", 1)',
