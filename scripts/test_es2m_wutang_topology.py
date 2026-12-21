@@ -11,6 +11,8 @@ OPPOSITE = {
     # 一般室內出口維持 in/out；ES2M 五堂鎮涼亭另以 enter/out 成對連接。
     "in": ("out",), "out": ("in", "enter"), "enter": ("out",),
     "northdown": ("southup",), "southup": ("northdown",),
+    # ES2M 鯉君渡：southdown 與 ferry_dock 的 northup 為成對坡道出口。
+    "southdown": ("northup",), "northup": ("southdown",),
 }
 ONE_WAY = {("temple_road_s", "dark_alley_e"), ("yan_gate", "temple_road_n"), ("temple_yard", "temple")}
 BOAT_ROOMS = {"ferry_boat_huang", "ferry_boat_ro"}
