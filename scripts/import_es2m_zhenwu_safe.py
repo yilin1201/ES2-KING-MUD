@@ -31,21 +31,6 @@ KING_ZHENWU_MERGED = {
         'set_attr("cor", 22)', 'set_attr("con", 20)',
         'set_skill("twohanded pike", 60)', 'set_skill("unarmed", 60)',
     ),
-    # KING Expansion training dummy：沿用 ES2M 區域命名／用途，但保留可訓練、不可反擊／死亡的專屬行為。
-    # 此為明確相容層，不把 ES2M master 的來源檔改寫成 KING 版本。
-    "custom/zhenwu/npc/target_stake.c": (
-        'inherit "/feature/npc/dummy";',
-        'set("training_dummy", 1);',
-        'int accept_fight(object who) { return 1; }',
-        'void accept_kill(object ob) { }',
-        'void fight_ob(object ob) { }',
-        'void kill_ob(object ob) { }',
-        'int defend(int ability, int strength, object from) { return 0; }',
-        'int absorb(int ability, int strength, object from) { return 0; }',
-        'int resist_damage(int damage, object from_ob) { return 0; }',
-        'varargs int receive_damage(int damage, object from, object attacker)',
-        'void die() { }',
-    ),
     "custom/zhenwu/obj/recruit_stone.c": (
         'set("custom_faction", "soldier.ber")',
         'set("soldier/from_fighter", 1)',
@@ -53,10 +38,17 @@ KING_ZHENWU_MERGED = {
     ),
 }
 ES2M_MASTER_OVERWRITE = {
-    # 使用者指定 ES2M master 為唯一母版；兩件武器以最新上游檔案取代舊 Original/King 版本。
+# 使用者指定 ES2M master 為唯一母版；振武武器與假人來源以最新上游檔案取代舊版。
     "custom/zhenwu/obj/great_axe_of_mighty.c",
     "custom/zhenwu/obj/short_pike.c",
+    "custom/zhenwu/npc/target_stake.c",
 }
+
+ES2M_SHARED_DEPENDENCIES = (
+    # target_stake 依賴最新 ES2M 假人基底與狀態保護，兩者必須一併導入。
+    "feature/npc/dummy.c",
+    "feature/char/condition.c",
+)
 
 KING_ZHENWU_FORBIDDEN = {
     # 強力格擋不可在徵兵時直接授予；必須由米沛依軍人身分、等級與戰功傳授。
@@ -91,24 +83,6 @@ def stage(snapshot, runtime):
                     report["overlay_compatible"].append(str(rel))
                 else:
                     report["conflicts_review"].append(str(rel))
-            elif str(rel) == "custom/zhenwu/npc/target_stake.c":
-                # ES2-KING overlay 只新增 accept_kill()，讓假人不喊救命；
-                # 以精確文字比對確認此已知相容差異，不覆寫任一來源檔。
-                original = file.read_text()
-                expected = original.replace(
-                    'int accept_fight(object who) { return 1; }\n',
-                    'int accept_fight(object who) { return 1; }\n\n'
-                    '/* 假人是死物：被 kill 時不會喊救命。 */\n'
-                    'void accept_kill(object ob) { }\n',
-                    1,
-                )
-                if expected != original and target.read_text() == expected:
-                    report["overlay_compatible"].append(str(rel))
-                else:
-                    report["conflicts_review"].append(str(rel))
-                    report["conflict_details"].append({
-                        "path": str(rel), "source_sha256": sha(file), "runtime_sha256": sha(target)
-                    })
             else:
                 report["conflicts_review"].append(str(rel))
                 report["conflict_details"].append({
@@ -118,6 +92,20 @@ def stage(snapshot, runtime):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(file, target)
             report["staged"].append(str(rel))
+    # 最新 ES2M 假人共用基底與狀態保護：與 target_stake 一起導入，避免只更新 NPC 卻缺少依賴。
+    for rel in ES2M_SHARED_DEPENDENCIES:
+        file = snapshot / rel
+        target = runtime / rel
+        if not file.is_file():
+            raise FileNotFoundError("ZHENWU_SHARED_DEPENDENCY_MISSING: " + rel)
+        if target.exists() and sha(file) == sha(target):
+            report["identical"].append(rel)
+            continue
+        existed = target.exists()
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(file, target)
+        report["overwritten_from_es2m_master" if existed else "staged"].append(rel)
+
     # 雪亭南門若已有 west，僅在相同目的地時承認連接；
     # 未知 Original 出口不得自動覆蓋或改寫。
     gate = runtime / "d/snow/sgate.c"
