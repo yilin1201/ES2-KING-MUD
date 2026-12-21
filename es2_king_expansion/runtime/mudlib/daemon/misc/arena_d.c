@@ -114,10 +114,12 @@ private void broadcast(string msg)
     message("channel:event", YEL + msg + "\n" NOR, in_game_users());
 }
 
-// 前後各空一行的廣播（開局、開打，使用者指示，2026-12-20）。
+// 前後各空一行的廣播（開局、開打、勝者，使用者指示，2026-12-20）。
+// 色碼一定要在換行之前收掉：網頁版會把「只有色碼的行」併進下一行，空行就不見了。
+// 開頭多一個換行：收到時通常停在提示字元「> 」後面，第一個換行只是結束那一行。
 private void broadcast_spaced(string msg)
 {
-    message("channel:event", "\n" YEL + msg + "\n" NOR "\n", in_game_users());
+    message("channel:event", "\n\n" YEL + msg + NOR "\n\n", in_game_users());
 }
 
 private void start_ticking()

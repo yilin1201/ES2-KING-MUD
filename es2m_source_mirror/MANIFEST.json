@@ -1,6 +1,7 @@
 {
-  "purpose": "ES2M 原始 Mudlib 完整唯讀鏡像；不得直接當成 KING runtime overlay。",
+  "purpose": "ES2M 最新原始 Mudlib 唯讀鏡像；不得直接視為 Original ES2，也不直接取代 KING 專屬資料。",
   "source_repository": "wolfer168/es2-webmud",
+  "source_branch": "main",
   "source_commit": "70adc9fa0efa152ed57f39bd36c3ac19893bd18e",
   "source_path": "source/upstream/mudlib/",
   "mirror_path": "es2m_source_mirror/mudlib/",
@@ -13934,8 +13935,10 @@
     }
   ],
   "policy": [
-    "原始來源鏡像與 es2m_snapshot 工作快照分開保存。",
-    "先逐檔比較、分類與驗證，再選擇性採用到 KING runtime。",
-    "不得以全目錄覆蓋方式取代 KING 專屬修改。"
+    "更新前固定以 wolfer168/es2-webmud main 已核對 commit 70adc9fa0efa152ed57f39bd36c3ac19893bd18e 為來源。",
+    "鏡像只保留來源 Mudlib 當前存在的檔案。",
+    "KING runtime overlay 依來源同路徑覆蓋；不刪除來源中不存在的 KING 專屬檔案。",
+    "Pinned Original ES2 checkout 僅供比較，絕不修改。",
+    "本 Workflow 僅由 KING Repository 執行，不向 ES2M 或 KDS 推送。"
   ]
 }
