@@ -16,6 +16,8 @@ OPPOSITE = {
 }
 ONE_WAY = {("temple_road_s", "dark_alley_e"), ("yan_gate", "temple_road_n"), ("temple_yard", "temple")}
 BOAT_ROOMS = {"ferry_boat_huang", "ferry_boat_ro"}
+# ES2M 個別乘客實例房間，不屬於五堂鎮固定地圖房間清冊。
+INSTANCE_ROOMS = {"rickshaw_fire"}
 
 
 def read(path: Path) -> str:
@@ -53,7 +55,8 @@ def validate_tree(mudlib: Path, require_runtime_link: bool, expected_room_count:
     area = mudlib / "d/wutang"
     all_root_files = sorted(area.glob("*.c"))
     boat_rooms = [p for p in all_root_files if p.stem in BOAT_ROOMS]
-    rooms = [p for p in all_root_files if p.stem not in BOAT_ROOMS]
+    rooms = [p for p in all_root_files if p.stem not in BOAT_ROOMS | INSTANCE_ROOMS]
+    instance_rooms = [p for p in all_root_files if p.stem in INSTANCE_ROOMS]
     npcs = sorted((area / "npc").glob("*.c"))
     objects = sorted((area / "obj").glob("*.c"))
     assert len(rooms) == expected_room_count, f"ES2M_WUTANG_ROOM_COUNT: {len(rooms)} expected={expected_room_count}"
@@ -66,6 +69,13 @@ def validate_tree(mudlib: Path, require_runtime_link: bool, expected_room_count:
     assert len(boat_rooms) == expected_boat_count, (
         f"ES2M_WUTANG_BOAT_ROOM_COUNT: {len(boat_rooms)} expected={expected_boat_count}"
     )
+    for instance in instance_rooms:
+        code = read(instance)
+        assert 'set("map/area", "人力車");' in code, f"ES2M_WUTANG_RICKSHAW_AREA_MISSING: {instance.name}"
+        assert 'set("map/layer", "老火的車");' in code, f"ES2M_WUTANG_RICKSHAW_LAYER_MISSING: {instance.name}"
+        assert 'set("no_fight", 1);' in code, f"ES2M_WUTANG_RICKSHAW_NO_FIGHT_MISSING: {instance.name}"
+        assert 'set("exits"' not in code, f"ES2M_WUTANG_RICKSHAW_INSTANCE_MUST_NOT_HAVE_EXITS: {instance.name}"
+
     for boat in boat_rooms:
         code = read(boat)
         assert 'set("map/area", "羿水");' in code, f"ES2M_WUTANG_BOAT_AREA_MISSING: {boat.name}"
@@ -119,7 +129,8 @@ def main() -> None:
     args = parser.parse_args()
     source_area = args.source / "d/wutang"
     source_boat_count = sum(1 for p in source_area.glob("*.c") if p.stem in BOAT_ROOMS)
-    source_room_count = len(list(source_area.glob("*.c"))) - source_boat_count
+    source_instance_count = sum(1 for p in source_area.glob("*.c") if p.stem in INSTANCE_ROOMS)
+    source_room_count = len(list(source_area.glob("*.c"))) - source_boat_count - source_instance_count
     source_npc_count = len(list((source_area / "npc").glob("*.c")))
     source_object_count = len(list((source_area / "obj").glob("*.c")))
     validate_tree(args.source, False, source_room_count, source_npc_count, source_boat_count, source_object_count)
@@ -130,7 +141,8 @@ def main() -> None:
     if args.runtime:
         runtime_area = args.runtime / "d/wutang"
         runtime_boat_count = sum(1 for p in runtime_area.glob("*.c") if p.stem in BOAT_ROOMS)
-        runtime_room_count = len(list(runtime_area.glob("*.c"))) - runtime_boat_count
+        runtime_instance_count = sum(1 for p in runtime_area.glob("*.c") if p.stem in INSTANCE_ROOMS)
+        runtime_room_count = len(list(runtime_area.glob("*.c"))) - runtime_boat_count - runtime_instance_count
         runtime_npc_count = len(list((runtime_area / "npc").glob("*.c")))
         if args.current_source:
             current_area = args.current_source / "d/wutang"
@@ -145,7 +157,13 @@ def main() -> None:
                 if args.include_expansion_npcs:
                     expansion_npc_names = {p.name for p in (expansion_area / "npc").glob("*.c")}
             expected_boat_names = current_boat_names | expansion_boat_names
-            current_room_names = {p.name for p in current_area.glob("*.c") if p.stem not in BOAT_ROOMS}
+            current_room_names = {p.name for p in current_area.glob("*.c") if p.stem not in BOAT_ROOMS | INSTANCE_ROOMS}
+            current_instance_names = {p.name for p in current_area.glob("*.c") if p.stem in INSTANCE_ROOMS}
+            runtime_instance_names = {p.name for p in runtime_area.glob("*.c") if p.stem in INSTANCE_ROOMS}
+            assert runtime_instance_names == current_instance_names, (
+                "ES2M_WUTANG_RUNTIME_INSTANCE_INVENTORY_MISMATCH: "
+                f"runtime={sorted(runtime_instance_names)} expected={sorted(current_instance_names)}"
+            )
             current_npc_names = {p.name for p in (current_area / "npc").glob("*.c")}
             current_object_names = {p.name for p in (current_area / "obj").glob("*.c")}
             expansion_object_names = {p.name for p in (args.expansion_source / "d/wutang/obj").glob("*.c")} if args.expansion_source.exists() else set()
@@ -175,7 +193,7 @@ def main() -> None:
             assert runtime_boat_count == source_boat_count, f"ES2M_WUTANG_RUNTIME_BOAT_COUNT: {runtime_boat_count}"
         validate_tree(args.runtime, True, runtime_room_count, runtime_npc_count, runtime_boat_count, runtime_object_count)
         if args.current_source:
-            runtime_room_names = {p.name for p in runtime_area.glob("*.c") if p.stem not in BOAT_ROOMS}
+            runtime_room_names = {p.name for p in runtime_area.glob("*.c") if p.stem not in BOAT_ROOMS | INSTANCE_ROOMS}
             runtime_boat_names = {p.name for p in runtime_area.glob("*.c") if p.stem in BOAT_ROOMS}
             runtime_npc_names = {p.name for p in (runtime_area / "npc").glob("*.c")}
             assert runtime_room_names == current_room_names, "ES2M_WUTANG_RUNTIME_ROOM_INVENTORY_MISMATCH"
