@@ -131,6 +131,17 @@ fi
 # 來源房間、NPC、物件與三個 NPC 裝備相依檔均先由 topology gate（拓樸閘門）驗證。
 ES2M_OLDPINE_DIR="$REPO_ROOT/es2m_source_mirror/mudlib/d/oldpine"
 if [[ -d "$ES2M_OLDPINE_DIR" ]]; then
+  # 五件舊版母版已存在、但最新 master 已移除的老松林根目錄物件，
+  # 依 KING Expansion 歷史清冊明確保留；只補缺檔，不覆蓋 Runtime 同名物件。
+  KING_OLDPINE_ARCHIVE_DIR="$REPO_ROOT/es2m_snapshot/mudlib/d/oldpine/obj"
+  mkdir -p "$ROOT/mudlib/d/oldpine/obj"
+  for object in coarse_cloth.c dragon_pill.c head_cloth.c meat.c venison.c; do
+    src="$KING_OLDPINE_ARCHIVE_DIR/$object"
+    dst="$ROOT/mudlib/d/oldpine/obj/$object"
+    [[ -f "$src" ]] || { echo "KING OLDPINE ARCHIVE FAIL: missing $src" >&2; exit 1; }
+    if [[ ! -e "$dst" ]]; then cp "$src" "$dst"; fi
+  done
+
   python3 "$REPO_ROOT/scripts/test_es2m_oldpine_topology.py" \
     --source "$REPO_ROOT/es2m_source_mirror/mudlib"
 
