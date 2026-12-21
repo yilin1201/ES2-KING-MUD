@@ -1,8 +1,7 @@
 {
-  "purpose": "ES2M 最新原始 Mudlib 唯讀鏡像；不得直接視為 Original ES2，也不直接取代 KING 專屬資料。",
+  "purpose": "ES2M 原始 Mudlib 完整唯讀鏡像；不得直接當成 KING runtime overlay。",
   "source_repository": "wolfer168/es2-webmud",
-  "source_branch": "main",
-  "source_commit": "be8d7d6b2d062920c502df0bb5c76a704b187426",
+  "source_commit": "70adc9fa0efa152ed57f39bd36c3ac19893bd18e",
   "source_path": "source/upstream/mudlib/",
   "mirror_path": "es2m_source_mirror/mudlib/",
   "file_count": 2785,
@@ -5230,8 +5229,8 @@
     },
     {
       "path": "d/clan/npc/guest_leader.c",
-      "size": 1051,
-      "sha256": "7982195c2e09a069a7272bb18bed13ea64ba82955c030a2876af960b5f5a970b"
+      "size": 1217,
+      "sha256": "080d020e54c83e6adbd2a56c9b3c6a86f0b1327e2703ff381cf5d6048a7df548"
     },
     {
       "path": "d/clan/npc/treasure_guard.c",
@@ -5270,8 +5269,8 @@
     },
     {
       "path": "d/clan/treasure.c",
-      "size": 6702,
-      "sha256": "2a9060de35712c71e3523ce3a72204f5f3d640cfd6b2d8e25388290fab36bb7e"
+      "size": 6756,
+      "sha256": "aca0160e2a66f5b824e16100226a47b689c3cbbb30dceaaeedc201742c5a0612"
     },
     {
       "path": "d/clan/vault.c",
@@ -10940,8 +10939,8 @@
     },
     {
       "path": "daemon/misc/arena_d.c",
-      "size": 24241,
-      "sha256": "36a95dff123434eca251ce8bda859078644e2088b768e44923a64bad197724a7"
+      "size": 24487,
+      "sha256": "5b72ac3f395a60e1076e4ba830fa6d6a0c56c339f6d34d6a3a3239551a27b065"
     },
     {
       "path": "daemon/misc/big5_d.c",
@@ -11165,8 +11164,8 @@
     },
     {
       "path": "daemon/skill/alchemy-wealth.c",
-      "size": 11128,
-      "sha256": "7bd9dd8b60bc60607d3ffc2bede1a61e5520129489bbc4066dc93c56f870b42c"
+      "size": 12031,
+      "sha256": "554d5f234ab5b7288d2b481dc480d6ebff93b45ff430487585093132981b6ef6"
     },
     {
       "path": "daemon/skill/amazing-needle.c",
@@ -11845,8 +11844,8 @@
     },
     {
       "path": "docs/help/alchemy-wealth.txt",
-      "size": 1756,
-      "sha256": "dbc29c7c7a37f7a63653acf0bd7d6dfaa45aae4c52e95e28b242b929f31d6306"
+      "size": 1823,
+      "sha256": "53057ee9af739265518f48525b2c7fca2a79537be44aa60998cba826c74b8bb7"
     },
     {
       "path": "docs/help/amazing-needle.txt",
@@ -12755,8 +12754,8 @@
     },
     {
       "path": "feature/npc/soldier.c",
-      "size": 2696,
-      "sha256": "e99ddbf33a9bc1aa9a6808d8282809b5ee279601e9edc15950bd45e4bf05cc58"
+      "size": 2678,
+      "sha256": "eb0d147be15fc108184706ea2b37f77ec3fe784d2650aa938e497b37bacbe938"
     },
     {
       "path": "feature/npc/traveler.c",
@@ -13535,8 +13534,8 @@
     },
     {
       "path": "obj/clan_mark.c",
-      "size": 9343,
-      "sha256": "3119918ec9fc7392ce7aec1bf8aedabe9cd93a2f529fc18aff1518babff63b39"
+      "size": 9545,
+      "sha256": "91c540888284bd641455a7ef85c01db56d09716544ad770307fdfced8214227d"
     },
     {
       "path": "obj/cloth.c",
@@ -13935,10 +13934,8 @@
     }
   ],
   "policy": [
-    "更新前固定以 wolfer168/es2-webmud main 已核對 commit be8d7d6b2d062920c502df0bb5c76a704b187426 為來源。",
-    "鏡像只保留來源 Mudlib 當前存在的檔案。",
-    "KING runtime overlay 依來源同路徑覆蓋；不刪除來源中不存在的 KING 專屬檔案。",
-    "Pinned Original ES2 checkout 僅供比較，絕不修改。",
-    "本 Workflow 僅由 KING Repository 執行，不向 ES2M 或 KDS 推送。"
+    "原始來源鏡像與 es2m_snapshot 工作快照分開保存。",
+    "先逐檔比較、分類與驗證，再選擇性採用到 KING runtime。",
+    "不得以全目錄覆蓋方式取代 KING 專屬修改。"
   ]
 }
