@@ -92,20 +92,20 @@ RUN python3 scripts/audit_es2m_snow_npc_batch.py \
 # 工頭與木箱採 ES2M 來源，僅補入缺檔；先以隔離測試確認不覆蓋 Original。
 RUN cd scripts && python3 -m unittest -v test_import_es2m_snow_foreman
 RUN python3 scripts/import_es2m_snow_foreman.py \
-    --snapshot /build/repository/es2m_snapshot/mudlib \
+    --snapshot /build/repository/es2m_source_mirror/mudlib \
     --runtime /opt/es2-king/runtime/mudlib
 
 # ES2M 雪亭地圖缺檔補入：只加入出口有來源證據的房間，不覆蓋 Original。
 RUN cd scripts && python3 -m unittest -v test_import_es2m_snow_rooms_safe
 RUN python3 scripts/import_es2m_snow_rooms_safe.py \
-    --snapshot /build/repository/es2m_snapshot/mudlib \
+    --snapshot /build/repository/es2m_source_mirror/mudlib \
     --runtime /opt/es2-king/runtime/mudlib \
     --output /build/es2m-snow-rooms-stage.json
 
 # ES2M 雪亭 NPC：缺檔且依賴已滿足時保守導入；同名 Original 保留。
 RUN cd scripts && python3 -m unittest -v test_import_es2m_snow_npc_safe
 RUN python3 scripts/import_es2m_snow_npc_safe.py \
-    --snapshot /build/repository/es2m_snapshot/mudlib \
+    --snapshot /build/repository/es2m_source_mirror/mudlib \
     --runtime /opt/es2-king/runtime/mudlib \
     --output /build/es2m-snow-npc-stage.json
 
@@ -113,24 +113,24 @@ RUN python3 scripts/import_es2m_snow_npc_safe.py \
 # 不將原始碼隔離區誤當成可玩的遊戲資料。
 RUN cd scripts && python3 -m unittest -v test_check_es2m_snow_runtime_baseline
 RUN python3 scripts/check_es2m_snow_runtime_baseline.py /opt/es2-king/runtime
-# 檔案層完整性：缺失原始檔阻止發布；同名覆蓋另產生清冊，待 Owner 決策。
+# 檔案層完整性：以最新 ES2M master mirror 為補充來源；缺失原始檔阻止發布，同名覆蓋另產生清冊。
 RUN cd scripts && python3 -m unittest -v test_audit_es2m_full_runtime_overlay
 RUN python3 scripts/audit_es2m_full_runtime_overlay.py \
     /build/es2m-original-mudlib /opt/es2-king/runtime/mudlib \
     /build/es2m-full-runtime-inventory.json \
-    --snapshot /build/repository/es2m_snapshot/mudlib
+    --snapshot /build/repository/es2m_source_mirror/mudlib
 
-# ES2M 裝備安全補檔：隔離測試後只加入獨立且缺少的物件，不覆蓋同名 Original。
+# ES2M master 裝備安全補檔：只加入最新母版中獨立且缺少的物件，不覆蓋同名 Original。
 RUN cd scripts && python3 -m unittest -v test_import_es2m_equipment_missing
 RUN python3 scripts/import_es2m_equipment_missing.py \
-    --snapshot /build/repository/es2m_snapshot/mudlib \
+    --snapshot /build/repository/es2m_source_mirror/mudlib \
     --runtime /opt/es2-king/runtime/mudlib \
     --output /build/es2m-equipment-stage.json
 
-# ES2M 武器裝備三方清冊：盤點候選、缺檔與同名衝突，不自動覆蓋或誤報可玩。
+# ES2M master 武器裝備三方清冊：以最新母版盤點候選、缺檔與同名衝突，不自動覆蓋或誤報可玩。
 RUN cd scripts && python3 -m unittest -v test_audit_es2m_equipment_import
 RUN python3 scripts/audit_es2m_equipment_import.py \
-    --snapshot /build/repository/es2m_snapshot/mudlib \
+    --snapshot /build/repository/es2m_source_mirror/mudlib \
     --original /build/es2m-original-mudlib \
     --runtime /opt/es2-king/runtime/mudlib \
     --output /build/es2m-equipment-import-inventory.json
@@ -158,7 +158,7 @@ RUN python3 scripts/test_es2m_zhenwu_topology.py es2m_snapshot/mudlib \
 
 # V13 ES2M 世界區域 coverage gate：快照新增任何 d/<zone> 都必須先有明確導入策略，避免靜默漏圖。
 RUN python3 scripts/test_es2m_world_coverage.py \
-    --snapshot /build/repository/es2m_snapshot/mudlib
+    --snapshot /build/repository/es2m_source_mirror/mudlib
 RUN cd scripts && python3 -m unittest -v test_es2m_world_coverage_unit
 
 # V13 ES2M 世界區域：Lee／Oldpine／Wutang 只補入 Runtime 缺檔，禁止覆蓋同名 Original。
@@ -172,15 +172,15 @@ RUN python3 scripts/import_es2m_world_zones_safe.py \
 # Lee／Oldpine／Wutang Runtime topology gates：SOURCE PASS 不等於 Runtime PASS。
 RUN python3 scripts/test_es2m_lee_topology.py --current-source /build/repository/es2m_source_mirror/mudlib \
     && python3 scripts/test_es2m_lee_runtime.py \
-        --snapshot /build/repository/es2m_snapshot/mudlib \
+        --snapshot /build/repository/es2m_source_mirror/mudlib \
         --current-source /build/repository/es2m_source_mirror/mudlib \
         --runtime /opt/es2-king/runtime/mudlib
 RUN python3 scripts/test_es2m_oldpine_topology.py \
-    --source /build/repository/es2m_snapshot/mudlib \
+    --source /build/repository/es2m_source_mirror/mudlib \
     --runtime /opt/es2-king/runtime/mudlib \
     --current-source /build/repository/es2m_source_mirror/mudlib
 RUN python3 scripts/test_es2m_wutang_topology.py \
-    --source /build/repository/es2m_snapshot/mudlib \
+    --source /build/repository/es2m_source_mirror/mudlib \
     --runtime /opt/es2-king/runtime/mudlib \
     --current-source /build/repository/es2m_source_mirror/mudlib \
     --include-expansion-boats \
@@ -201,7 +201,7 @@ RUN python3 scripts/apply_es2m_v13_dialogue_overlay.py \
 # ES2M 技能三方 SHA 稽核：將同名 Original／ES2M 衝突明列，絕不直接覆蓋。
 RUN cd scripts && python3 -m unittest -v test_audit_es2m_skill_three_way
 RUN python3 scripts/audit_es2m_skill_three_way.py \
-    --snapshot /build/repository/es2m_snapshot/mudlib \
+    --snapshot /build/repository/es2m_source_mirror/mudlib \
     --original /build/es2m-original-mudlib \
     --runtime /opt/es2-king/runtime/mudlib \
     --output /build/es2m-skill-three-way.json
