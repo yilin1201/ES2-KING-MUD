@@ -60,9 +60,10 @@ def validate_tree(mudlib: Path, require_runtime_link: bool, expected_room_count:
     npcs = sorted((area / "npc").glob("*.c"))
     objects = sorted((area / "obj").glob("*.c"))
     assert len(rooms) == expected_room_count, f"ES2M_WUTANG_ROOM_COUNT: {len(rooms)} expected={expected_room_count}"
-    # 2026-10-10 新增的 may_yin_fong.c 是已確認的 ES2M 來源 NPC，納入固定清冊。
     assert len(npcs) == expected_npc_count, f"ES2M_WUTANG_NPC_COUNT: {len(npcs)} expected={expected_npc_count}"
-    assert (area / "npc" / "may_yin_fong.c").is_file(), "ES2M_WUTANG_MAY_YIN_FONG_MISSING"
+    # may_yin_fong.c 是 KING Expansion 保留 NPC，不要求它出現在 ES2M master source mirror。
+    if require_runtime_link:
+        assert (area / "npc" / "may_yin_fong.c").is_file(), "KING_WUTANG_MAY_YIN_FONG_MISSING"
     assert len(objects) == expected_object_count, (
         f"ES2M_WUTANG_OBJECT_COUNT: {len(objects)} expected={expected_object_count}"
     )
