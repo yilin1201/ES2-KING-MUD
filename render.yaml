@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ES2-KING-MUD
+    runtime: docker
+    plan: free
+    region: ohio
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: false
+    previews:
+      generation: off
