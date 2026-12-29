@@ -6,9 +6,8 @@ canonical source format. KING-only additions remain separately classified as
 Expansion extensions; compatibility differences are explicit and audited.
 The pinned source for this run is da223903cd311056bf254465f7c65b9263331453.
 
-ES2M is authoritative for source paths, but the KING-only owner skill-cap
-extension must remain intact until its changes are explicitly merged with
-the newest ES2M progression implementation.
+ES2M is authoritative for skill progression and personal skill-cap behavior.
+KING Owner/admin authorization remains a separate KING platform permission layer.
 
 本工具將最新 ES2M Mudlib 同步至 KING Runtime Overlay：
 同路徑覆蓋、缺少路徑新增、不刪除 KING-only 檔案。
@@ -19,9 +18,7 @@ from __future__ import annotations
 import argparse, hashlib, json, shutil
 from pathlib import Path
 
-# KING 專屬核心檔：含唯一 admin KING 的 300 級上限，不能被 ES2M 原檔盲目取代。
 PROTECTED_KING_PATHS = {
-    "feature/char/skill.c",
     # KING 幣值系統保留 sycee／nugget，並提供延遲交易退款 API。
     "feature/char/finance.c",
     # KING 雪亭客棧延遲送餐：客人離房時退回已扣款項。
@@ -148,7 +145,12 @@ def apply_king_gender_prompt_compatibility(overlay: Path) -> None:
 def verify_king_owner_guards(overlay: Path, repo_root: Path) -> None:
     """同步前後確認 KING Owner、凍結武功、種族相容及 NPC 技能門檻仍完整。"""
     checks = {
-        "feature/char/skill.c": ("es2_king_skill_cap", 'query("id") == "king"'),
+        "feature/char/skill.c": (
+            "int query_personal_skill_cap(string skill)",
+            "int restored_skill_cap(string skill)",
+            "int skill_entry_level(string skill)",
+            "int skill_threshold(string skill, int level)",
+        ),
         "adm/daemons/kadmind.c": ('query("id") == "king"', "is_owner"),
         "cmds/adm/kadmin.c": ("K->is_owner(me)", "KING Owner"),
         "cmds/adm/admin.c": ("ES2-KING Expansion", "管理員"),
@@ -298,12 +300,7 @@ def main() -> int:
         if rel_name in PROTECTED_KING_PATHS:
             if not dest.is_file():
                 raise SystemExit(f"FAIL: protected KING file missing: {rel_name}")
-            if rel_name == "feature/char/skill.c":
-                king_text = dest.read_text(encoding="utf-8", errors="replace")
-                if "es2_king_skill_cap" not in king_text or 'query("id") == "king"' not in king_text:
-                    raise SystemExit(f"FAIL: protected KING owner skill cap not verified: {rel_name}")
-                status = "preserved-KING-owner-customization-pending-ES2M-merge"
-            elif rel_name in FROZEN_KING_SKILLS:
+            if rel_name in FROZEN_KING_SKILLS:
                 baseline = Path(__file__).resolve().parents[1] / "es2m_snapshot/king_frozen_baseline" / rel
                 if not baseline.is_file() or digest(dest) != digest(baseline):
                     raise SystemExit(f"FAIL: frozen KING martial baseline mismatch: {rel_name}")
