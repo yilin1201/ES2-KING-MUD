@@ -10,7 +10,7 @@
  * 再扣實格，例如 500/500 每次目前值 -10、實格 -8：490/492、480/484、470/476。
  *
  * 武器命中並造成傷害時呼叫 poison(目標, 攻擊者)。已中毒時再被命中，只把剩餘
- * 次數重設為滿，發作節奏不變。發作敘述固定為「你中的毒發作了！」。
+ * 次數重設為滿，不再出現中毒的敘述，發作節奏不變。發作敘述固定為「你中的毒發作了！」。
  */
 #include <condition.h>
 
@@ -69,15 +69,20 @@ void poison(object me, object from)
     string msg = poison_msg();
     mapping data = me->query_condition(cnd_name());
 
-    tell_object(me, msg + "\n");
-    if( environment(me) )
-        message("vision", replace_string(msg, "你", me->name(), 1) + "\n", environment(me), me);
+    /* 練武假人是死物，毒上不了身，也不出現中毒的敘述（docs/NPC_DUMMY.md） */
+    if( me->query("training_dummy") ) return;
 
+    // 已中同一種毒：只重置，不再出現中毒的敘述（使用者指示，2026-12-29）。
     if( mapp(data) ) {
         data["left"] = burst_count();
         data["from"] = from;
         return;
     }
+
+    tell_object(me, msg + "\n");
+    if( environment(me) )
+        message("vision", replace_string(msg, "你", me->name(), 1) + "\n", environment(me), me);
+
     me->set_condition(cnd_name(), ([
         "left":     burst_count(),
         "from":     from,

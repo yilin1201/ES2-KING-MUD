@@ -15,6 +15,8 @@ varargs int clan_line(string msg,int emote);
 //   ●被殺時令牌毀掉，還陽後自動補一個。
 // 檔名 2026-12-14 由 clan_symbol.c 改成 clan_mark.c；玩家存檔裡的舊路徑靠 /adm/etc/moved_paths 換成新路徑。
 #define CLAN_D "/daemon/misc/clan_d"
+// 隱形時照樣送達，見該檔說明（使用者指示，2026-12-29）。
+#define PRIVATE_TALK "/daemon/misc/private_talk"
 
 void create()
 {
@@ -271,14 +273,15 @@ varargs int clan_line(string msg,int emote)
     // 才不會多出一行空行。
     while( strlen(msg) && msg[<1] == '\n' ) msg = msg[0..<2];
 
+    seteuid(getuid());    // 沒有 euid 就載入不了 PRIVATE_TALK
     usr = filter_array(users(), "filter_clan", this_object());
     if(sizeof(usr))
 	for(i=0; i<sizeof(usr); i++)
   	    if (emote)
-	 	message("system", HIY"【"+me->query("clan/clan_name")+"】"
+	 	PRIVATE_TALK->send(me, "system", HIY"【"+me->query("clan/clan_name")+"】"
 		HIW+msg+"\n"NOR, usr[i]);             
             else
-		message("system", HIY"【"+me->query("clan/clan_name")+"】"
+		PRIVATE_TALK->send(me, "system", HIY"【"+me->query("clan/clan_name")+"】"
 		+me->name()+"("+me->query("id")+")："HIW
 		+msg+"\n"NOR, usr[i]);    
 

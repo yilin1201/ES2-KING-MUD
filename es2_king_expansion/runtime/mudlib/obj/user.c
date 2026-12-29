@@ -38,13 +38,40 @@ private void create() {
     set_name("無名氏", "noname");
 }
 
+/* evacuate()
+ *
+ * 所在的房間要被更新或刪除，人非離開不可：先像 halt 一樣停下手邊的事，停不下來就直接放下，
+ * 再移到 dest。一般的 move() 會被忙碌（busy）擋住，人就會跟著房間一起被刪掉
+ * （使用者指示，2026-12-29）。成功離開傳回 0，移不走傳回原因。
+ * no_halt：呼叫的一方已經試過停下動作（cmds/wiz/update.c），不要再試一次。
+ */
+nomask varargs string evacuate (mixed dest, int no_halt) {
+  object env = environment();
+  string err;
+
+  if (is_busy() && !no_halt)
+    catch(interrupt(this_object(), INTR_HALT));
+  if (is_busy())
+    abort_action();
+  err = catch(move(dest, 1));
+  if (environment() != env)
+    return 0;
+  if (err)
+    return sprintf("移往 %O 時程式出錯：%s", dest, err);
+  if (env && file_name(env) == dest)
+    return sprintf("人已經在 %O 裡，沒有別的地方可移", dest);
+  return sprintf("%O 不讓人進去", dest);
+}
+
 private int move_or_destruct (object dest) {
   if (dest)
-    move(dest);
+    evacuate(dest);
   else {
     message ("system", "一陣時空的扭曲將你傳送到另一個地方....\n", this_object());
     set_temp ("last_location", base_name(environment()));
-    move (VOID_OB);
+    // 萬一移不走，人會被直接刪掉，不經過斷線存檔，所以先存一次。
+    catch(save());
+    evacuate(VOID_OB);
   }
 }
 

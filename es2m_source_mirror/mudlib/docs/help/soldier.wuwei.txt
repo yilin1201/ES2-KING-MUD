@@ -27,7 +27,7 @@
 　 任務起始：武威軍營 槍術教頭 姜長纓
 　 特殊能力：
 　 　●招架
-　 相關參考：help wuwei_pike
+　 相關參考：help wuwei pike
 
 [1;33m◎ 擒拿術（wuwei_grapple）[0m
 　 技能種類：徒手（unarmed）
@@ -36,7 +36,7 @@
 　 任務起始：武威軍營 槍術教頭 姜長纓
 　 特殊能力：
 　 　●縛
-　 相關參考：help wuwei_grapple
+　 相關參考：help wuwei grapple
 
 [1;33m◎ 虎賁陣訣（tiger_array）[0m
 　 技能種類：戰術兵法（strategy）
@@ -48,7 +48,7 @@
 　 　●tactic arrow：鋒矢陣。
 　 　●tactic snake：長蛇陣。
 　 　●tactic circle：方圓陣。
-　 相關參考：help tiger_array
+　 相關參考：help tiger array
 
 [1;33m◎ 鐵壁身法（iron_wall_steps）[0m
 　 技能種類：閃躲（dodge）
@@ -56,12 +56,12 @@
 　 任務起始：武威軍營 軍師 韓慕之(Han muzhi)
 　 特殊能力：
 　 　●穩紮穩打
-　 相關參考：help iron_wall_steps
+　 相關參考：help iron wall steps
 
 [1;33m◎ 戰術兵法（strategy）[0m
 　 技能種類：基本技能（類別）
 　 學習條件：兵法技能各有各的條件，見各項兵法的說明
 　 特殊能力：
 　 　●tactic：施展戰術兵法的指令。
-　 　●目前有：虎賁陣訣（help tiger_array）、野戰技巧（help survival）。
+　 　●目前有：虎賁陣訣（help tiger array）、野戰技巧（help survival）。
 　 相關參考：help strategy

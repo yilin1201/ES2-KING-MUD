@@ -6,6 +6,7 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 舊站區域：八寶樓；房間：鬼境。
 */
 inherit "/custom/legacy_npc/legacy_npc";
+inherit "/d/baobao/npc/baobao_merit";   // 殺死的軍人得到戰場功勳（使用者指示，2026-12-27）
 
 // 在八寶樓鬼境的房間清單裡，他是「鬼鬼祟祟地躲在暗處」（舊資料）。
 varargs string short(int raw)
@@ -18,7 +19,7 @@ varargs string short(int raw)
 void create()
 {
     seteuid(getuid());
-    set_name("公孫微", ({ "gong-sun wei", "gong-sun", "wei" }));
+    set_name("公孫微", ({ "gong-sun wei", "gong-sun", "gong sun", "wei" }));
     set("nickname", "神行無蹤");
     set_race("jiaojao");
     set_class("thief");
@@ -29,9 +30,11 @@ void create()
         "此人長得又高又瘦，皮包著骨頭，好象僵屍一樣。一雙小眼睛炯炯有神，正貪\n"
         "婪的盯著你看。\n");
     set("custom_faction", "thief.longye");   // 瑯夷派；八寶樓設計表：不主動攻擊
+    set("attitude", "peaceful");   // 不主動攻擊
     set_power("A");
     setup();
     carry_object("/d/baobao/npc/obj/dark_boots")->wear();   // 闇之寶靴
     carry_object("/d/baobao/npc/obj/dark_bracers")->wear();   // 闇之護手
-    carry_object("/d/npc/obj/black_iron_dagger")->wield();   // 黑鋼短刃
+    carry_object("/d/npc/obj/black_iron_dagger")->wield();   // 黑鋼短刃（右手）
+    carry_object("/d/npc/obj/black_iron_dagger")->wield("secondhand dagger");   // 黑鋼短刃（左手）
 }

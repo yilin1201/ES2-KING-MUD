@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("趙曉九", ({ "chao xiao jiu", "chao", "jiu" }));
+    set_name("趙曉九", ({ "chao xiao jiu", "chao", "xiao jiu", "xiao", "jiu" }));
     set("title", "隱風觀道士");
     set_race("human");
     set_class("taoist");
@@ -24,7 +24,7 @@ void create()
     set_power("B");
     setup();
     carry_object("/d/npc/obj/peachwood_sword")->wield();   // 桃木劍
-    carry_object("/d/taiyi/npc/obj/black_cloth_boots")->wear();   // 黑布鞋
+    carry_object("/d/chin/npc/obj/black_cloth_boots")->wear();   // 黑布鞋
     carry_object("/d/npc/obj/copper_hat")->wear();   // 青銅道冠
-    carry_object("/custom/armor/cloth/gray_taoist_robe")->wear();   // 灰衣道袍
+    carry_object("/d/chin/npc/obj/gray_taoist_robe")->wear();   // 灰衣道袍
 }

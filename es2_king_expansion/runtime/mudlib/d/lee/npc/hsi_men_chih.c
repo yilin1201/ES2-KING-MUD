@@ -7,7 +7,7 @@ inherit "/d/lee/npc/raider";
 void create()
 {
     seteuid(getuid());
-    set_name("西門智", ({ "hsi-men chih", "hsi-men", "chih" }));
+    set_name("西門智", ({ "hsi-men chih", "hsi-men", "hsi men", "chih" }));
     set("title", "野羊山大當家");
     set_race("human");
     set_class("soldier");
@@ -20,10 +20,10 @@ void create()
     set_power("A");
     setup_raider();
     setup();
-    carry_object("/custom/weapon/blunt/black_iron_hammer")->wield("twohanded blunt");
+    carry_object("/d/npc/obj/black_iron_hammer")->wield("twohanded blunt");
     carry_object("/d/lee/npc/obj/steel_armor")->wear();
     carry_object("/d/lee/npc/obj/iron_cloth")->wear();
-    carry_object("/custom/armor/head/war_hat")->wear();
+    carry_object("/d/lee/npc/obj/war_hat")->wear();
     carry_object("/d/lee/npc/obj/sheepskin_ring")->wear();
     carry_object("/d/lee/npc/obj/warm_jade_girdle")->wear();
     carry_object("/d/lee/npc/obj/bone_gauntlets")->wear();

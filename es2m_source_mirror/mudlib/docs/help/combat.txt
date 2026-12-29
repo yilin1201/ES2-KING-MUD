@@ -10,4 +10,4 @@
   unwield <物品>       卸下武器
 
 雪亭客棧目前禁止戰鬥。
-相關：help combat_cmds、help death、help skills
+相關：help combat cmds、help death、help skills

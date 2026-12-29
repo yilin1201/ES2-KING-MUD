@@ -33,4 +33,4 @@
 　 　●exert refresh：消耗氣回復精。
 　 　●exert heal：消耗精回復氣與受損的氣上限。
 　 　●exert focus：凝神提昇攻勢等級、防禦能力值與傷害力。
-　 相關參考：help fonxan_force
+　 相關參考：help fonxan force

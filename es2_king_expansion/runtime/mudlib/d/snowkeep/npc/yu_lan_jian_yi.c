@@ -18,7 +18,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("於蘭兼毅", ({ "yu lan jian yi", "yu", "yi" }));
+    set_name("於蘭兼毅", ({ "yu lan jian yi", "yu lan", "jian yi", "yu", "lan", "jian", "yi" }));
     set("title", "天邪派掌門");
     set("nickname", "武林盟主");
     set_race("human");
@@ -54,7 +54,7 @@ void create()
     carry_object("/d/snowkeep/npc/obj/brass_hat")->wear();   // 黃呢鐵帽
     carry_object("/d/npc/obj/spider_boots")->wear();   // 玄蛛皂白靴
     carry_object("/d/snowkeep/npc/obj/dragon_armor")->wear();   // 怒龍錦冑
-    carry_object("/d/snowkeep/npc/obj/skin_gloves")->wear();   // 鹿皮手套
+    carry_object("/d/npc/obj/skin_gloves")->wear();   // 鹿皮手套
     carry_object("/d/snowkeep/npc/obj/yulan_military_treatise");   // 【於蘭兵書】（使用者指定，2026-12-04）
 }
 

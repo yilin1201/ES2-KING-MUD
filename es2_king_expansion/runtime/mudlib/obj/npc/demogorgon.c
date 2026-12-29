@@ -83,7 +83,8 @@ private void do_shutdown()
         foreach (object u in children(USER_OB))
                 if (clonep(u) && environment(u) && u->query("id"))
                         catch (u->save());
-        shutdown(0);
+        // 交給登入程式送走所有連線，約一分鐘後結束程式，由主機自動開回來（使用者指示，2026-12-29）。
+        if( !LOGIN_D->begin_reboot() ) shutdown(75);
 }
 
 void die()

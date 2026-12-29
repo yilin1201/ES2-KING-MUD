@@ -6,7 +6,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("青年書生", ({ "young scholar", "scholar" }));
+    set_name("青年書生", ({ "young scholar", "young", "scholar" }));
     set_race("human");
     set_class("commoner");
     set_level(10);
@@ -21,6 +21,6 @@ LONG
     set_power("C");
     setup();
     carry_object("/d/wutang/npc/obj/jeweled_shortsword")->wield();
-    carry_object("/d/wutang/npc/obj/blue_cloth")->wear();
+    carry_object("/d/npc/obj/blue_cloth")->wear();
     carry_object("/obj/books/anthology_of_classical_prose");
 }

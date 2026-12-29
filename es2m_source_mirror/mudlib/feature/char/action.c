@@ -80,3 +80,12 @@ interrupt(object who, string how)
     }
 }
 
+
+/* 不管能不能中斷，直接放下手邊的事（房間要被更新或刪除、人非移走不可時用，
+ * 見 obj/user.c 的 evacuate()）。不會呼叫中斷函式。 */
+static void
+abort_action()
+{
+    busy = 0;
+    intr = 0;
+}

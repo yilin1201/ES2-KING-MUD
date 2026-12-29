@@ -7,7 +7,7 @@ inherit "/d/lee/npc/raider";
 void create()
 {
     seteuid(getuid());
-    set_name("歐陽建", ({ "ou-yang chien", "ou-yang", "chien" }));
+    set_name("歐陽建", ({ "ou-yang chien", "ou-yang", "ou yang", "chien" }));
     set("title", "野羊山二當家");
     set_race("human");
     set_class("fighter");
@@ -22,8 +22,8 @@ void create()
     set_power("B");
     setup_raider();
     setup();
-    carry_object("/d/lee/npc/obj/black_stone_axe")->wield("axe");
-    carry_object("/d/lee/npc/obj/black_stone_axe")->wield("secondhand axe");
-    carry_object("/custom/armor/waist/golden_jade_belt")->wear();
+    carry_object("/d/npc/obj/black_stone_axe")->wield("axe");
+    carry_object("/d/npc/obj/black_stone_axe")->wield("secondhand axe");
+    carry_object("/d/lee/npc/obj/golden_jade_belt")->wear();
     carry_object("/d/lee/npc/obj/iron_rosary")->wear();
 }

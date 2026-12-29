@@ -16,7 +16,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("劉乙忘玄", ({ "liuye the master of grimace", "liuye", "grimace", "master" }));
+    set_name("劉乙忘玄", ({ "liuye the master of grimace", "master", "liuye" }));
     set("title", "哭笑門門主");
     set("nickname", "哭笑野人");
     set_race("yenhold");
@@ -54,10 +54,10 @@ void create()
         set_stat_current(st, v);
     }
     carry_object("/d/npc/obj/flying_boots")->wear();   // 飛天靴
-    carry_object("/d/graveyard/npc/obj/ghosts_girdle")->wear();   // 百鬼腰束
-    carry_object("/d/graveyard/npc/obj/god_cane")->wield();   // 九曲十彎
-    carry_object("/d/graveyard/npc/obj/soft_cloth")->wear();   // 軟麻青絲衣
-    carry_object("/d/graveyard/npc/obj/copper_rosary")->wear();   // 黃銅佛珠
+    carry_object("/d/chin/npc/obj/ghosts_girdle")->wear();   // 百鬼腰束
+    carry_object("/d/chin/npc/obj/god_cane")->wield();   // 九曲十彎
+    carry_object("/d/chin/npc/obj/soft_cloth")->wear();   // 軟麻青絲衣
+    carry_object("/d/chin/npc/obj/copper_rosary")->wear();   // 黃銅佛珠
     // 烏木神龍令是唯一的一面；還在世上被別人拿著時，重生就不帶（沒有替代品）。
     carry_object("/d/chin/npc/obj/dragon_wood");   // 烏木神龍令
 }

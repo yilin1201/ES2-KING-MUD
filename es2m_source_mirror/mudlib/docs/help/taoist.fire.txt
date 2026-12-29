@@ -30,7 +30,7 @@
 　 　●exert remedy：消耗飲水恢復 gin kee sen 當前值。
 　 　●exert recover：恢復 gin kee sen 受損的最大值。
 　 　●exert sun fire：白天採聚純陽之氣。
-　 相關參考：help sun_force
+　 相關參考：help sun force
 
 [1;33m◎ 火雲奇門步法（eight_steps）[0m
 　 技能種類：閃躲
@@ -38,4 +38,4 @@
 　 任務起始：郭布
 　 特殊能力：
 　 　●無
-　 相關參考：help eight_steps
+　 相關參考：help eight steps

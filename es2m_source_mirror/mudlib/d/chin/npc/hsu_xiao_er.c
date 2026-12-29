@@ -12,7 +12,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("徐小惡", ({ "hsu xiao er", "hsu", "er" }));
+    set_name("徐小惡", ({ "hsu xiao er", "xiao er", "hsu", "xiao", "er" }));
     set("nickname", "太湖雙惡");
     set_race("human");
     set_class("thief");
@@ -30,7 +30,7 @@ void create()
     set("bounty", ([ "military service": 500 ]));
     set_power("B");
     setup();
-    carry_object("/custom/weapon/blade/black_kris")->wield();   // 黑風刀
+    carry_object("/d/chin/npc/obj/black_kris")->wield();   // 黑風刀
     carry_object("/d/npc/obj/water_dragon_girdle")->wear();   // 蛟龍帶
-    carry_object("/d/lee/npc/obj/tight_cloth")->wear();   // 緊身衣
+    carry_object("/d/npc/obj/tight_cloth")->wear();   // 緊身衣
 }

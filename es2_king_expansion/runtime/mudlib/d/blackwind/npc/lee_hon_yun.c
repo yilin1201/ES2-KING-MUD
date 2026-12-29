@@ -12,7 +12,7 @@ inherit "/feature/npc/bandit.c";   // 土匪檔（F_BANDIT）：預設主動攻�
 void create()
 {
     seteuid(getuid());
-    set_name("李洪雲", ({ "lee hon-yun", "lee", "hon-yun", "yun", "hon" }));
+    set_name("李洪雲", ({ "lee hon-yun", "lee", "hon-yun", "hon yun", "hon", "yun" }));
     set("title", "山寨總管");
     set_race("yaksa");
     set_class("fighter");
@@ -26,9 +26,9 @@ void create()
     set("custom_faction", "fighter.fonxan");   // 封山派（docs/martial_arts/門派武功對照表.md）
     set_power("B");
     setup();
-    carry_object("/custom/weapon/sword/snake_sword")->wield();   // 金蛇劍
-    carry_object("/custom/armor/hand/black_gauntlets")->wear();   // 黑鐵護手
-    carry_object("/custom/armor/armor/iron_armor")->wear();   // 鐵戰甲
+    carry_object("/d/blackwind/npc/obj/snake_sword")->wield();   // 金蛇劍
+    carry_object("/d/blackwind/npc/obj/black_gauntlets")->wear();   // 黑鐵護手
+    carry_object("/d/npc/obj/iron_armor")->wear();   // 鐵戰甲
     carry_object("/d/npc/obj/iron_cloth")->wear();   // 鐵布衫
     carry_object("/d/blackwind/npc/obj/stone_key");   // 石鑰匙
 }

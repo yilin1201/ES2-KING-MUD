@@ -60,8 +60,7 @@ int put_limit(object me, object ob, object dest, int count)
 }
 int transfer(object me, string verb, object ob, object dest, int count)
 {
-    object old, part, guard;
-    object *guards;
+    object old, part;
     string label, unit;
     int total, partial, old_heat, old_phase;
     string old_recipe;
@@ -73,10 +72,10 @@ int transfer(object me, string verb, object ob, object dest, int count)
         if (old && old->hold_object(ob)) return fail(me, "這樣東西拿不出來。");
         if (denied = ob->query("no_get"))
             return fail(me, stringp(denied) ? denied : "這個東西拿不起來。");
-        guards = ob->query_temp("guarded");
-        if (arrayp(guards)) foreach (guard in guards)
-            if (guard && guard != me && living(guard) && environment(guard) == environment(me))
-                return fail(me, guard->name() + "正守在" + ob->name() + "一旁﹐防止任何人拿走。");
+        // 玩家看守（guard）的東西：與 get 指令共用 guard_block() 的判斷，
+        // 舊的 guarded 記號已經沒有人寫入（2026-12-29 修正）。
+        if (stringp(label = "/cmds/std/get"->guard_block(me, ob)))
+            return fail(me, replace_string(label, "\n", ""));
         if (me->over_encumbranced()) return fail(me, "你已經負荷過重了﹗");
     } else {
         // 雨師妾的小蛇：丟下去會自己爬回來。

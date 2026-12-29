@@ -37,16 +37,24 @@ int do_remove(object me, object ob)
         return notify_fail("你並沒有使用這樣東西做護具。\n");
 
     if( ob->unequip() ) {
+        // 依卸下前的裝備部位（armor/xxx）決定說法，與 wear 指令對應。
+        // 原本看的 armor_type 沒有任何防具設定（2026-12-29 修正）。
         if( !stringp(str = ob->query("unequip_msg")) )
-            switch(ob->query("armor_type")) {
+            switch( equipped[6..<1] ) {
                 case "cloth":
                 case "armor":
-                case "surcoat":
-                case "boots":
+                case "leg_eq":
+                case "feet_eq":
                     str = YEL "$N將$n脫了下來。\n" NOR;
                     break;
-                case "bandage":
-                    str = YEL "$N將$n從傷口處拆了下來。\n" NOR;
+                case "head_eq":
+                case "neck_eq":
+                case "finger_eq":
+                case "hand_eq":
+                    str = YEL "$N將$n取了下來。\n" NOR;
+                    break;
+                case "waist_eq":
+                    str = YEL "$N將$n從腰間解了下來。\n" NOR;
                     break;
                 default:
                     str = YEL "$N卸除$n的裝備。\n" NOR;

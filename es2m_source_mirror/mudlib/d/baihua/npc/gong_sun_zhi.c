@@ -11,7 +11,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("公孫志", ({ "gong-sun zhi", "gong-sun", "zhi" }));
+    set_name("公孫志", ({ "gong-sun zhi", "gong-sun", "gong sun", "zhi" }));
     set("title", "靈雲觀道士");
     set_race("human");
     set_class("taoist");
@@ -24,6 +24,6 @@ void create()
         "中的是是非非。\n");
     set_power("B");
     setup();
-    carry_object("/d/baihua/npc/obj/straw_boots")->wear();   // 草鞋
+    carry_object("/d/npc/obj/straw_boots")->wear();   // 草鞋
     carry_object("/d/npc/obj/hemp_cloth")->wear();   // 麻布衣
 }

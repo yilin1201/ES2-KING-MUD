@@ -11,7 +11,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("司馬成都", ({ "si-ma cheng du", "si-ma", "du", "cheng", "cheng du" }));
+    set_name("司馬成都", ({ "si-ma cheng du", "si-ma", "si ma", "cheng du", "cheng", "du" }));
     set("title", "兵部尚書");
     set_race("human");
     set_class("soldier");
@@ -27,7 +27,7 @@ void create()
     setup();
     carry_object("/d/baobao/npc/obj/tiger_plate")->wear();   // 虎嘯旭日鎧
     carry_object("/custom/zhenwu/obj/fire_gauntlets")->wear();   // 冶磺套
-    carry_object("/custom/weapon/blunt/black_iron_hammer")->wield();   // 黑鐵大槌
+    carry_object("/d/npc/obj/black_iron_hammer")->wield();   // 黑鐵大槌
     carry_object("/custom/armor/cloth/dragon_cloth")->wear();   // 蟠龍朝服
-    carry_object("/d/baobao/npc/obj/royal_helmet")->wear();   // 霸王銅冠
+    carry_object("/d/npc/obj/royal_helmet")->wear();   // 霸王銅冠
 }

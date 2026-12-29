@@ -48,7 +48,7 @@
 　 　●exert heal／exert minor heal：以錢莊存款轉化小還丹。
 　 　●exert major heal：以錢莊存款轉化大還丹。
 　 　●exert order：以錢莊存款號令師兄弟送來一千根松柴。
-　 相關參考：help dragon_force
+　 相關參考：help dragon force
 
 ○ 丹藥煉製
 

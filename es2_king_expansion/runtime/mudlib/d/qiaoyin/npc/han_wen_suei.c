@@ -15,7 +15,7 @@ inherit "/custom/legacy_npc/legacy_soldier";   // 舊站 NPC＋官兵檔：被�
 void create()
 {
     seteuid(getuid());
-    set_name("韓文緒", ({ "han wen-suei", "han", "wen-suei" }));
+    set_name("韓文緒", ({ "han wen-suei", "han", "wen-suei", "wen", "suei", "wen suei" }));
     set("title", "喬陰縣督護衛");
     set_race("yenhold");
     set_class("soldier");
@@ -29,9 +29,9 @@ void create()
     set_power("B");
     setup();
     carry_object("/d/npc/obj/clothboot")->wear();   // 皂步靴
-    carry_object("/d/qiaoyin/npc/obj/cyan_cloth")->wear();   // 青布官服
+    carry_object("/d/npc/obj/cyan_cloth")->wear();   // 青布官服
     carry_object("/d/qiaoyin/npc/obj/thunder_pike")->wield();   // 紫電紅纓槍
-    carry_object("/d/qiaoyin/npc/obj/battle_helm")->wear();   // 步軍戰盔
-    carry_object("/d/qiaoyin/npc/obj/battle_armor")->wear();   // 步軍戰鎧
+    carry_object("/d/npc/obj/battle_helm")->wear();   // 步軍戰盔
+    carry_object("/d/npc/obj/battle_armor")->wear();   // 步軍戰鎧
     carry_object("/obj/cloth")->wear();   // 布衣
 }

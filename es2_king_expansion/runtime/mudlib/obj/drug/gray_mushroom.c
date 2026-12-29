@@ -26,8 +26,8 @@ int stuff_ob(object me)
 	message_vision("$N拿出一株灰草菇放入嘴裡，嚼了嚼吞了下去。\n", me);
 	me->supplement_stat("food", 20);
 	me->consume_stat("water", 20);
-	me->heat_stat("gin", 3);
-	me->heat_stat("kee", 3);
+	me->heal_stat("gin", 3);
+	me->heal_stat("kee", 3);
 	add_amount(-1);
 
 	return 1;

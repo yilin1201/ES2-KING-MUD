@@ -12,7 +12,7 @@ inherit "/feature/npc/bandit.c";   // 土匪檔（F_BANDIT）：預設主動攻�
 void create()
 {
     seteuid(getuid());
-    set_name("蕭秋山", ({ "hsiao chu-san", "hsiao", "chu-san" }));
+    set_name("蕭秋山", ({ "hsiao chu-san", "hsiao", "chu-san", "chu", "san", "chu san" }));
     set("title", "武術教頭");
     set_race("yaksa");
     set_class("fighter");
@@ -26,6 +26,6 @@ void create()
     set_power("B");
     set("attitude", "peaceful");   // 不主動攻擊（土匪檔預設主動攻擊，使用者指示 2026-12-17）
     setup();
-    carry_object("/custom/weapon/sword/hero_sword")->wield();   // 英雄劍
-    carry_object("/custom/armor/armor/iron_armor")->wear();   // 鐵戰甲
+    carry_object("/d/blackwind/npc/obj/hero_sword")->wield();   // 英雄劍
+    carry_object("/d/npc/obj/iron_armor")->wear();   // 鐵戰甲
 }

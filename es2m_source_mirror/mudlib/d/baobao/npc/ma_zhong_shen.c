@@ -6,11 +6,12 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 舊站區域：八寶樓；房間：拳屋。
 */
 inherit "/custom/legacy_npc/legacy_npc";
+inherit "/d/baobao/npc/baobao_merit";   // 殺死的軍人得到戰場功勳（使用者指示，2026-12-27）
 
 void create()
 {
     seteuid(getuid());
-    set_name("馬鍾聖", ({ "ma zhong shen", "ma", "shen" }));
+    set_name("馬鍾聖", ({ "ma zhong shen", "zhong shen", "ma", "zhong", "shen" }));
     set_race("blackteeth");
     set_class("fighter");
     set_level(30);
@@ -27,6 +28,6 @@ void create()
     setup();
     carry_object("/d/npc/obj/steel_boots")->wear();   // 精鋼戰靴
     carry_object("/d/npc/obj/iron_helmet")->wear();   // 鐵盔
-    carry_object("/d/baobao/npc/obj/steel_bracers")->wear();   // 精鋼護腕
+    carry_object("/d/npc/obj/steel_bracers")->wear();   // 精鋼護腕
     carry_object("/d/npc/obj/ring_armor")->wear();   // 連身鎖子甲
 }

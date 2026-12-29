@@ -306,6 +306,10 @@ private int parry_attack(int strength, object from)
 
     if( strength < 1 ) return 0;
 
+    // 玩家停用招架（disable parry）時完全不格擋：不減傷、不得招架與強力格擋點數，
+    // 戰鬥訊息也不提招架（見 COMBAT_D->fight()）。NPC 不受影響（使用者指示，2026-12-29）。
+    if( userp(this_object()) && !skill_mapped("parry") ) return 0;
+
     // 空手擋不了兵器（from 不是人物就是兵器）；空手對空手照常格擋（使用者指示，2026-12-14）。
     // 這時戰鬥訊息顯示「招架不住」，其他沒擋到的情況照舊是「招架不及」。
     if( !from->is_character() && !holding_weapon() ) {

@@ -7,17 +7,19 @@
 
 inherit F_VILLAGER;
 inherit F_SOLDIER;   // 官兵：被殺時求援、同伴互助、官府記仇標記（2026-12-17）
+#include "/d/pingyang/war_npc.h"   // 「平陽密函」事件：分身提升、NPC 之間只打暈（docs/AREA_PINGYANG.md）
+#include "/d/wuwei/wuwei_pike.h"   // 平時就配武威槍法
 
 #define TALLY_COUNT 10
 
 // 差事：({ 名稱, 目標說明, 證物檔, 差事功勳, 最低軍階 })
 private mixed *TASKS = ({
-    ({ "清剿老松林匪首", "老松林的匪首徐彪",       "/d/oldpine/npc/obj/plate_gauntlets",      250, 1 }),
-    ({ "肅清密林山寨",   "水嵐密林的大頭目",       "/d/swaylan/forest/npc/obj/bi_jade_armor",    350, 1 }),
-    ({ "討伐密林大統領", "水嵐密林的大統領",       "/d/swaylan/forest/npc/obj/dragon_tiger_axe", 1000, 4 }),
-    ({ "剿滅密林賊帥",   "水嵐密林的賊帥",         "/d/swaylan/forest/npc/obj/needle_sword",     1500, 4 }),
-    ({ "擒殺野羊山二當家", "李家村外野羊山的二當家歐陽建", "/d/lee/npc/obj/black_stone_axe",   1200, 6 }),
-    ({ "擒殺野羊山大當家", "李家村外野羊山的大當家西門智", "/custom/weapon/blunt/black_iron_hammer", 2000, 6 }),
+    ({ "清剿老松林匪首", "老松林的匪首徐彪",       "/d/npc/obj/plate_gauntlets",      250, 1 }),
+    ({ "肅清密林山寨",   "水嵐密林的大頭目",       "/d/npc/obj/bi_jade_armor",    350, 1 }),
+    ({ "討伐密林大統領", "水嵐密林的大統領",       "/d/npc/obj/dragon_tiger_axe", 1000, 4 }),
+    ({ "剿滅密林賊帥",   "水嵐密林的賊帥",         "/d/npc/obj/needle_sword",     1500, 4 }),
+    ({ "擒殺野羊山二當家", "李家村外野羊山的二當家歐陽建", "/d/npc/obj/black_stone_axe",   1200, 6 }),
+    ({ "擒殺野羊山大當家", "李家村外野羊山的大當家西門智", "/d/npc/obj/black_iron_hammer", 2000, 6 }),
 });
 
 void create()
@@ -32,12 +34,14 @@ void create()
     set("age", 40);
     set("long", "樊鐵山是武威軍營的點兵官，站在點兵臺上居高臨下，嗓門一開，整個校場都聽得見。營中軍功差事的派遣與記功，都由他經手。\n");
     set_power("A");
+    PINGYANG_WAR_BOOST;
+    WUWEI_PIKE;
     setup();
     carry_object("/d/npc/obj/iron_helmet")->wear();
     carry_object("/d/npc/obj/ring_armor")->wear();
     carry_object("/d/npc/obj/iron_girth")->wear();
     carry_object("/d/npc/obj/steel_boots")->wear();
-    carry_object("/custom/weapon/pike/war_lance")->wield("twohanded pike");
+    carry_object("/d/wuwei/npc/obj/war_lance")->wield("twohanded pike");
 }
 
 int accept_fight() { return 0; }

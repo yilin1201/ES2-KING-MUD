@@ -21,10 +21,9 @@ string query_rank(object ob, string politeness)
     }
 }
 
-// 升級門檻（x 種族基數）：江湖歷練 (lv-1)^2x100、實戰經驗 (lv-10)^2x100（升 11 級起）、
-// 偷盜伎倆 (lv-1)^2x100、黑道聲望 (lv-10)^2x100（升 11 級起才需要；使用者指示，2026-12-17）。
-// 偷窺能力 (lv-1)^2x50 照升級試算表寫好，但目前遊戲裡還沒有累積偷窺能力的途徑，
-// 使用者指示暫不列入升級需求（2026-12-17），等有途徑再打開。
+// 升級門檻（x 種族基數）：江湖歷練 (lv-1)^2x50、實戰經驗 (lv-10)^2x100（升 11 級起）、
+// 偷盜伎倆 (lv-1)^2x100、黑道聲望 (lv-30)^2x100（升 31 級起才需要；使用者指示，2026-12-27）。
+// 偷窺能力 (lv-1)^2x50：peek 指令（docs/PEEK.md）完成後開啟（使用者指示，2026-12-27）。
 void set_next_target(object ob, int cur_lv)
 {
     int lv, coef;
@@ -36,8 +35,8 @@ void set_next_target(object ob, int cur_lv)
     ob->set_target_score("survive", sq_from(lv, 1) * 50 * coef / 100);
     ob->set_target_score("combat", sq_from(lv, 10) * 100 * coef / 100);
     ob->set_target_score("thievery", sq_from(lv, 1) * 100 * coef / 100);
-    ob->set_target_score("negative fame", sq_from(lv, 10) * 100 * coef / 100);
-    // ob->set_target_score("peek ability", sq_from(lv, 1) * 50 * coef / 100);
+    ob->set_target_score("negative fame", sq_from(lv, 30) * 100 * coef / 100);
+    ob->set_target_score("peek ability", sq_from(lv, 1) * 50 * coef / 100);
 }
 
 void initialize(object ob)

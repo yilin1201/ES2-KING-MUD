@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("李瘋塵", ({ "lee fong chen", "lee", "chen", "fong chen", "fong" }));
+    set_name("李瘋塵", ({ "lee fong chen", "lee", "fong chen", "fong", "chen" }));
     set("nickname", "蟬翼刀");
     set_race("ashura");
     set_class("fighter");
@@ -27,5 +27,5 @@ void create()
     carry_object("/custom/weapon/blade/wing_blade")->wield();   // 蟬翼刀
     carry_object("/custom/armor/armor/raw_iron_armor")->wear();   // 生鐵戰甲
     carry_object("/custom/armor/finger/beast_ring")->wear();   // 獸面玉戒
-    carry_object("/custom/armor/hand/black_gauntlets")->wear();   // 黑鐵護手
+    carry_object("/d/blackwind/npc/obj/black_gauntlets")->wear();   // 黑鐵護手
 }

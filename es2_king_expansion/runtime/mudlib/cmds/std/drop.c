@@ -72,11 +72,7 @@ int do_drop(object me, object obj)
         if( obj->is_character() )
             message_vision("$N將$n從背上放了下來﹐躺在地上。\n", me, obj);
         else {
-            if ( wizardp(me) ) {
-		write("一隻綠色的小鬼很快的跑出來，接住你丟下的東西，然後消失不見了。\n");
-		destruct(obj); 
-		return 1;
-	    } // 巫師不能丟東西 add by tears
+            // 巫師丟東西跟玩家一樣（使用者指示，2026-12-29；原本會被綠色小鬼收走）。
 	    message_vision( sprintf("$N丟下一%s$n。\n", obj->query("unit")),
 		me, obj );
 	    if( !obj->query("value") && !obj->value() ) {

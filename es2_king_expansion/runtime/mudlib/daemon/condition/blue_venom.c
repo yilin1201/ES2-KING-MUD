@@ -4,7 +4,7 @@
  * 每 2 tick 發作一次：精最大值 -3、精目前值 -5、氣最大值 -2、氣目前值 -4、
  * 形體 -2。持續時間內共發作 5 次。
  *
- * 再次命中只會把剩餘時間重新設為 10 tick，發作節奏仍維持每 2 tick 一次，
+ * 再次命中只會把剩餘時間重新設為 10 tick，不再出現中毒的敘述；發作節奏仍維持每 2 tick 一次，
  * 不會因為一直被砍中而延後發作。昏倒時照樣毒發、繼續扣形體，形體扣到 0
  * 就會死亡（由種族 daemon 的 statistic_exhausted() 處理）。
  */
@@ -62,16 +62,21 @@ void poison(object me, object from)
 {
     mapping data = me->query_condition("blue_venom");
 
-    tell_object(me, "你突然感到一陣冷冽的蝕骨之痛從傷口傳了過來！\n");
-    if( environment(me) )
-        message("vision", me->name() + "突然感到一陣冷冽的蝕骨之痛從傷口傳了過來！\n",
-            environment(me), me);
+    /* 練武假人是死物，毒上不了身，也不出現中毒的敘述（docs/NPC_DUMMY.md） */
+    if( me->query("training_dummy") ) return;
 
+    // 已中同一種毒：只重置，不再出現中毒的敘述（使用者指示，2026-12-29）。
     if( mapp(data) ) {
         data["left"] = DURATION_TICKS;
         data["from"] = from;
         return;
     }
+
+    tell_object(me, "你突然感到一陣冷冽的蝕骨之痛從傷口傳了過來！\n");
+    if( environment(me) )
+        message("vision", me->name() + "突然感到一陣冷冽的蝕骨之痛從傷口傳了過來！\n",
+            environment(me), me);
+
     me->set_condition("blue_venom", ([
         "left":     DURATION_TICKS,
         "from":     from,

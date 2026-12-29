@@ -85,7 +85,7 @@ void check_ankle(object who)
 void create()
 {
     seteuid(getuid());
-    set_name("百里七寒", ({ "beili-chi han", "beili-chi", "han" }));
+    set_name("百里七寒", ({ "beili-chi han", "beili", "chi han", "chi", "han" }));
     set("title", "才丐");
     set_race("human");
     set_class("fighter");
@@ -99,6 +99,6 @@ void create()
     set("bounty", ([ "military service": 600 ]));
     set_power("S");
     setup();
-    carry_object("/custom/armor/feet/iron_boots")->wear();   // 鐵丐靴
+    carry_object("/d/chin/npc/obj/iron_boots")->wear();   // 鐵丐靴
     carry_object("/obj/area/obj/cloth")->wear();   // 布衣
 }

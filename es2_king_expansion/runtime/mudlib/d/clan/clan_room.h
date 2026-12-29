@@ -14,6 +14,8 @@ void reset()
 // 範本本身不屬於任何幫派：斷線重連、在最後樂園打 out、或把大廳存成起點後上線，
 // 遊戲只記得房間的檔名（不含複本編號），人會先被送到範本。範本照收，
 // 進來後立刻改送到他自己幫派的同一間；已經不是幫眾的，送到雪亭鎮廣場西邊。
+// 轉送時不顯示房間（move 第二個參數 1）：外層送進範本的那次移動收尾時，會顯示他當下所在的房間，
+// 這裡再顯示就會重複兩次（使用者回報，2026-12-27）。
 void send_to_copy(object ob)
 {
     string clan;
@@ -22,8 +24,8 @@ void send_to_copy(object ob)
     if( !objectp(ob) || environment(ob) != this_object() ) return;
     if( stringp(clan = ob->query("clan/clan_name")) )
         dest = "/daemon/misc/clan_d"->query_room_by_file(clan, base_name(this_object()));
-    if( !objectp(dest) || !ob->move(dest) )
-        ob->move("/d/snow/square_w");
+    if( !objectp(dest) || !ob->move(dest, 1) )
+        ob->move("/d/snow/square_w", 1);
 }
 
 int receive_object(object ob, int from_inventory)
@@ -47,7 +49,7 @@ void init()
         // 萬一有人用別的方法進了別家的房間，請他回到廣場中央。
         if( !query("clan_name") || me->query("clan/clan_name") != query("clan_name") ) {
             tell_object(me, "這裡不是閣下該來的地方﹐你只得退了出去。\n");
-            me->move("/d/snow/square");
+            me->move("/d/snow/square", 1);   // 同樣由外層的移動顯示房間
             return;
         }
     }

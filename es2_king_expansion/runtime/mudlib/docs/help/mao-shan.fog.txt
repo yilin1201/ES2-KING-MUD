@@ -17,7 +17,7 @@
 　 　●conjure yin / yang / nature：在空白符紙上畫出少陰符、正陽符、先天符。
 　 　●conjure remedy：恢復 gin kee sen。
 　 　●conjure vision：提昇警覺並開啟陰陽眼。
-　 相關參考：help mao-shan_magic
+　 相關參考：help mao-shan magic
 
 [1;33m◎ 茅山奇術（taoism of darkness）[0m
 　 技能種類：咒術
@@ -27,7 +27,7 @@
 　 　●cast ghost_fire：鬼火術。
 　 　●cast smoke：鬼煙術。
 　 　●cast hell_fire：幽冥之火。
-　 相關參考：help taoism_of_darkness
+　 相關參考：help taoism of darkness
 
 [1;33m◎ 茅山道法【奇門術】（mao-shan mysticism）[0m
 　 技能種類：法術
@@ -39,7 +39,7 @@
 　 　●conjure collect：集靈之術。
 　 　●conjure slave：通靈之術。
 　 　●conjure devour：噬魂之術。
-　 相關參考：help mao-shan_mysticism
+　 相關參考：help mao-shan mysticism
 
 道士另可學習的技能（不經觀主傳授）：
   taiyie           太乙劍法          chivi_sutra      天師道法【紫薇心經】

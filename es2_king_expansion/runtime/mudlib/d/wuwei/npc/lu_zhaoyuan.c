@@ -6,6 +6,8 @@
 
 inherit F_VILLAGER;
 inherit F_SOLDIER;   // 官兵：被殺時求援、同伴互助、官府記仇標記（2026-12-17）
+#include "/d/pingyang/war_npc.h"   // 「平陽密函」事件：分身提升、NPC 之間只打暈（docs/AREA_PINGYANG.md）
+#include "/d/wuwei/wuwei_pike.h"   // 平時就配武威槍法
 
 // 入伍後可以教的基本功：單手槍、雙手槍。
 private string *taught_skills = ({ "pike", "twohanded pike" });
@@ -22,13 +24,15 @@ void create()
     set("age", 38);
     set("long", "呂招遠是武威軍營負責招募新兵的徵兵官，身形壯實，一雙眼睛上下打量人時像在挑兵器。想從軍的人，請向他辦理入伍 (enlist) 手續。\n");
     set_power("B");
+    PINGYANG_WAR_BOOST;
+    WUWEI_PIKE;
     setup();
     foreach(string sk in taught_skills)
         set_skill(sk, 70);
     carry_object("/d/npc/obj/helmet")->wear();
     carry_object("/d/npc/obj/leather_armor")->wear();
     carry_object("/d/npc/obj/clothboot")->wear();
-    carry_object("/custom/weapon/pike/war_lance")->wield("twohanded pike");
+    carry_object("/d/wuwei/npc/obj/war_lance")->wield("twohanded pike");
 }
 
 int accept_fight() { return 0; }

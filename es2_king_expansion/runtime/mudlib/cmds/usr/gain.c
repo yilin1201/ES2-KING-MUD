@@ -13,25 +13,27 @@ int main(object me, string arg)
     skill_g = me->query_skill_gain();
     me->reset_skill_gain();
 
-    txt = "從你上次使用 gain 指令，到現在為止，你共獲得：\n\n";
-    
-    txt += "經驗點數：\n";
-    if( !sizeof(score_g) )
-	txt += "    無。\n";
-    else {
+    // 沒有獲得的項目連同後面的空行都不顯示；有顯示的項目後面空一行（Wind，2026-12-27）。
+    if( !sizeof(score_g) && !sizeof(skill_g) )
+	txt = "從你上次使用 gain 指令，到現在為止，你沒有獲得任何點數。\n";
+    else
+	txt = "從你上次使用 gain 指令，到現在為止，你共獲得：\n\n";
+
+    if( sizeof(score_g) ) {
+	txt += "經驗點數：\n";
 	foreach(term, g in score_g)
 	    // 名稱照畫面寬度補空格（中文算兩格），點數靠右對齊（#43，2026-11-09）。
 	    txt += "    " + cjk_pad(to_chinese("score of " + term), 16)
 		+ sprintf("%+8d 點\n", score_g[term]);
+	txt += "\n";
     }
 
-    txt += "\n技能點數：\n";
-    if( !sizeof(skill_g) )
-	txt += "    無。\n";
-    else {
+    if( sizeof(skill_g) ) {
+	txt += "技能點數：\n";
 	foreach(term, g in skill_g)
 	    txt += "    " + cjk_pad(to_chinese(term), 16)
 		+ sprintf("%+8d 點\n", skill_g[term]);
+	txt += "\n";
     }
 
     write(txt);

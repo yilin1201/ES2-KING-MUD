@@ -103,6 +103,7 @@ private mapping sect = ([
             ([ "skill": "deep blade", "map": "blade", "level": 1 ]),
             ([ "skill": "six-chaos-sword", "map": "sword", "level": 1 ]),
             ([ "skill": "six-chaos-sword", "map": "parry", "level": 1 ]),
+            ([ "skill": "tidy walk", "map": "dodge", "level": 1 ]),   // 天邪凌潮功（使用者同意，2026-12-27）
             ([ "skill": "celestial force", "map": 0, "level": 10, "req": ([ "tidy force": 1 ]) ]),
         }),
     ]),

@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("應曉天", ({ "ying xiao tian", "ying", "tian" }));
+    set_name("應曉天", ({ "ying xiao tian", "ying", "xiao tian", "xiao", "tian" }));
     set("title", "落花劍");
     set_race("human");
     set_class("fighter");
@@ -28,5 +28,5 @@ void create()
     carry_object("/custom/weapon/sword/sword_of_holy_frost")->wield();   // 凝霜
     carry_object("/d/npc/obj/white_scholar_dress")->wear();   // 白色長衫
     carry_object("/d/mengjia/npc/obj/red_dust_legs")->wear();   // 風塵腿護
-    carry_object("/custom/armor/armor/shoulder_armor")->wear();   // 藍鋼肩甲
+    carry_object("/d/npc/obj/shoulder_armor")->wear();   // 藍鋼肩甲
 }

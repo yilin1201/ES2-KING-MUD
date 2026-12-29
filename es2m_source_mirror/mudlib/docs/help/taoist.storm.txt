@@ -28,4 +28,4 @@
 　 　●exert recover：恢復 gin kee sen 受損的最大值。
 　 　●exert remedy：消耗飲水恢復 gin kee sen 當前值。
 　 　●exert windarmor：提高人物守勢等級、護甲、慧根和冰火風雷的四防。
-　 相關參考：help dao_force
+　 相關參考：help dao force

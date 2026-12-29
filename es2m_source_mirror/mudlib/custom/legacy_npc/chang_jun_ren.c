@@ -11,7 +11,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("張俊仁", ({ "chang jun ren", "chang", "ren" }));
+    set_name("張俊仁", ({ "chang jun ren", "chang", "jun ren", "jun", "ren" }));
     set("title", "封山派弟子");
     set_race("human");
     set_class("fighter");
@@ -25,6 +25,6 @@ void create()
     set_power("B");
     setup();
     carry_object("/d/mengjia/npc/obj/red_dust_legs")->wear();   // 風塵腿護
-    carry_object("/d/wutang/npc/obj/blue_cloth")->wear();   // 青布衣
+    carry_object("/d/npc/obj/blue_cloth")->wear();   // 青布衣
     carry_object("/d/ziyan/npc/obj/steel_chain_armor")->wear();   // 鋼戰甲
 }

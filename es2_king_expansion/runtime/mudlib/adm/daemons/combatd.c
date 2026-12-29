@@ -406,7 +406,9 @@ fight (object me, object victim, string skill, mapping action, object weapon)
                 * (ratio + action["force"]) / 25;
         kee_required = force_bonus / 500;
 
-        if( userp(me) && kee_required > 0 ) {
+        /* 招式帶 no_force_cap 時不受上限（虎刀門鬼才開 overpower 用瘋虎刀法，
+         * 見 daemon/skill/tiger-blade.c；使用者同意，2026-12-24）。 */
+        if( userp(me) && kee_required > 0 && !action["no_force_cap"] ) {
             kee = me->query_stat("kee");
             if( kee < kee_required )
                 force_bonus = force_bonus * kee / kee_required;
@@ -479,11 +481,13 @@ fight (object me, object victim, string skill, mapping action, object weapon)
             strength -= (int)victim->absorb(ability, strength,
                     weapon ? weapon : me);
         absorb_msg = me->query_temp("absorb_message");
-        me->add_combat_message( "﹐" );
         /* 沒有格擋成功時（absorb_message 只在格擋成功時設定）顯示招架不及，
-         * 避免玩家誤以為有格擋。 */
-        me->add_combat_message( stringp(absorb_msg) ? absorb_msg
-                : "$n招架不及");
+         * 避免玩家誤以為有格擋。玩家停用招架（disable parry）時根本沒有招架，
+         * 不顯示這一句，出招敘述直接接傷害結果（使用者指示，2026-12-29）。 */
+        if( stringp(absorb_msg) )
+            me->add_combat_message( "﹐" + absorb_msg );
+        else if( !userp(victim) || victim->skill_mapped("parry") )
+            me->add_combat_message( "﹐$n招架不及" );
 
         /* 招架結果（見 F_COMBAT 的 absorb()）：1 格擋減傷、2 完全擋下。 */
         parry_result = victim->query_temp("parry_result");
@@ -696,6 +700,7 @@ void
 start_ashura (object me, object obj)
 {
     int chance;
+    object *team;
 
     if( !me || !obj ) return;
 
@@ -722,6 +727,10 @@ start_ashura (object me, object obj)
        || me->is_apprentice_of(obj)
        || obj->is_fighting(me) ) )
         return;
+
+    /* 同隊的隊長、隊友之間不自動出手，要比試就自己下 fight 邀請。只看組隊（team），
+     * 單獨跟隨（follow）照樣觸發；對隊外的人與 NPC 照舊（使用者指示，2026-12-26）。 */
+    if( arrayp(team = me->query_team()) && member_array(obj, team) >= 0 ) return;
 
     chance = 100 - (int)me->query_attr("cps") * 3;
     if( chance < 30 ) chance = 30;

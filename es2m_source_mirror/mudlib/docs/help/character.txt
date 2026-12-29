@@ -7,4 +7,4 @@
   who                  線上玩家
   finger <玩家>        玩家資料
 
-相關：help score、help hp、help skills、help skill_help
+相關：help score、help hp、help skills、help skill help

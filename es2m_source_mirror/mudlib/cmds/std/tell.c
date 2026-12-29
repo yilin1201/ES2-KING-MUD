@@ -5,6 +5,9 @@
 #define MIN_TELL_INTERVAL	3
 #define MAX_TELL_MESSAGE	1024
 
+// 隱形時照樣送達，見該檔說明（使用者指示，2026-12-29）。
+#define PRIVATE_TALK "/daemon/misc/private_talk"
+
 inherit F_CLEAN_UP;
 
 int help(object me);
@@ -71,8 +74,8 @@ int main(object me, string arg)
 	(in_edit(obj) ? " <編輯檔案中> " : "")+
 	"，可能不會馬上回答你喔...\n"+NOR);
     }
-    tell_object(obj, sprintf("%s告訴你﹕" + HIG + "%s\n" NOR,
-	me->name(1)+"("+me->query("id")+")", msg));
+    PRIVATE_TALK->send(me, "tell_object", sprintf("%s告訴你﹕" + HIG + "%s\n" NOR,
+	me->name(1)+"("+me->query("id")+")", msg), obj);
 
     // reset hidden if it exist before use tell, -Dragoon
     if( tmp > 0 ) {

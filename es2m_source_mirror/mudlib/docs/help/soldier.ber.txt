@@ -40,12 +40,12 @@
 　 任務起始：振武軍最高指揮官 米沛(Mee pei)
 　 特殊能力：
 　 　●格擋
-　 相關參考：help heavy_parry
+　 相關參考：help heavy parry
 
 [1;33m◎ 戰術兵法（strategy）[0m
 　 技能種類：基本技能（類別）
 　 學習條件：兵法技能各有各的條件，見各項兵法的說明
 　 特殊能力：
 　 　●tactic：施展戰術兵法的指令，比照咒術與 cast。
-　 　●目前有：虎賁陣訣（help tiger_array）、野戰技巧（help survival）。
+　 　●目前有：虎賁陣訣（help tiger array）、野戰技巧（help survival）。
 　 相關參考：help strategy

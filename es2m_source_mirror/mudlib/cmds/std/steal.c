@@ -88,16 +88,16 @@ int main(object me, string arg)
     // reset the power of steal -dragoon
     // steal技能低的時候, 本身的機敏和定力直接影響steal的能力, 當steal
     // 技能到達相當程度後, 技能對steal能力的影響開始高於屬性
-    sp = skill*5 + (int)me->query("dex")*10 + (int)me->query("cps")*5;
+    sp = skill*5 + (int)me->query_attr("dex")*10 + (int)me->query_attr("cps")*5;
 
     // 職業附加能力的提昇
     if( me->query("class") == "thief" ) 
-	sp += skill*5 + (int)me->query("dex")*10;
+	sp += skill*5 + (int)me->query_attr("dex")*10;
 
     // 屬性和技能外為較固定的能力表現, 但不同小偷在技能及屬性練到頂點後
     // , 其steal能力的差異則由精的高低而有所差異, 精數值的高低對steal能
     // 力有不同層級的影響, 精越高, 能力呈二次級數上昇
-    sp += 1 + (int)me->qeury_stat("gin")*(int)me->qeury_stat("gin")/600;
+    sp += 1 + (int)me->query_stat("gin")*(int)me->query_stat("gin")/600;
 	    
     if( sp < 1 ) sp = 1;
     // jo一族賦與天生的能力, 能力與force相關, 但給與基本的能力乘數4, 即
@@ -105,7 +105,7 @@ int main(object me, string arg)
     // 最高乘數為: 150/25+4=10, 以steal skill上限200, dex假設30, 整體steal
     // 能力比一般種族sp高出2300
     if( stealer_race == "jiaojao" ) 
-	sp += (skill + (int)me->query("dex")) * forcesk;
+	sp += (skill + (int)me->query_attr("dex")) * forcesk;
     if( me->is_fighting() && stealer_race != "jiaojao" ) {
 	sp /= 2;
         me->start_busy(3);
@@ -115,7 +115,7 @@ int main(object me, string arg)
     }
 
     dp = (int)victim->query_stat("sen") * 3 + (int)ob->weight() / 20;
-    dp += (int)victim->qeury_stat("gin")*(int)victim->qeury_stat("gin")/700;
+    dp += (int)victim->query_stat("gin")*(int)victim->query_stat("gin")/700;
     
     if( stealer_race == "jiaojao" ) dp += (int)victim->query_stat("gin");
     if( victim->is_fighting() ) dp *= 2;

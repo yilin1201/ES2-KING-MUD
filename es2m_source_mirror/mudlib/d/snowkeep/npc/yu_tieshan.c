@@ -5,6 +5,7 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 「舊有 NPC 待製作清單」（2026-10-15）。放在雪吟莊大廳 d/snowkeep/inner_hall.c（2026-11-06）。
 舊站區域：雪吟莊；房間：雪吟莊大廳。
 雪吟莊師父：收徒、傳授雪吟莊武功（使用者定案，2026-11-05；docs/martial_arts/雪吟莊_武功.md 第六節）。
+天邪凌潮功（tidy walk）加入傳授清單（使用者同意，2026-12-27）。
 戰鬥行為（使用者定案，2026-11-06）：內功用天邪神功，戰鬥中會發出天邪虎嘯；
 精氣神或 HP 任一項低於上限的一成時（不論是否戰鬥）吞丹補滿，每次傷害力 +20（每次重生最多四顆）。
 */
@@ -124,6 +125,7 @@ int acquire_skill(object me, string skill)
     case "tidy force":
     case "deep blade":
     case "six-chaos-sword":
+    case "tidy walk":
     case "celestial force":
         daemon = SKILL_D(skill);
         if( objectp(daemon) && !daemon->valid_learn(me) ) return 0;

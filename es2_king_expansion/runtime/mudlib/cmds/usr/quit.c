@@ -31,14 +31,13 @@ int main (object me, string arg) {
     if (me->query_team())
         me->dismiss_team();
         
-    if (!wizardp(me)) {
-        foreach (ob in all_inventory(me)) {
-            if (ob->query_autoload())
-                continue;	/* 自動儲存的物件不丟棄 */
-            if (!ob->query("value"))
-                continue;		/* 沒有價值的物件不丟棄 */
-            DROP_CMD->do_drop (me, ob);
-        }
+    // 巫師離線也跟玩家一樣把東西丟在地上（使用者指示，2026-12-29）。
+    foreach (ob in all_inventory(me)) {
+        if (ob->query_autoload())
+            continue;	/* 自動儲存的物件不丟棄 */
+        if (!ob->query("value"))
+            continue;		/* 沒有價值的物件不丟棄 */
+        DROP_CMD->do_drop (me, ob);
     }
 
     link_ob = me->link();

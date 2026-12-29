@@ -6,11 +6,12 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 舊站區域：八寶樓；房間：鑄刀房。
 */
 inherit "/custom/legacy_npc/legacy_npc";
+inherit "/d/baobao/npc/baobao_merit";   // 殺死的軍人得到戰場功勳（使用者指示，2026-12-27）
 
 void create()
 {
     seteuid(getuid());
-    set_name("崇白虎", ({ "chung bai-hu", "chung", "bai-hu" }));
+    set_name("崇白虎", ({ "chung bai-hu", "chung", "bai-hu", "bai", "hu", "bai hu" }));
     set_race("yaksa");
     set_class("fighter");
     set_level(50);

@@ -23,7 +23,8 @@ main(object me, string arg)
         user[i]->save();
     }
 
-    shutdown();
+    // 結束代碼不是 0，主機（systemd 的 Restart=on-failure）才會自動開回來（使用者指示，2026-12-29）。
+    shutdown(75);
     return 1;
 }
 int help (object me)
@@ -31,7 +32,8 @@ int help (object me)
         write(@HELP
 指令格式: restart
  
-馬上重新起動遊戲。
+馬上重新起動遊戲, 不倒數。關閉後主機會自動把遊戲開回來。
+要倒數請用 reboot。
  
 HELP
 );

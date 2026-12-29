@@ -15,7 +15,7 @@
 　 任務起始：駱易
 　 特殊能力：
 　 　●無
-　 相關參考：help close_myst-sword
+　 相關參考：help close myst-sword
 
 [1;33m◎ 步玄七絕（myst-steps）[0m
 　 技能種類：閃躲

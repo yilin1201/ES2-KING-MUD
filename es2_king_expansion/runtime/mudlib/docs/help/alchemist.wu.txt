@@ -21,7 +21,7 @@
 　 任務起始：書籍
 　 特殊能力：
 　 　●每升到 5 的倍數級判定一次，成功時精、氣、神上限提升。
-　 相關參考：help kee_anatomy
+　 相關參考：help kee anatomy
 
 [1;33m◎ 武陀灸術【驚異二針】（amazing-needle）[0m
 　 技能種類：針灸之術

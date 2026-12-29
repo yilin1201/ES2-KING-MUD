@@ -8,11 +8,19 @@ author: Annihilator <taedlar@gmail.com>
 #include <command.h>
 #include <login.h>
 #include <localtime.h>
+#include <obj.h>
 
 inherit F_CLEAN_UP;
 inherit F_DBASE;
 
 int wiz_lock_level = WIZ_LOCK_LEVEL;
+
+// reboot 的收尾（使用者指示，2026-12-29）：死神倒數完，遊戲先清空、不接受登入，約一分鐘後才結束程式。
+// 結束代碼不是 0，主機（systemd 的 Restart=on-failure，等 5 秒）才會自動把遊戲開回來。
+#define REBOOT_WAIT      55
+#define REBOOT_EXIT_CODE 75
+#define REBOOT_MSG       "天地正在重生﹐請過一分鐘再來。\n"
+static int rebooting = 0;
 
 #define IPLIMIT_MSG "同一處來的俠客已然滿座，請稍候再來。\n"
 
@@ -53,7 +61,7 @@ string *banned_hostname = ({
 });
 
 #ifdef ENABLE_ANTISPAM
-// 同一個 IP 從建立第一個角色起算 30 分鐘內，最多建立 10 個角色。
+// 同一個 IP 從建立第一個角色起算 30 分鐘內，最多建立 10 個角色（投胎不算）。
 // 不再扣新角色的屬性。ip : ({ 第一個角色的建立時間, 建立數量 })
 #define SPAM_WINDOW	1800
 #define SPAM_LIMIT	10
@@ -111,6 +119,11 @@ void logon (object ob) {
         error ("Insecure user object."); // only allow new user object created with ROOT_UID.
 
     seteuid (getuid());
+    if (rebooting) {
+        write (REBOOT_MSG);
+        destruct (ob);
+        return;
+    }
     write (read_file (WELCOME) + "\n");
 
     printf ("現在時間 %s, 東方故事Ⅱ已經執行了%s。\n",
@@ -826,7 +839,10 @@ private void init_new_body(object link, object user) {
     user->set_level(1);
 
 #ifdef ENABLE_ANTISPAM
-    count_creation(query_ip_number(link));
+    // 投胎是同一個帳號換身體，不是新建立的角色，不計次數（使用者指示，2026-12-29）。
+    // creation_time 在帳號第一次取名時才記下，有這個紀錄就是舊帳號。
+    if (!link->query("creation_time") && !link->query("reincarnating"))
+        count_creation(query_ip_number(link));
 #endif
 
     CHAR_D->setup_char(user);
@@ -1085,6 +1101,26 @@ int set_wizlock(int level) {
 
     wiz_lock_level = level;
     return 1;
+}
+
+// 死神（/obj/npc/demogorgon）存完檔後呼叫：送走所有連線，過一會兒結束程式。
+int begin_reboot() {
+    // 死神沒有 Root 權限，用檔名認；他的倒數只有 reboot 指令（Root）能啟動。
+    if (!previous_object() || base_name(previous_object()) != NPC_DEMOGORGON) return 0;
+    if (rebooting) return 1;
+
+    seteuid (getuid());
+    rebooting = 1;
+    call_out ("finish_reboot", REBOOT_WAIT);
+    foreach (object u in users()) {
+        tell_object (u, REBOOT_MSG);
+        destruct (u);
+    }
+    return 1;
+}
+
+private void finish_reboot() {
+    shutdown (REBOOT_EXIT_CODE);
 }
 
 void reincarnate (object ob) {

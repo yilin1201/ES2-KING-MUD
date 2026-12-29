@@ -7,7 +7,7 @@ inherit "/d/lee/npc/raider";
 void create()
 {
     seteuid(getuid());
-    set_name("公孫歸", ({ "gong-sun gui", "gong-sun", "gui" }));
+    set_name("公孫歸", ({ "gong-sun gui", "gong-sun", "gong sun", "gui" }));
     set("title", "野羊山三當家");
     set_race("human");
     set_class("fighter");
@@ -21,8 +21,8 @@ void create()
     set_power("B");
     setup_raider();
     setup();
-    carry_object("/custom/armor/finger/finger_ring")->wear();
+    carry_object("/d/npc/obj/finger_ring")->wear();
     carry_object("/d/lee/npc/obj/heart_plate")->wear();
-    carry_object("/custom/armor/waist/blessed_jade")->wear();
+    carry_object("/d/lee/npc/obj/blessed_jade")->wear();
     carry_object("/d/lee/npc/obj/sheepskin_vest")->wear();
 }

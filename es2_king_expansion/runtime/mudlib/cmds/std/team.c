@@ -2,7 +2,13 @@
 
 #include <ansi.h>
 
+// 隱形時照樣送達，見該檔說明（使用者指示，2026-12-29）。
+#define PRIVATE_TALK "/daemon/misc/private_talk"
+
 inherit F_CLEAN_UP;
+
+// 沒有 euid 就載入不了 PRIVATE_TALK。
+void create() { seteuid(getuid()); }
 
 int
 main(object me, string arg)
@@ -48,7 +54,7 @@ main(object me, string arg)
                     me->add_team_member(ob);
                     message_vision("$N決定讓$n加入隊伍。\n", me, ob);
                 }
-                ob->dellete_temp("pending/team");
+                ob->delete_temp("pending/team");
                 return 1;
             } else {
                 message_vision("$N邀請$n加入$P的隊伍。\n", me, ob);
@@ -63,7 +69,7 @@ main(object me, string arg)
     if( sscanf(arg, "talk %s", arg)==1 ) {
         if( !pointerp(t=me->query_team()) )
             return notify_fail("你現在並沒有和別人組成隊伍。\n");
-        message("team", HIW "【隊伍】" + me->name(1) + "﹕" + arg + "\n" NOR, t);
+        PRIVATE_TALK->send(me, "team", HIW "【隊伍】" + me->name(1) + "﹕" + arg + "\n" NOR, t);
         return 1;
     }
 

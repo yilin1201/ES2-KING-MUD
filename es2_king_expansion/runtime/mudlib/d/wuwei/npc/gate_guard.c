@@ -4,11 +4,13 @@
 #include "/d/wuwei/wuwei.h"
 
 inherit F_SOLDIER;
+#include "/d/pingyang/war_npc.h"   // 「平陽密函」事件：分身提升、NPC 之間只打暈（docs/AREA_PINGYANG.md）
+#include "/d/wuwei/wuwei_pike.h"   // 平時就配武威槍法
 
 void create()
 {
     seteuid(getuid());
-    set_name("守門士兵", ({ "gate guard", "guard", "soldier" }));
+    set_name("守門士兵", ({ "gate guard", "guard" }));
     set_race("human");
     set_class("soldier");
     set_level(35);
@@ -20,11 +22,13 @@ void create()
         (: command, "emote 持槍而立，目光冷硬地掃過來往行人。" :),
     }));
     set_power("C");
+    PINGYANG_WAR_BOOST;
+    WUWEI_PIKE;
     setup();
     carry_object("/d/npc/obj/helmet")->wear();
     carry_object("/d/npc/obj/leather_armor")->wear();
     carry_object("/d/npc/obj/clothboot")->wear();
-    carry_object("/custom/weapon/pike/war_lance")->wield("twohanded pike");
+    carry_object("/d/wuwei/npc/obj/war_lance")->wield("twohanded pike");
 }
 
 void init()
