@@ -233,11 +233,12 @@ def main() -> int:
                 status = "preserved-KING-frozen-martial-current-runtime"
             elif rel_name == "daemon/skill/au-chan_sword.c":
                 raw = dest.read_text(encoding="utf-8", errors="replace")
-                required = ("mapping *aojian_actions", "mapping *aojian_parries", "mapping *jianling_forms",
-                            'usage=="sword"', 'usage=="twohanded sword"', "劍領風騷")
+                required = ('art_id    = "au-chan sword";', 'art_name  = "傲劍訣";', 'moves = ({',
+                            'usage == "sword"', 'usage == "twohanded sword"',
+                            'int perform_action(object me, string act, object target)', "劍領風騷")
                 if any(token not in raw for token in required):
-                    raise SystemExit(f"FAIL: KING Aojian V0 skill guard missing: {rel_name}")
-                status = "preserved-KING-Aojian-V0-seven-moves-and-six-forms"
+                    raise SystemExit(f"FAIL: KING Aojian skill guard missing: {rel_name}")
+                status = "preserved-KING-Aojian-current-martial-art"
             elif rel_name in KING_NPC_COMPAT_PATHS:
                 raw = dest.read_text(encoding="utf-8", errors="replace")
                 required = ('set_power("S");', '"custom_faction", FACTION',
