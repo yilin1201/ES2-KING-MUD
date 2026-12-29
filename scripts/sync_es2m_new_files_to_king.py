@@ -383,6 +383,15 @@ def main() -> int:
         "overwritten_existing_king": overwritten,
         "already_matching": unchanged,
         "preserved_king_custom": preserved_king,
+        "frozen_baseline_drift": [
+            {
+                "path": rel,
+                "baseline_sha256": digest(Path(__file__).resolve().parents[1] / "es2m_snapshot/king_frozen_baseline" / rel),
+                "current_runtime_sha256": digest(a.overlay / rel),
+            }
+            for rel in sorted(FROZEN_KING_SKILLS)
+            if digest(Path(__file__).resolve().parents[1] / "es2m_snapshot/king_frozen_baseline" / rel) != digest(a.overlay / rel)
+        ],
         "source_differs_from_pinned_original": original_conflicts,
     }
     a.report.parent.mkdir(parents=True, exist_ok=True)
