@@ -1,0 +1,4 @@
+# ES2-KING deployment administrator list.
+# Format: <player_id> <wizard_level>
+# Highest in-game level is (admin); ROOT_UID remains reserved for the driver.
+king (admin)
