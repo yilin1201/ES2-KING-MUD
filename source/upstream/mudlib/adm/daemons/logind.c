@@ -552,8 +552,8 @@ private void get_email (string email, object ob) {
 #endif
 
     // Complete non-body-specific initialization of new user here.
-    // 新帳號有 20 點業力（使用者定案，2026-10-22）。
-    ob->set ("karma", 20);
+    // 新帳號初始登入給予 100 點業力（使用者定案，2026-12-30）；只影響新帳號，不回寫既有角色。
+    ob->set ("karma", 100);
     show_race_menu (ob);
 }
 
