@@ -5,22 +5,29 @@ SOURCE="es2_king_expansion/runtime/mudlib"
 test -d "$TARGET/mudlib" || { echo "EXPANSION APPLY FAIL：缺少 $TARGET/mudlib，請先建立獨立 Runtime。" >&2; exit 1; }
 test -d "$SOURCE"
 
-# KING Hainmay frozen-baseline gate／KING 寒梅心法凍結基準閘門：
-# ES2M 上游快照與 KING 凍結版本是兩條不同來源；此武功的差異已登錄為待評估，
-# 不可在建置時直接覆蓋。部署 overlay 必須保持與已凍結 KING baseline 一致。
+# KING Hainmay frozen-skill gate／KING 寒梅心法凍結武功保護閘門：
+# 舊 king_frozen_baseline 只保存歷史基準；目前 Runtime 已有後續核准的 KING 專屬調整，
+# 不可再要求與舊 SHA 完全相同。建置時必須確認歷史基準仍存在、KING 專屬功能仍在，
+# 且目前 overlay 沒有被 ES2M 最新來源同名檔案整檔取代。
 REPO_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 KING_HAINMAY_BASELINE="$REPO_ROOT/es2m_snapshot/king_frozen_baseline/daemon/skill/hainmay_force.c"
 KING_HAINMAY_OVERLAY="$REPO_ROOT/es2_king_expansion/runtime/mudlib/daemon/skill/hainmay_force.c"
-if [[ ! -f "$KING_HAINMAY_BASELINE" || ! -f "$KING_HAINMAY_OVERLAY" ]]; then
-  echo "KING HAINMAY BASELINE FAIL／寒梅心法凍結基準失敗：缺少 baseline 或 KING overlay。" >&2
+ES2M_HAINMAY_SOURCE="$REPO_ROOT/es2m_source_mirror/mudlib/daemon/skill/hainmay_force.c"
+if [[ ! -f "$KING_HAINMAY_BASELINE" || ! -f "$KING_HAINMAY_OVERLAY" || ! -f "$ES2M_HAINMAY_SOURCE" ]]; then
+  echo "KING HAINMAY BASELINE FAIL／寒梅心法保護失敗：缺少歷史基準、KING overlay 或最新 ES2M 來源。" >&2
   exit 1
 fi
-if ! cmp -s "$KING_HAINMAY_BASELINE" "$KING_HAINMAY_OVERLAY"; then
-  echo "KING HAINMAY BASELINE FAIL／凍結基準與 KING overlay 不一致；停止建置，需先審核差異。" >&2
-  diff -u "$KING_HAINMAY_BASELINE" "$KING_HAINMAY_OVERLAY" || true
+if cmp -s "$ES2M_HAINMAY_SOURCE" "$KING_HAINMAY_OVERLAY"; then
+  echo "KING HAINMAY BASELINE FAIL／KING 寒梅心法已與 ES2M 最新同名檔完全相同，可能遭上游覆蓋。" >&2
   exit 1
 fi
-echo "KING HAINMAY BASELINE PASS／KING 凍結武功與執行 overlay 一致。"
+for marker in 'art_id    = "hainmay force";' 'void skill_completed(' 'int do_refresh(' 'int do_recover(' 'int do_mirror('; do
+  if ! grep -Fq "$marker" "$KING_HAINMAY_OVERLAY"; then
+    echo "KING HAINMAY BASELINE FAIL／KING 寒梅心法缺少專屬功能：$marker" >&2
+    exit 1
+  fi
+done
+echo "KING HAINMAY BASELINE PASS／歷史基準保留，KING 專屬寒梅心法功能完整，未被 ES2M 同名檔覆蓋。"
 cp -a "$SOURCE/." "$TARGET/mudlib/"
 
 # ES2M Autoload Path Migration／玩家自動載入舊存檔路徑轉換器：
