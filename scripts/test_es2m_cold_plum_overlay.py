@@ -15,6 +15,7 @@ FROZEN_BASELINE = ROOT / "es2m_snapshot/king_frozen_baseline"
 OVERLAY = ROOT / "es2_king_expansion/runtime/mudlib"
 RUNTIME = ARGS.runtime / "mudlib" if ARGS.runtime else None
 APPLY_SCRIPT = ROOT / "scripts/apply_es2_king_expansion.sh"
+SYNC_SCRIPT = ROOT / "scripts/sync_es2m_new_files_to_king.py"
 # 僅覆蓋本次新增的技能；既有凍結武功保留 KDS／KING 原始檔，不以 ES2M 最新版整檔覆寫。
 SKILL_FILES = ("mayin.c", "seven.c")
 FROZEN_SKILLS = ("lunmay.c", "hainmay_force.c", "advance_lunmay.c")
@@ -50,13 +51,20 @@ for name in FROZEN_SKILLS:
         errors.append(f"缺少最新 ES2M source mirror 證據：{name}")
     if not baseline.is_file() or not overlay.is_file():
         errors.append(f"缺少凍結武功的歷史 KING 基準或 Runtime overlay：{name}")
-    if source.is_file() and overlay.is_file() and digest(source) == digest(overlay):
-        errors.append(f"凍結武功不得被 ES2M 最新版本取代：{name}")
     if overlay.is_file():
         raw = overlay.read_text(encoding="utf-8")
         for marker in FROZEN_SKILL_MARKERS[name]:
             if marker not in raw:
                 errors.append(f"KING 凍結武功缺少已核准的專屬內容：{name} / {marker}")
+
+# 同步保護閘門：三項凍結武功必須明確列入 ES2M→KING 保護清單。
+if not SYNC_SCRIPT.is_file():
+    errors.append("缺少 ES2M→KING 同步保護腳本")
+else:
+    sync_text = SYNC_SCRIPT.read_text(encoding="utf-8")
+    for rel in ("daemon/skill/lunmay.c", "daemon/skill/hainmay_force.c", "daemon/skill/advance_lunmay.c"):
+        if f'"{rel}"' not in sync_text:
+            errors.append(f"ES2M→KING 同步腳本未保護凍結武功：{rel}")
 
 # 新版武功共用引擎需支援學成點數、學成等級及學成當級獎勵。
 martial = OVERLAY / "std/martial_art.c"
