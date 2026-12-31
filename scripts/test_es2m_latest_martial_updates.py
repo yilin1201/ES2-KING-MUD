@@ -82,15 +82,26 @@ def main() -> None:
     hainmay_snapshot = read(SNAPSHOT / "daemon/skill/hainmay_force.c")
     require('mm_minus = 29;' in hainmay_snapshot,
             "ES2M 最新寒梅心法快照未保存 30 級起的武學之道規則。")
-    require(digest(OVERLAY / "daemon/skill/hainmay_force.c") ==
-            digest(ROOT / "es2m_snapshot/king_frozen_baseline/daemon/skill/hainmay_force.c"),
-            "既有凍結的 KING 寒梅心法不得被 ES2M 上游直接覆蓋。")
+    # 歷史 frozen baseline 可能早於目前已核准的 KING Runtime；不再要求 SHA 完全相同。
+    # 以「同步腳本明確保護」及「目前專屬武學功能存在」驗證，避免把已更新的 KING 檔案回退。
+    hainmay_overlay = read(OVERLAY / "daemon/skill/hainmay_force.c")
+    hainmay_baseline = ROOT / "es2m_snapshot/king_frozen_baseline/daemon/skill/hainmay_force.c"
+    sync_script = read(ROOT / "scripts/sync_es2m_new_files_to_king.py")
+    require(hainmay_baseline.is_file(), "KING 寒梅心法歷史凍結基準遺失。")
+    require('"daemon/skill/hainmay_force.c"' in sync_script,
+            "ES2M→KING 同步腳本未保護寒梅心法。")
+    for marker in ('art_id    = "hainmay force";', "void skill_completed(", "int do_mirror("):
+        require(marker in hainmay_overlay, "KING 寒梅心法缺少現行專屬功能：" + marker)
 
     skill = read(OVERLAY / "feature/char/skill.c")
     require('if( value <= 10 ) return 100;' in skill and 'if( value <= 25 ) return 60;' in skill,
             "人物技能屬性成長機率未同步 ES2M 分段表。")
-    require('es2_king_skill_cap()' in skill and 'this_object()->query("id") == "king"' in skill,
-            "技能成長更新不得移除 KING 專屬 300 級權限。")
+    require("query_personal_skill_cap" in skill and "restored_skill_cap" in skill
+            and "skill_entry_level" in skill and "skill_threshold" in skill,
+            "KING 技能成長／個人技能上限介面缺少現行實作。")
+    apply_script = read(ROOT / "scripts/apply_es2_king_expansion.sh")
+    require('es2_king_skill_cap()' in apply_script and 'this_object()->query("id") == "king"' in apply_script,
+            "Runtime 套用腳本未保留 KING 專屬 300 級技能權限。")
 
     martial = read(OVERLAY / "std/martial_art.c")
     require(martial.count('if( !objectp(weapon) ) weapon = 0;') >= 2,
