@@ -27,6 +27,8 @@ PROTECTED_KING_PATHS = {
     "d/wutang/npc/may_yin_fong.c",
     # 原始種族代碼修正：保留 rainnar，不讓上游的 rainner 拼字錯誤覆蓋 KING Runtime。
     "d/snow/npc/teacher.c",
+    # Original combat daemon 未保證提供 int_formula_exp；保留 KING 本地悟性公式轉接器。
+    "cmds/std/sneak.c",
     "custom/zhenwu/obj/recruit_stone.c",
     # 李家村路網：保留 KING 已確認的拓樸修正，避免上游房間程式缺少 LEE_TOPOLOGY 已登錄出口。
     "d/lee/square_s.c",
@@ -68,6 +70,7 @@ KING_GENDER_PROMPT_KING = """mapping gender_opts = ([
     write ("\\n您要扮演的哪種性別的角色? (Male / Female) ");"""
 KING_NPC_COMPAT_PATHS = {"d/wutang/npc/may_yin_fong.c"}
 KING_ORIGINAL_RACE_ID_PATH = "d/snow/npc/teacher.c"
+KING_SNEAK_ADAPTER_PATH = "cmds/std/sneak.c"
 FROZEN_KING_SKILLS = {
     "daemon/skill/advance_lunmay.c",
     "daemon/skill/hainmay_force.c",
@@ -107,6 +110,7 @@ def verify_king_owner_guards(overlay: Path, repo_root: Path) -> None:
         "cmds/adm/admin.c": ("ES2-KING Expansion", "管理員"),
         "docs/help/home_help.txt": ("入口指令：khome", "kinghome", "/d/arena/yanwujie", "私人儲物箱"),
         KING_ORIGINAL_RACE_ID_PATH: ('"avatar", "human", "rainnar", "malik"',),
+        KING_SNEAK_ADAPTER_PATH: ("private int es2_king_sneak_int_formula_exp(object me)", "es2_king_sneak_int_formula_exp(me)", "me->query_attr(\"int\")"),
     }
     for rel, markers in checks.items():
         path = overlay / rel
@@ -248,6 +252,14 @@ def main() -> int:
                 if '"avatar", "human", "rainnar", "malik"' not in raw or '"rainner"' in raw:
                     raise SystemExit(f"FAIL: Original rainnar race ID correction missing: {rel_name}")
                 status = "preserved-KING-Original-race-ID-correction"
+            elif rel_name == KING_SNEAK_ADAPTER_PATH:
+                raw = dest.read_text(encoding="utf-8", errors="replace")
+                required = ("private int es2_king_sneak_int_formula_exp(object me)",
+                            "return (random(i) + 1) * (random(i) + 1) + random(i);",
+                            "es2_king_sneak_int_formula_exp(me)")
+                if any(token not in raw for token in required) or "COMBAT_D->int_formula_exp(me)" in raw:
+                    raise SystemExit(f"FAIL: KING local sneak formula adapter missing: {rel_name}")
+                status = "preserved-KING-local-sneak-int-formula-adapter"
             elif rel_name in KING_NPC_COMPAT_PATHS:
                 raw = dest.read_text(encoding="utf-8", errors="replace")
                 required = ('set_power("S");', '"custom_faction", FACTION',

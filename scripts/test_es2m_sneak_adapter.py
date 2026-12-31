@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "es2m_snapshot/mudlib/cmds/std/sneak.c"
+SOURCE = ROOT / "es2m_source_mirror/mudlib/cmds/std/sneak.c"
 ADAPTER = ROOT / "es2_king_expansion/runtime/mudlib/cmds/std/sneak.c"
 
 
@@ -23,6 +23,7 @@ class TestES2MSneakAdapter(unittest.TestCase):
         self.assertIn('me->query_attr("int")', adapter)
         self.assertNotIn("COMBAT_D->int_formula_exp(me)", adapter)
         self.assertIn("es2_king_sneak_int_formula_exp(me)", adapter)
+        self.assertIn("return (random(i) + 1) * (random(i) + 1) + random(i);", adapter)
 
     def test_sneak_progression_uses_intelligence_in_preparation_phase(self):
         """確認小心翼翼階段以悟性值作為技能進步輸入。"""

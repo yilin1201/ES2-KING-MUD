@@ -11,6 +11,17 @@ inherit F_CLEAN_UP;
 int do_sneak(object me, object dest, string dir, string exit_dir, int type);
 int halt_sneak(object me, object who, string how);
 
+/* ES2-KING SNEAK INT FORMULA ADAPTER／Original ES2 不保證有 COMBAT_D->int_formula_exp。
+ * 完整沿用 ES2M 標準悟性公式：(random(int)+1) × (random(int)+1) + random(int)。 */
+private int es2_king_sneak_int_formula_exp(object me)
+{
+    int i;
+
+    i = me->query_attr("int");
+    if( i < 1 ) i = 1;
+    return (random(i) + 1) * (random(i) + 1) + random(i);
+}
+
 mapping default_dirs = ([
     "north":		"北",
     "south":		"南",
@@ -126,7 +137,7 @@ int do_sneak(object me, object obj, string dir, string exit_dir, int type)
         tell_object(me, "看起來，似乎還沒有人發覺你的行動。\n");
 	me->set_temp("pending/hidden", rating);
         // 潛行成功：基本公式 (random(悟性)+1)×(random(悟性)+1)+random(悟性)。
-        me->improve_skill("sneak", COMBAT_D->int_formula_exp(me));
+        me->improve_skill("sneak", es2_king_sneak_int_formula_exp(me));
         if( !me->move(obj) ) me->set_temp("pending/hidden", 0);
         break;
     }
