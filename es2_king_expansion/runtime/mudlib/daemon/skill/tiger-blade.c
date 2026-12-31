@@ -15,7 +15,7 @@ private void create()
     art_name  = "瘋虎刀法";
     art_usage = "twohanded blade";
     art_desc  = "虎刀門的看家刀法，刀勢霸道、殺氣濃重，只攻不守；"
-                + "功力催到十成時刀勢連綿不絕，一擊得手更會瘋狂追擊。";
+                + "功力催到七成以上時刀勢連綿不絕，一擊得手更會瘋狂追擊。";
     art_bonus = 0;
     art_name_color = HIY;   // 招名輔色（docs/martial_arts/敘述顏色規劃.xlsx，2026-11-20）
 
@@ -52,6 +52,7 @@ private void create()
     setup();
 }
 
+#define GHOST_FORCE_CAP 750   // 鬼才開 overpower 時的內功力道上限：目前的氣 × 750（一般是 500）
 #define GHOST_MARK  "tiger_blade/ghost"   // 虎刀門鬼才（白象寺藏經塔底讀懂瘋虎功第三層，d/wele/tower.c）
 
 /* 雙手刀；虎刀門鬼才另外可以裝在左手刀上（使用者指示，2026-12-24，docs/martial_arts/白象寺_門派設計.md），
@@ -64,7 +65,8 @@ int valid_enable(string usage)
     return objectp(this_player()) && this_player()->query(GHOST_MARK);
 }
 
-/* 鬼才：追擊打中時抽刀再補一刀，不可迴避、傷害相同（使用者定案，2026-12-24）。 */
+/* 鬼才：第一追、第二追只要造成傷害，就抽刀再補一刀，不可迴避，傷害等同剛才那一下
+ * （使用者指示，2026-12-30；取代同日稍早的「第一追不補刀、第二追補刀減半」）。 */
 private void ghost_extra(object me, object opponent, int damage)
 {
     if( damage <= 0 || !me->query(GHOST_MARK) ) return;
@@ -82,22 +84,53 @@ int valid_learn(object me)
     return 1;
 }
 
-/* 鬼才開了 overpower（瘋虎功十五成功力）時，瘋虎刀法每一刀的內功力道不受「氣 × 500」的上限
- * （使用者指示，2026-12-24：雙手、單手、左手刀都一樣；不是瘋虎刀法的招式照樣受上限）。
- * 由 COMBAT_D->fight() 讀 action 的 no_force_cap。 */
+/* 鬼才開了 overpower（瘋虎功十五成功力）時，瘋虎刀法每一刀的內功力道上限由「氣 × 500」提高為「氣 × 750」
+ * （雙手、單手、左手刀都一樣；不是瘋虎刀法的招式照樣是 500）。
+ * 由 COMBAT_D->fight() 讀 action 的 force_cap（使用者指示，2026-12-30，原本是無上限）。 */
 private int strike(object me, object opponent, object weapon)
 {
     mapping act = make_action(pick_move(me), 100);
 
-    if( me->query(GHOST_MARK) && me->query("force_ratio") > 100 ) act["no_force_cap"] = 1;
+    if( me->query(GHOST_MARK) && me->query("force_ratio") > 100 ) act["force_cap"] = GHOST_FORCE_CAP;
     return COMBAT_D->fight(me, opponent, art_id, act, weapon);
 }
 
-/* 追擊：瘋虎刀法 90 級以上、出手功力十成，第一追必出；
- * 第一追打中並造成傷害，再出第二追。功力沒有設定時以遊戲預設的七成半計算（不會追擊）。 */
+/* 追擊的一刀。鬼才開著瘋虎強盛勢時，追擊的傷害加成是瘋虎功 ÷ 10（起手那刀維持 ÷ 4）：
+ * 出手前先扣掉差額，出手後還原（使用者指示，2026-12-30）。一般弟子的追擊照樣是 ÷ 4。
+ * 出手途中死亡時 temp 已整個清掉（強盛勢的記號也不在），就不還原，免得多出傷害力。 */
+private int chase(object me, object opponent, object weapon)
+{
+    int cut, damage;
+    string err;
+
+    if( me->query(GHOST_MARK) && me->query_temp("tiger_force/powerup") )
+        cut = me->query_temp("tiger_force/chase_cut");
+    if( cut <= 0 ) return strike(me, opponent, weapon);
+
+    me->add_temp("apply/damage", -cut);
+    err = catch(damage = strike(me, opponent, weapon));
+    if( objectp(me) && me->query_temp("tiger_force/powerup") )
+        me->add_temp("apply/damage", cut);
+    if( err ) error(err);
+    return damage;
+}
+
+/* 鬼才出第二追的機率（%）：50 +（膽識 - 30）× 2 ÷ 3，最低 50、最高 70，膽識 60 到頂；
+ * 膽識含裝備與增益（使用者定案，2026-12-30；同日由 30～50 提高為 50～70）。 */
+int second_chase_chance(object me)
+{
+    int chance = 50 + (me->query_attr("cor") - 30) * 2 / 3;
+
+    if( chance < 50 ) return 50;
+    return chance > 70 ? 70 : chance;
+}
+
+/* 追擊：瘋虎刀法 90 級以上、出手功力七成以上（使用者指示，2026-12-30，原本要十成），第一追必出；
+ * 第一追打中並造成傷害，再出第二追：一般弟子必出，鬼才的機率看膽識（second_chase_chance()）。
+ * 功力沒有設定時以遊戲預設的七成半計算，所以也會追擊。 */
 void attack_using(object me, object opponent, object weapon)
 {
-    int ratio, first_follow, second_follow;
+    int ratio, first_follow, second_follow, ghost;
 
     if( !opponent ) return;
     // 死亡、離線重登後殘留的十五成功力調回十成（overpower 消散規則見 tiger_force.c）
@@ -105,19 +138,21 @@ void attack_using(object me, object opponent, object weapon)
     strike(me, opponent, weapon);
 
     if( !(ratio = me->query("force_ratio")) ) ratio = 75;
-    if( me->query_skill("tiger-blade", 1) < 90 || ratio < 100 ) return;
+    if( me->query_skill("tiger-blade", 1) < 90 || ratio < 70 ) return;
     if( !objectp(opponent) || !living(opponent) || environment(me) != environment(opponent) ) return;
 
+    ghost = me->query(GHOST_MARK);
     message_vision(HIR "$N一聲怒吼﹐勢如瘋虎般揮刀進擊！\n" NOR, me, opponent, 1);
-    first_follow = strike(me, opponent, weapon);
+    first_follow = chase(me, opponent, weapon);
     ghost_extra(me, opponent, first_follow);
 
     if( first_follow <= 0 || !objectp(opponent) || !living(opponent)
     ||  environment(me) != environment(opponent) ) return;
+    if( ghost && random(100) >= second_chase_chance(me) ) return;
     message_vision(HIR "$N一擊得手威勢更不可當﹐雙眼血紅﹐瘋狂追擊！\n" NOR, me, opponent, 1);
-    second_follow = strike(me, opponent, weapon);
+    second_follow = chase(me, opponent, weapon);
     // 鬼才：第二次追擊打中時，回復精 125、氣 75（使用者定案，2026-12-24）。
-    if( second_follow > 0 && me->query(GHOST_MARK) ) {
+    if( second_follow > 0 && ghost ) {
         me->supplement_stat("gin", 125);
         me->supplement_stat("kee", 75);
     }

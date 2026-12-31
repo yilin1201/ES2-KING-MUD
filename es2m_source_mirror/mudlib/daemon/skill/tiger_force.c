@@ -129,6 +129,7 @@ void remove_powerup(object me, int damage_bonus, int attack_bonus)
     me->add_temp("apply/damage", -damage_bonus);
     me->add_temp("apply/attack", -attack_bonus);
     me->delete_temp("tiger_force/powerup");
+    me->delete_temp("tiger_force/chase_cut");
     tell_object(me, HIY "你體內奔騰的瘋虎勁逐漸平復，攻勢也恢復如常。\n" NOR);
     end_overpower(me);   // overpower 跟瘋虎強盛勢一起消散（使用者指示，2026-12-25）
 }
@@ -150,6 +151,8 @@ int do_powerup(object me)
     me->add_temp("apply/damage", damage_bonus);
     me->add_temp("apply/attack", attack_bonus);
     me->set_temp("tiger_force/powerup", 1);
+    // 瘋虎刀法鬼才的追擊，傷害加成由 ÷ 4 改為 ÷ 10：這裡記下要扣掉的差額（見 tiger-blade.c 的 chase()）。
+    me->set_temp("tiger_force/chase_cut", damage_bonus - sk / 10);
 
     message_vision(HIR "$N突然發出幾聲虎吼，雙眼紅絲滿佈，逐漸進入「瘋 虎 強 盛 勢」了！\n" NOR, me, 0, 1);
     call_out("remove_powerup", duration, me, damage_bonus, attack_bonus);
@@ -176,7 +179,7 @@ int do_refresh(object me)
 
 /* overpower（虎刀門鬼才才有，使用者指示 2026-12-24；舊站「消耗 250 氣，作戰時將使出十五成的功力」）：
  * 消耗 250 氣，把出手功力設成十五成。共用的 exert 指令只能設一到十成，這裡直接設 force_ratio，不動系統指令。
- * 瘋虎刀法的招式在十五成時不受「氣 × 500」的內力上限（寫在 tiger-blade.c）。
+ * 瘋虎刀法的招式在十五成時內力上限由「氣 × 500」提高為「氣 × 750」（寫在 tiger-blade.c；使用者指示，2026-12-30）。
  *
  * 消散（使用者指示，2026-12-25）：消散＝出手功力調回十成（exert 100）；
  *   - 開著瘋虎強盛勢時，跟瘋虎強盛勢一起消散（不論先開哪一個）。

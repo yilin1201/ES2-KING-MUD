@@ -14,6 +14,7 @@ private int living_desc_wrap_width = 70;
 private int item_desc_wrap_width = 70;
 
 int look_item(object me, object obj);
+string format_item_long(object obj);
 int look_living(object me, object obj);
 
 void create() {
@@ -45,7 +46,7 @@ int main (object me, string arg) {
 int look_item (object me, object obj) {
     mixed *inv;
 
-    me->start_more_if_needed (obj->long());
+    me->start_more_if_needed (format_item_long (obj));
     inv = all_inventory(obj);
     if( sizeof(inv) ) {
         // if too many items, show a simple message -dragoon
@@ -56,6 +57,83 @@ int look_item (object me, object obj) {
         else tell_object(me, YEL"裡面雜七雜八的放著許多東西..\n"NOR);
     }
     return 1;
+}
+
+// 物品（裝備、武器、道具）的敘述照房間敘述的排版顯示（使用者指示，2026-12-31）：
+// 寫成一整段，每行寬 70，收尾標點不放行首；原本手動斷的行接回去重排。
+// 段首不空格（使用者指示，2026-12-31；房間敘述照舊空四格）。
+// 下一行以空白（半形或全形）開頭、或中間空一行，視為新的一段，另起一行。
+// 例外：設了 preformatted_long 的物品與留言板照原文顯示（書信、地圖、詩句、指令表、
+// 儲物箱、賭桌這類要保留排版或會列表格的）。
+// 要不要照原文顯示。留言板一律照原文（認共用程式 std/bboard，不必重載留言板）。
+// 物品檔 update 之後，世上已有的舊複製品身上沒有新標記，所以也看藍本（剛 update 過的那份），
+// 不必重開遊戲或重新複製就會生效。
+// inherits() 要共用檔正在記憶體裡才準，所以也看 long() 是哪個程式提供的。
+int is_board (object obj) {
+    string prog;
+
+    if (inherits (BULLETIN_BOARD, obj))
+        return 1;
+    prog = function_exists ("long", obj);
+    if (!stringp (prog))
+        return 0;
+    if (prog[0..0] == "/")
+        prog = prog[1..];
+    if (prog[<2..] == ".c")
+        prog = prog[0..<3];
+    return prog == BULLETIN_BOARD[1..];
+}
+
+int is_preformatted (object obj) {
+    object bp;
+
+    if (obj->query ("preformatted_long"))
+        return 1;
+    if (is_board (obj))
+        return 1;
+    if (clonep (obj) && objectp (bp = find_object (base_name (obj)))
+    &&  bp->query ("preformatted_long"))
+        return 1;
+    return 0;
+}
+
+string format_item_long (object obj) {
+    string str, *lines, *paras, para, line;
+
+    str = obj->long();
+    if (!stringp (str) || str == "")
+        return str;
+    if (is_preformatted (obj))
+        return str;
+
+    lines = explode (replace_string (str, "\r", ""), "\n");
+    paras = ({});
+    para = 0;
+    foreach (line in lines) {
+        string trimmed = line;
+
+        // 去掉行首的半形、全形空白。
+        while (strlen (trimmed) && (trimmed[0] == ' ' || trimmed[0] == '\t'))
+            trimmed = trimmed[1..];
+        while (strsrch (trimmed, "　") == 0)
+            trimmed = trimmed[strlen ("　")..];
+
+        if (trimmed == "") {
+            if (para) paras += ({ para });
+            para = 0;
+            continue;
+        }
+        if (para && trimmed != line) {
+            // 行首有空白：另起一段。
+            paras += ({ para });
+            para = 0;
+        }
+        para = para ? para + "\n" + trimmed : trimmed;
+    }
+    if (para) paras += ({ para });
+
+    return implode (map_array (paras,
+        (: cjk_wrap ($1, item_desc_wrap_width) :)), "\n") + "\n";
 }
 
 int look_living (object me, object obj) {
