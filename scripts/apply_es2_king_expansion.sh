@@ -359,6 +359,7 @@ needle = '''void set_skill(string skill, int val)
 {
     if( val > 200 ) val = 200;
     skills[skill] = val;
+    query_personal_skill_cap(skill);   // 得到技能的當下決定個人上限
 }
 '''
 replacement = '''void set_skill(string skill, int val)
@@ -366,6 +367,7 @@ replacement = '''void set_skill(string skill, int val)
     int cap = es2_king_skill_cap();
     if( val > cap ) val = cap;
     skills[skill] = val;
+    query_personal_skill_cap(skill);   // 保留玩家個別技能上限初始化，再套用 KING 300 級權限。
 }
 '''
 if needle not in text:
