@@ -12,22 +12,26 @@ test -d "$SOURCE"
 REPO_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 KING_HAINMAY_BASELINE="$REPO_ROOT/es2m_snapshot/king_frozen_baseline/daemon/skill/hainmay_force.c"
 KING_HAINMAY_OVERLAY="$REPO_ROOT/es2_king_expansion/runtime/mudlib/daemon/skill/hainmay_force.c"
-ES2M_HAINMAY_SOURCE="$REPO_ROOT/es2m_source_mirror/mudlib/daemon/skill/hainmay_force.c"
-if [[ ! -f "$KING_HAINMAY_BASELINE" || ! -f "$KING_HAINMAY_OVERLAY" || ! -f "$ES2M_HAINMAY_SOURCE" ]]; then
-  echo "KING HAINMAY BASELINE FAIL／寒梅心法保護失敗：缺少歷史基準、KING overlay 或最新 ES2M 來源。" >&2
+KING_SYNC_SCRIPT="$REPO_ROOT/scripts/sync_es2m_new_files_to_king.py"
+if [[ ! -f "$KING_HAINMAY_BASELINE" || ! -f "$KING_HAINMAY_OVERLAY" || ! -f "$KING_SYNC_SCRIPT" ]]; then
+  echo "KING HAINMAY BASELINE FAIL／寒梅心法保護失敗：缺少歷史基準、KING overlay 或同步保護腳本。" >&2
   exit 1
 fi
-if cmp -s "$ES2M_HAINMAY_SOURCE" "$KING_HAINMAY_OVERLAY"; then
-  echo "KING HAINMAY BASELINE FAIL／KING 寒梅心法已與 ES2M 最新同名檔完全相同，可能遭上游覆蓋。" >&2
-  exit 1
-fi
+# 來源內容偶爾可能與 KING 現行版本完全相同；相同不代表被覆蓋。
+# 真正保護條件是同步腳本明確列入凍結清單，且目前 KING 武功專屬功能仍完整。
+for rel in "daemon/skill/lunmay.c" "daemon/skill/hainmay_force.c" "daemon/skill/advance_lunmay.c"; do
+  if ! grep -Fq "\"$rel\"" "$KING_SYNC_SCRIPT"; then
+    echo "KING HAINMAY BASELINE FAIL／同步腳本未保護凍結武功：$rel" >&2
+    exit 1
+  fi
+done
 for marker in 'art_id    = "hainmay force";' 'void skill_completed(' 'int do_refresh(' 'int do_recover(' 'int do_mirror('; do
   if ! grep -Fq "$marker" "$KING_HAINMAY_OVERLAY"; then
     echo "KING HAINMAY BASELINE FAIL／KING 寒梅心法缺少專屬功能：$marker" >&2
     exit 1
   fi
 done
-echo "KING HAINMAY BASELINE PASS／歷史基準保留，KING 專屬寒梅心法功能完整，未被 ES2M 同名檔覆蓋。"
+echo "KING HAINMAY BASELINE PASS／歷史基準保留、同步保護清單有效，KING 寒梅心法功能完整。"
 cp -a "$SOURCE/." "$TARGET/mudlib/"
 
 # ES2M Autoload Path Migration／玩家自動載入舊存檔路徑轉換器：
