@@ -154,6 +154,15 @@ if RUNTIME is not None:
         actual = RUNTIME / rel
         if not actual.is_file():
             errors.append(f"生成 Runtime 缺少本輪 Expansion 檔案：{rel}")
+        elif rel == "feature/char/skill.c":
+            # Runtime 會額外套用唯一 admin KING 的 300 級技能上限；這是預期差異，不可要求與 overlay SHA 相同。
+            runtime_skill = actual.read_text(encoding="utf-8")
+            for marker in ("ES2-KING OWNER SKILL CAP 300", "private int es2_king_skill_cap()",
+                           'this_object()->query("id") == "king"',
+                           'wiz_level(this_object()) >= wiz_level("(admin)")',
+                           "if( val > cap ) val = cap;", "query_personal_skill_cap(skill);"):
+                if marker not in runtime_skill:
+                    errors.append(f"生成 Runtime 缺少 KING 技能上限保護：{marker}")
         elif expected.is_file() and digest(expected) != digest(actual):
             errors.append(f"生成 Runtime 與 Expansion overlay 不一致：{rel}")
 
