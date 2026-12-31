@@ -6,7 +6,7 @@ author: Annihilator <taedlar@gmail.com>
 #define MUD_NAME_INTERMUD "Celestial Empire"
 #define MUD_NAME_ABBR "es2"
 #define MUD_HOSTNAME "es2.muds.net"
-#define MUD_PORT 4001
+#define MUD_PORT 4000 // KING WebTelnet 內部連線埠，與 neolith.conf Port 4000 保持一致。
 #define HTTP_PORT 4015
 
 // Directories
@@ -30,7 +30,7 @@ author: Annihilator <taedlar@gmail.com>
 #define ENTER_D "/adm/daemons/enterd.c"
 #define EMOTE_D "/adm/daemons/emoted.c"
 #define ENHANCE_D "/adm/daemons/enhanced.c"
-#define MOVED_PATH_D "/adm/daemons/moved_pathd.c"
+#define MOVED_PATH_D "/adm/daemons/moved_pathd.c" // ES2M 最新自動載入路徑搬遷相容層。
 #define FINGER_D "/adm/daemons/fingerd.c"
 #define IDENT_D "/adm/daemons/userid.c"
 #define LOGIN_D "/adm/daemons/logind.c"

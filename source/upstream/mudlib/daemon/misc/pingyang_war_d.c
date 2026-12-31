@@ -28,6 +28,8 @@
 #define FOUND_CHANCE    67      // get 密函被發現的機率（%）
 #define STARTER_REWARD  2500    // 開啟者的獎勵：軍人得戰場功勳，其他人得聲望
 
+#define WAR_LOG_D "/daemon/misc/war_log_d"   // 戰事紀錄（巫師指令 warlog）
+
 #define HOLD    "/d/pingyang/hold"
 #define PY      "/d/pingyang/"
 #define PYN     "/d/pingyang/npc/"
@@ -95,6 +97,7 @@ static mixed *held = ({});      // 收進後台的原本 NPC：({ 物件, 原本
 static mixed *groups = ({});    // 武威編隊：乙線每格四人一組、丙線三人一組
 static object neutral;          // 丙線隨軍上山、兩邊都不打的姜長纓
 static mapping pending;         // 正要生出來的分身要套用的等級與強度
+static int log_no;              // 這一場在戰事紀錄裡的編號
 static function *jobs = ({});   // 排隊中的生人工作：一次生太多人會超過單次執行量上限，分批做
 
 void tick();
@@ -401,6 +404,43 @@ void letter_expire()
     if( phase == "letter" ) phase = "idle";
 }
 
+// NPC 收下密函後的反應：等「交給」那行先出現才演（使用者指示，2026-12-30）。
+void letter_react(object npc, object who, string what)
+{
+    if( !objectp(npc) || !objectp(who) ) {
+        if( what == "tsung" ) phase = "idle";   // 戰鼓還沒擺出來，這次不算
+        if( what == "gong_sun" ) call_out("start_jia", 1, who);
+        return;
+    }
+    switch( what ) {
+    case "gong_sun_old":
+        message_vision("$N瞥了一眼，隨手把信湊到燭火上燒了。\n", npc);
+        npc_say(npc, "過了時的東西，還拿來做什麼。");
+        break;
+    case "jiang_old":
+        message_vision("$N看著信，眼神一沉，把它揉成一團塞進懷裡，一句話也沒說。\n", npc);
+        break;
+    case "gong_sun":
+        message_vision("$N看完密函，慢慢把信折好。\n", npc);
+        npc_say(npc, "既然你發現了這個秘密，就不能讓你活著離開。");
+        call_out("start_jia", 1, who);     // 說完才吹號角
+        break;
+    case "jiang":
+        message_vision("姜長纓瞧見$N手上的密函，立即奪門而出。\n", who);
+        stash(npc, base_name(environment(npc)));
+        break;
+    case "tsung":
+        message_vision("$N讀完密函，沉默良久，才把信湊到燭火上燒了。\n", npc);
+        npc_say(npc, "與其等他們打上門來，不如本帥先聲奪人。");
+        if( who->query_class() == "soldier" )
+            npc_say(npc, "你先到平陽山下的碎石坡候著，等大軍一到，咱們一起建功。");
+        else
+            npc_say(npc, "這事你幫本帥一把，平陽寨的財寶，事後任你挑選。你先到平陽山下的碎石坡候著。");
+        start_drum(who);
+        break;
+    }
+}
+
 // 密函（或過時的密函）交給 NPC：公孫一笑、姜長纓、宗定遠的 accept_object() 呼叫。
 int letter_given(object npc, object who, object ob)
 {
@@ -410,12 +450,11 @@ int letter_given(object npc, object who, object ob)
     if( ob->query_expired() || ob != letter || phase != "letter" ) {
         switch( f ) {
         case "gong_sun_yi_xiao":
-            message_vision("$N瞥了一眼，隨手把信湊到燭火上燒了。\n", npc);
-            npc_say(npc, "過了時的東西，還拿來做什麼。");
+            call_out("letter_react", 0, npc, who, "gong_sun_old");
             call_out("destruct_later", 0, ob);
             return 1;
         case "jiang_changying":
-            message_vision("$N看著信，眼神一沉，把它揉成一團塞進懷裡，一句話也沒說。\n", npc);
+            call_out("letter_react", 0, npc, who, "jiang_old");
             call_out("destruct_later", 0, ob);
             return 1;
         case "tsung_dingyuan":
@@ -430,27 +469,19 @@ int letter_given(object npc, object who, object ob)
     call_out("destruct_later", 0, ob);
     switch( f ) {
     case "gong_sun_yi_xiao":
-        message_vision("$N看完密函，慢慢把信折好。\n", npc);
-        npc_say(npc, "既然你發現了這個秘密，就不能讓你活著離開。");
         phase = "starting";
-        call_out("start_jia", 1, who);
+        call_out("letter_react", 0, npc, who, "gong_sun");
         return 1;
     case "jiang_changying":
-        message_vision("姜長纓瞧見$N手上的密函，立即奪門而出。\n", who);
         phase = "signal";
         starter = who->query("id");
         line = "";
-        stash(npc, base_name(environment(npc)));
+        call_out("letter_react", 0, npc, who, "jiang");
         call_out("yi_signal", TICK, 0);
         return 1;
     case "tsung_dingyuan":
-        message_vision("$N讀完密函，沉默良久，才把信湊到燭火上燒了。\n", npc);
-        npc_say(npc, "與其等他們打上門來，不如本帥先聲奪人。");
-        if( who->query_class() == "soldier" )
-            npc_say(npc, "你先到平陽山下的碎石坡候著，等大軍一到，咱們一起建功。");
-        else
-            npc_say(npc, "這事你幫本帥一把，平陽寨的財寶，事後任你挑選。你先到平陽山下的碎石坡候著。");
-        start_drum(who);
+        phase = "starting";
+        call_out("letter_react", 0, npc, who, "tsung");
         return 1;
     }
     return 0;
@@ -465,6 +496,7 @@ private void begin_war(string which, object who)
     phase = which;
     line = which;
     if( objectp(who) ) starter = who->query("id");
+    catch(log_no = WAR_LOG_D->war_start("pingyang", which, starter));
     remove_call_out("tick");
     remove_call_out("war_timeout");
     call_out("tick", TICK);
@@ -873,6 +905,8 @@ void finish(string result)
     remove_call_out("work");
     jobs = ({});
     restore_all();
+    catch(WAR_LOG_D->war_end(log_no));
+    log_no = 0;
     switch( result ) {
     case "jia_py_down":
         shout(HIY, "廝殺聲漸漸停歇，平陽寨上經此一役元氣大傷。");
