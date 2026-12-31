@@ -12,7 +12,7 @@ from pathlib import Path
 SOURCE_ROOT = Path("source/upstream/mudlib")
 MIRROR_ROOT = Path("es2m_source_mirror/mudlib")
 SOURCE_REPO = "wolfer168/es2-webmud"
-SOURCE_COMMIT = "da223903cd311056bf254465f7c65b9263331453"
+SOURCE_COMMIT = "5c7d9653c5d9605d3d2d59daee361cc13ca26ba4"
 
 
 def sha256_file(path: Path) -> str:
