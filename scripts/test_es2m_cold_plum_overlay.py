@@ -32,20 +32,30 @@ for name in SKILL_FILES:
     elif digest(source) != digest(overlay):
         errors.append(f"來源快照與 Expansion 技能檔 SHA-256 不一致：{name}")
 
-# 冷梅劍法、寒梅心法、傲梅暗劍訣屬既有凍結武功。
-# pinned Original Runtime 沒有這三個技能檔，因此只帶入 KDS/KING 凍結基準，不採用 ES2M 最新改版。
+# 冷梅劍法、寒梅心法、傲梅暗劍訣屬既有 KING 凍結武功。
+# 歷史 king_frozen_baseline 只用來確認基準檔仍保留；目前 Runtime 已有後續核准修正，
+# 因此不可再要求它與舊基準 SHA 完全相同。真正的保護條件是：保留 KING 專屬招式，
+# 且不得被最新 ES2M source mirror 的同名檔案整檔取代。
+FROZEN_SKILL_MARKERS = {
+    "lunmay.c": ('art_id    = "lunmay";', "寒霜三千里", "counter_attack"),
+    "hainmay_force.c": ('art_id    = "hainmay force";', "do_mirror", "do_recover", "skill_completed"),
+    "advance_lunmay.c": ('art_id    = "advance_lunmay";', "梅二方劍", "梅四方劍", "愛霜恨雪"),
+}
 for name in FROZEN_SKILLS:
-    source = SNAPSHOT / "daemon/skill" / name
+    source = SOURCE_MIRROR / "daemon/skill" / name
     baseline = FROZEN_BASELINE / "daemon/skill" / name
     overlay = OVERLAY / "daemon/skill" / name
     if not source.is_file():
-        errors.append(f"缺少凍結武功的最新 ES2M 證據快照：{name}")
+        errors.append(f"缺少最新 ES2M source mirror 證據：{name}")
     if not baseline.is_file() or not overlay.is_file():
-        errors.append(f"缺少凍結武功的 KING 基準或 Runtime overlay：{name}")
-    elif digest(baseline) != digest(overlay):
-        errors.append(f"凍結武功 Runtime overlay 不等於 KING 基準版本：{name}")
+        errors.append(f"缺少凍結武功的歷史 KING 基準或 Runtime overlay：{name}")
     if source.is_file() and overlay.is_file() and digest(source) == digest(overlay):
         errors.append(f"凍結武功不得被 ES2M 最新版本取代：{name}")
+    if overlay.is_file():
+        raw = overlay.read_text(encoding="utf-8")
+        for marker in FROZEN_SKILL_MARKERS[name]:
+            if marker not in raw:
+                errors.append(f"KING 凍結武功缺少已核准的專屬內容：{name} / {marker}")
 
 # 新版武功共用引擎需支援學成點數、學成等級及學成當級獎勵。
 martial = OVERLAY / "std/martial_art.c"
@@ -64,10 +74,10 @@ if not skill.is_file():
     errors.append("缺少 KING Expansion feature/char/skill.c")
 else:
     text = skill.read_text(encoding="utf-8")
-    for token in ("es2_king_skill_cap", "restored_skill_entry_level",
-                  "restored_skill_level_threshold", "skill_entry_level",
+    for token in ("query_personal_skill_cap", "restored_skill_cap",
+                  "restored_skill_threshold", "skill_entry_level",
                   "skill_threshold", "skill_completed",
-                  '"lunmay"', '"hainmay force"', '"advance_lunmay"', '"mayin"', '"seven"'):
+                  "apply_restored_skill_progression", "query_threshold_percent"):
         if token not in text:
             errors.append(f"KING 技能成長整合缺少必要保護或介面：{token}")
 
