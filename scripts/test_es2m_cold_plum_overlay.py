@@ -95,7 +95,7 @@ if not APPLY_SCRIPT.is_file():
     errors.append("缺少 KING Expansion Runtime 套用腳本")
 else:
     apply_text = APPLY_SCRIPT.read_text(encoding="utf-8")
-    for token in ("ES2M_HAINMAY_SOURCE", 'art_id    = "hainmay force";',
+    for token in ("KING_SYNC_SCRIPT", '"daemon/skill/hainmay_force.c"', 'art_id    = "hainmay force";',
                   "void skill_completed(", "int do_refresh(", "int do_recover(", "int do_mirror("):
         if token not in apply_text:
             errors.append(f"KING 寒梅心法建置保護閘門缺少必要檢查：{token}")
