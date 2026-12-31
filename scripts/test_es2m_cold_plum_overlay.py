@@ -14,6 +14,7 @@ SOURCE_MIRROR = ROOT / "es2m_source_mirror/mudlib"
 FROZEN_BASELINE = ROOT / "es2m_snapshot/king_frozen_baseline"
 OVERLAY = ROOT / "es2_king_expansion/runtime/mudlib"
 RUNTIME = ARGS.runtime / "mudlib" if ARGS.runtime else None
+APPLY_SCRIPT = ROOT / "scripts/apply_es2_king_expansion.sh"
 # 僅覆蓋本次新增的技能；既有凍結武功保留 KDS／KING 原始檔，不以 ES2M 最新版整檔覆寫。
 SKILL_FILES = ("mayin.c", "seven.c")
 FROZEN_SKILLS = ("lunmay.c", "hainmay_force.c", "advance_lunmay.c")
@@ -80,6 +81,16 @@ else:
                   "apply_restored_skill_progression", "query_threshold_percent"):
         if token not in text:
             errors.append(f"KING 技能成長整合缺少必要保護或介面：{token}")
+
+# 建置套用閘門：確認凍結武功採語意保護，不再被過期 baseline SHA 阻擋。
+if not APPLY_SCRIPT.is_file():
+    errors.append("缺少 KING Expansion Runtime 套用腳本")
+else:
+    apply_text = APPLY_SCRIPT.read_text(encoding="utf-8")
+    for token in ("ES2M_HAINMAY_SOURCE", 'art_id    = "hainmay force";',
+                  "void skill_completed(", "int do_refresh(", "int do_recover(", "int do_mirror("):
+        if token not in apply_text:
+            errors.append(f"KING 寒梅心法建置保護閘門缺少必要檢查：{token}")
 
 # 梅影風 NPC 與強度系統的隔離整合檢查。
 npc = OVERLAY / "d/wutang/npc/may_yin_fong.c"
