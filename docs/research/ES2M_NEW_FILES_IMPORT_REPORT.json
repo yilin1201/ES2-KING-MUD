@@ -6,8 +6,8 @@
   "source_file_count": 3206,
   "copied_new_count": 2,
   "overwritten_existing_king_count": 1,
-  "already_matching_count": 3188,
-  "preserved_king_custom_count": 15,
+  "already_matching_count": 3187,
+  "preserved_king_custom_count": 16,
   "runtime_compatibility_patches": [
     "adm/daemons/logind.c: explicit get_gender prompt output for WebTelnet four-argument input_to"
   ],
@@ -742,11 +742,6 @@
       "path": "cmds/std/shout.c",
       "status": "already-matches-ES2M",
       "sha256": "90d03ababfe352cf52561387ca2656b308c7d5e442c7df772b4640efeb0b6e7e"
-    },
-    {
-      "path": "cmds/std/sneak.c",
-      "status": "already-matches-ES2M",
-      "sha256": "9669b0b50f1a5272af855f4b64ddd9d89a3049c0eb8efff577f5167ddf875d1f"
     },
     {
       "path": "cmds/std/steal.c",
@@ -15975,6 +15970,12 @@
     }
   ],
   "preserved_king_custom": [
+    {
+      "path": "cmds/std/sneak.c",
+      "status": "preserved-KING-local-sneak-int-formula-adapter",
+      "king_sha256": "fc3a3af700269589f15bf8d76a7c0e0e54c30ee0eb345ba5460728b3413ccda2",
+      "es2m_sha256": "9669b0b50f1a5272af855f4b64ddd9d89a3049c0eb8efff577f5167ddf875d1f"
+    },
     {
       "path": "custom/zhenwu/obj/recruit_stone.c",
       "status": "preserved-KING-ES2M-Zhenwu-merged",
