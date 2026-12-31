@@ -76,10 +76,15 @@ def main() -> None:
         defense = combat.split("/* 要求攻擊對象進行防禦。 */", 1)[1].split("/* 傳回非零值", 1)[0]
         require("!dummy" in defense and "victim->is_busy()" in defense,
                 "假人仍可閃躲或格擋。")
-        require(
+        status_guard = (
             "if( damage > 0 && !dummy ) report_status(victim);" in combat
-            or 'if( damage > 0 && !action["brief"] && !dummy ) report_status(victim);' in combat,
-            "假人仍顯示體力傷勢敘述。")
+            or 'if( damage > 0 && !action["brief"] && !dummy ) report_status(victim);' in combat
+            or (
+                'if( damage > 0 && !action["brief"] && !dummy' in combat
+                and "report_status(victim, 0, damage_tags(me, victim, dmg))" in combat
+            )
+        )
+        require(status_guard, "假人仍顯示體力傷勢敘述。")
         require("ES2M TRAINING DUMMY FIGHT" in fight, "生成 Runtime fight 未套用假人分流。")
         require("ES2M TRAINING DUMMY KILL" in kill, "生成 Runtime kill 未套用假人分流。")
         require("ES2M TRAINING DUMMY LOOK" in look and '!obj->query("training_dummy")' in look,
