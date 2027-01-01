@@ -6,7 +6,7 @@ inherit F_SWORD;
 
 void create()
 {
-    set_name("雛鐵劍", ({ "ironsword", "sword" }));
+    set_name("雛鐵劍", ({ "ironsword" }));
     set_weight(3300);
     init_damage(2, 10, 50, 1, "sword");
 
