@@ -1,4 +1,5 @@
 name: sync-es2m-into-king
+# Manual refresh trigger: import all upstream changes after the recorded ES2M baseline.
 
 on:
   push:
