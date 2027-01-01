@@ -65,3 +65,14 @@ def test_archive_rejects_path_traversal(tmp_path):
         assert "不安全路徑" in str(error)
     else:
         raise AssertionError("path traversal archive was accepted")
+
+def test_native_mudlib_save_is_enabled_and_disconnect_saves_body_and_link():
+    mud = Path(__file__).resolve().parents[1] / "source" / "upstream" / "mudlib"
+    login_header = (mud / "include" / "login.h").read_text(encoding="utf-8")
+    user_source = (mud / "obj" / "user.c").read_text(encoding="utf-8")
+    save_source = (mud / "feature" / "save.c").read_text(encoding="utf-8")
+    assert "#define SAVE_USER" in login_header
+    assert "if (save())" in user_source
+    net_dead = user_source.split("private void net_dead()", 1)[1].split("void reconnect()", 1)[0]
+    assert "save();" in net_dead
+    assert "save_object (file)" in save_source
