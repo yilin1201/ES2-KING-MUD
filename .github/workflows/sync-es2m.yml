@@ -56,7 +56,7 @@ jobs:
             mkdir -p "$GITHUB_WORKSPACE/$(dirname "$src")"
             git -C /tmp/es2m show "$HEAD:$src" > "$GITHUB_WORKSPACE/$src"
             echo "Imported $status $src"
-          done < <(git -C /tmp/es2m diff --name-status -M "$BASE" "$HEAD")
+          done < <(git -C /tmp/es2m -c core.quotePath=false diff --name-status -M "$BASE" "$HEAD")
           git add -A
           if git diff --cached --quiet; then
             echo "No ES2M content changes to import."
