@@ -53,7 +53,7 @@ BASIC_ORDER = (['force', 'dodge', 'parry', 'unarmed']
                + ['throwing', 'spells', 'magic', 'strategy', 'backstab', 'sneak', 'kee anatomy', 'literate',
                   'archaic attainment', 'mysticism'])
 # 沒有師父傳授、靠自己動手就練得起來的技能（例如釣魚），也列進圖鑑
-PRACTICE_SKILLS = {'halieutics', 'peek'}
+PRACTICE_SKILLS = {'halieutics', 'peek', 'butchery'}   # 解牲技巧：獵戶傳授的生活技能（2027-01-01）
 # 未實裝的技能：玩家還學不到，列在「其他」並標「尚未開放」，不歸進門派（使用者指示，2026-12-27）。
 # 說明檔的學習條件或任務起始寫「尚未開放」的會自動算進來；其他的寫在這裡，開放後拿掉就會照門派歸類。
 UNAVAILABLE_SKILLS = {'alchemy-magic', 'alchemy-immortality',   # 仙異之術、長生之術：陳維俠不肯教，還沒製作
@@ -503,6 +503,18 @@ STEP = {'north': (0, -1), 'south': (0, 1), 'east': (1, 0), 'west': (-1, 0), 'nor
         'northwest': (-1, -1), 'southeast': (1, 1), 'southwest': (-1, 1)}
 
 
+def hidden_links(reach):
+    """隱藏通道（要解謎或特殊動作才過得去，web/world_static_map.json 標 hidden 的出口；
+    標示由 tools/mark_hidden_map_exits.py 產生）。地圖上畫成虛線，比照網頁版（使用者指示，2026-12-30）。"""
+    out = {}
+    if not STATIC_MAP.exists():
+        return out
+    for e in json.loads(STATIC_MAP.read_text(encoding='utf-8'))['edges']:
+        if e.get('hidden') and e['from'] in reach and e['to'] in reach:
+            out.setdefault(e['from'], set()).add(e['to'])
+    return out
+
+
 def apply_static_map(areas, rooms, ids):
     """地圖座標比照網頁版（使用者指示，2026-12-14）：讀 web/world_static_map.json 的格位與分層。
 
@@ -692,6 +704,7 @@ def main(out):
         if rs:
             areas.append({'key': a['key'], 'name': a['name'], 'rooms': [ids[r] for r in rs], 'rids': rs})
     apply_static_map(areas, rooms, ids)
+    hidden = hidden_links(reach)
     for a in areas:
         del a['rids']
     out_rooms = {}
@@ -705,6 +718,7 @@ def main(out):
             'stacked': bool(r.get('_static', (0, 0, False))[2]),
             'exits': {DIR_ZH.get(d, d): ids[t] for d, t in r['exits'].items() if t in reach},
             'ud': [d for d in ('up', 'down') if d in r['exits']],
+            'hidden': [ids[t] for t in sorted(hidden.get(rid, ()))],
             'npcs': [[ids[p], n if isinstance(n, int) else 1] for p, n in objs.items() if p in npc_rooms],
             'items': [[ids[p], n if isinstance(n, int) else 1] for p, n in objs.items() if p in item_src],
         }

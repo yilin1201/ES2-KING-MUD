@@ -4,11 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>東方故事二 · 天朝帝國</title>
+  <script>
+    // 一頁多開（使用者指示，2026-12-31）：電腦版直接打開時轉到多開外框 multi.html，
+    // 它的每個分頁再各載一份這個畫面（index.html?pane=N）。手機不提供多開；網址加 ?single=1 維持單頁。
+    (function(){try{if(window.top===window&&!/[?&](pane|single|preview)\b/.test(location.search)&&!matchMedia('(hover: none) and (pointer: coarse)').matches)location.replace('/multi.html'+location.hash);}catch(e){}})();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- 終端機中文字型：Noto Sans TC（思源黑體繁體），英文與符號用網站自帶的 ES2 Mono（更紗黑體） -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=post-1224b">
+  <link rel="stylesheet" href="/styles.css?v=post-0101a">
 </head>
 <body class="game-body">
   <div id="gameApp" class="game-app">
@@ -47,7 +52,7 @@
       <div class="center-stack">
         <main class="console-panel">
           <div class="console-heading">
-            <div><small>江湖紀錄</small><strong id="consoleRoomTitle">東方故事 II</strong></div>
+            <div class="pane-tabs" id="paneTabs" role="tablist" aria-label="角色分頁"></div>
             <span>原生 ES2 指令輸出</span>
           </div>
           <div id="terminal" aria-live="polite"></div>
@@ -85,6 +90,9 @@
         </div>
         <div id="worldMap" class="world-map" aria-label="各區域相對位置圖" hidden></div>
         <div class="map-toolbar" aria-label="地圖控制">
+          <button type="button" id="mapTransLess" class="map-trans-more" title="按一下往左看" hidden>◀</button>
+          <div id="mapTransitions" class="map-transitions" hidden></div>
+          <button type="button" id="mapTransMore" class="map-trans-more" title="還有其他提示，按一下往右看" hidden>▶</button>
           <button type="button" data-map-action="out" title="縮小">−</button>
           <span id="mapZoomLabel">100%</span>
           <button type="button" data-map-action="in" title="放大">＋</button>
@@ -100,8 +108,8 @@
           <span><i class="legend-known"></i>已探索</span>
           <span><i class="legend-special"></i>重要地點</span>
           <span><i class="legend-boundary"></i>跨區出口</span>
+          <span><i class="legend-hidden"></i>隱藏通道</span>
         </div>
-        <div id="mapTransitions" class="map-transitions" hidden></div>
       </div>
     </section>
 
@@ -140,8 +148,9 @@
           <button type="button" data-auto-tab="script" role="tab">縮寫與變數</button>
         </div>
         <div class="auto-head-actions">
-          <button type="button" id="autoExport">匯出</button>
-          <button type="button" id="autoImport">匯入</button>
+          <span id="autoProfile" class="auto-profile"></span>
+          <button type="button" id="autoExport" title="把這隻角色的設定存成檔案">匯出</button>
+          <button type="button" id="autoImport" title="從電腦讀入設定檔">匯入</button>
           <input type="file" id="autoImportFile" accept="application/json,.json" hidden>
           <form method="dialog"><button value="close" aria-label="關閉">×</button></form>
         </div>
@@ -174,7 +183,8 @@
                 <button type="button" id="trgClassOn">開啟類別</button><button type="button" id="trgClassOff">關閉類別</button></div>
               <label class="trg-row"><span>句型</span><input id="trgPattern" spellcheck="false" placeholder="例：^(%w)告訴你：(*)$"></label>
               <label class="trg-row"><span>指令</span><input id="trgCommand" spellcheck="false" placeholder="例：reply 我在忙　（多個指令用 ; 分隔，%1～%9 帶入擷取文字）"></label>
-              <div class="trg-row"><span></span><button type="button" id="trgEnabledBtn" class="trg-enabled" aria-pressed="true"><i aria-hidden="true"></i><b>已啟動</b></button></div>
+              <div class="trg-row"><span></span><div class="tmr-run-row"><button type="button" id="trgEnabledBtn" class="trg-enabled" aria-pressed="true"><i aria-hidden="true"></i><b>已啟動</b></button>
+                <label class="auto-share" title="勾選後每隻角色登入都會有這個觸發；改了會影響所有角色"><input type="checkbox" id="trgShared"> 所有角色共用</label></div></div>
               <div class="trg-class-state" id="trgClassState"></div>
             </div>
             <div class="trg-panel" data-trg-panel="options" hidden>
@@ -216,12 +226,12 @@
       </section>
 
       <section id="autoScriptPane" class="auto-pane" hidden>
-        <p class="auto-note">這裡列出用指令建立的縮寫、變數、隱藏與上色設定，可以在這裡刪除；新增請在輸入欄（或觸發、計時器）打指令，寫法見下方說明。</p>
+        <p class="auto-note">這裡列出用指令建立的縮寫、變數、隱藏與上色設定，可以在這裡刪除；新增請在輸入欄（或觸發、計時器）打指令，寫法見下方說明。縮寫、隱藏、上色按「共用」就會放進所有角色共用的設定，每隻角色都用得到；變數是各角色自己的。</p>
         <div class="auto-script-grid">
-          <div><h4>縮寫 <code>#alias</code></h4><div class="auto-table-wrap"><table class="auto-table"><thead><tr><th>名稱</th><th>指令</th><th></th></tr></thead><tbody id="autoAliasRows"></tbody></table></div></div>
+          <div><h4>縮寫 <code>#alias</code></h4><div class="auto-table-wrap"><table class="auto-table"><thead><tr><th>名稱</th><th>指令</th><th></th><th></th></tr></thead><tbody id="autoAliasRows"></tbody></table></div></div>
           <div><h4>變數 <code>#var</code></h4><div class="auto-table-wrap"><table class="auto-table"><thead><tr><th>名稱</th><th>值</th><th></th></tr></thead><tbody id="autoVarRows"></tbody></table></div></div>
-          <div><h4>隱藏 <code>#gag</code></h4><div class="auto-table-wrap"><table class="auto-table"><thead><tr><th>樣式</th><th></th></tr></thead><tbody id="autoGagRows"></tbody></table></div></div>
-          <div><h4>上色 <code>#color</code></h4><div class="auto-table-wrap"><table class="auto-table"><thead><tr><th>樣式</th><th>顏色</th><th></th></tr></thead><tbody id="autoColorRows"></tbody></table></div></div>
+          <div><h4>隱藏 <code>#gag</code></h4><div class="auto-table-wrap"><table class="auto-table"><thead><tr><th>樣式</th><th></th><th></th></tr></thead><tbody id="autoGagRows"></tbody></table></div></div>
+          <div><h4>上色 <code>#color</code></h4><div class="auto-table-wrap"><table class="auto-table"><thead><tr><th>樣式</th><th>顏色</th><th></th><th></th></tr></thead><tbody id="autoColorRows"></tbody></table></div></div>
         </div>
         <details class="auto-help" open>
           <summary>指令寫法說明</summary>
@@ -262,6 +272,7 @@
               <div class="trg-row"><span></span><div class="tmr-run-row">
                 <button type="button" id="tmrRunBtn" class="trg-enabled off" aria-pressed="false"><i aria-hidden="true"></i><b>已停止</b></button>
                 <button type="button" id="tmrLoopBtn" class="trg-enabled tmr-loop off" aria-pressed="false" title="倒數結束後重新從倒數秒數開始；按「確定」才儲存"><i aria-hidden="true"></i><b>循環：關</b></button>
+                <label class="auto-share" title="勾選後每隻角色登入都會有這個計時器；改了會影響所有角色"><input type="checkbox" id="tmrShared"> 所有角色共用</label>
               </div></div>
               <div class="trg-class-state" id="tmrRunNote"></div>
               <p class="auto-note">計時器要按「開始」才會倒數；重新整理或斷線後需要再按一次。輸入欄左邊的按鈕暫停時，計時器照常倒數，但不會送出指令。</p>
@@ -328,6 +339,6 @@
     </section>
   </div>
 
-  <script type="module" src="/app.js?v=post-1224b"></script>
+  <script type="module" src="/app.js?v=post-0101a"></script>
 </body>
 </html>
