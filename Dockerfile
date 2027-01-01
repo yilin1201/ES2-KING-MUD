@@ -3,7 +3,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential cmake ninja-build bison pkg-config \
     libssl-dev libcurl4-openssl-dev libc-ares-dev ca-certificates \
-    nodejs npm python3 \
+    nodejs npm python3 python3-psycopg2 \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY . .
