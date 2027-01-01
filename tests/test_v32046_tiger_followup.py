@@ -22,7 +22,7 @@ def test_first_followup_gate():
  # 追擊門檻依 2026-12-30 使用者定案：刀法 90 級、出手功力七成以上。
  assert 'me->query_skill("tiger-blade", 1) < 90 || ratio < 70' in s
  assert 'ratio = me->query("force_ratio")' in s
- assert 'first_follow = strike' in s
+ assert 'first_follow = chase' in s
 def test_second_followup_damage_gate():
  s=(MUD/'daemon/skill/tiger-blade.c').read_text()
  assert 'first_follow <= 0' in s
