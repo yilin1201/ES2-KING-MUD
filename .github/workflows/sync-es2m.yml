@@ -1,0 +1,68 @@
+name: sync-es2m-into-king
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync-es2m.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-es2m-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Fetch and import ES2M changes after the last imported baseline
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          BASE="55feb1fd37dc80d13a1a249b15dcc3b9b797c8fc"
+          git clone --filter=blob:none --no-checkout https://github.com/wolfer168/es2-webmud.git /tmp/es2m
+          git -C /tmp/es2m fetch --depth=100 origin main
+          HEAD="$(git -C /tmp/es2m rev-parse origin/main)"
+          echo "ES2M_HEAD=$HEAD"
+          git -C /tmp/es2m cat-file -e "$BASE^{commit}"
+          while IFS=$'\t' read -r status first second; do
+            [[ -z "${status:-}" ]] && continue
+            if [[ "$first" == "CLAUDE.md" || "$second" == "CLAUDE.md" ]]; then
+              echo "Preserve KING's own agent instructions: CLAUDE.md"
+              continue
+            fi
+            case "$status" in
+              R*)
+                rm -f "$GITHUB_WORKSPACE/$first"
+                src="$second"
+                ;;
+              D*)
+                rm -f "$GITHUB_WORKSPACE/$first"
+                continue
+                ;;
+              *)
+                src="$first"
+                ;;
+            esac
+            mkdir -p "$GITHUB_WORKSPACE/$(dirname "$src")"
+            git -C /tmp/es2m show "$HEAD:$src" > "$GITHUB_WORKSPACE/$src"
+            echo "Imported $status $src"
+          done < <(git -C /tmp/es2m diff --name-status -M "$BASE" "$HEAD")
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No ES2M content changes to import."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "sync: import ES2M main $HEAD into KING"
+          git push origin HEAD:main
