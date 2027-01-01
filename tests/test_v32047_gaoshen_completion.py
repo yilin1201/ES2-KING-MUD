@@ -65,5 +65,5 @@ def test_tiger_blade_followup_and_moves_remain_present():
     assert s.count('"action":') == 8
     # 追擊門檻依 2026-12-30 使用者定案：刀法 90 級、出手功力七成以上。
     assert 'me->query_skill("tiger-blade", 1) < 90 || ratio < 70' in s
-    assert 'first_follow = strike' in s
+    assert 'first_follow = chase' in s
     assert 'if( first_follow <= 0' in s
