@@ -28,7 +28,7 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          BASE="55feb1fd37dc80d13a1a249b15dcc3b9b797c8fc"
+          BASE="fc705716d1a70e40f5ad3e0edc265041854bcbd3"
           git clone --filter=blob:none --no-checkout https://github.com/wolfer168/es2-webmud.git /tmp/es2m
           git -C /tmp/es2m fetch --depth=100 origin main
           HEAD="$(git -C /tmp/es2m rev-parse origin/main)"
