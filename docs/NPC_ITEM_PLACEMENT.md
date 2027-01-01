@@ -67,6 +67,7 @@ NPC 與道具檔案**照它出現的位置、和誰帶著它來擺放**，比照
 1. 要搬的檔案裡用 `__DIR__` 寫的路徑先改成完整路徑（`__DIR__` 是「檔案所在的資料夾」，搬家後意思會變）。
 2. 用 `git mv` 搬檔，再把所有寫到舊路徑的地方改成新路徑：房間、NPC、道具、`docs/`、`tests/`、`catalog/`。
 3. 把「舊路徑 新路徑」加到 `source/upstream/mudlib/adm/etc/moved_paths` 最後面（舊的不要刪）。
+   放在箱子、當鋪裡的舊物品也靠這份表找到新檔案（`feature/dbase.c`，2026-12-30），對照表更新後會自動重讀。
    玩家私人儲物箱、自動載入的物品存的是物品檔路徑；取出時 `/adm/daemons/moved_pathd.c` 會照這張表換成新路徑，玩家的東西不會不見。
 4. 測試要找搬走的檔案，用 `tests/placement.py` 的 `resolve()`、`current()`、`LibDir`（它們讀同一張對照表）。
 5. 跑 `python3 tools/check_item_placement.py`、`pytest tests/`、`python3 tools/check_big5_text.py`。
@@ -258,9 +259,9 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 
 ### 道具
 
-**/d/baihua/npc/obj/**（9 件）
+**/d/baihua/npc/obj/**（8 件；龍骨槍 2027-01-01 因龍安斷魂槍法任務也用到，搬到 `/d/npc/obj/`）
 
-龍骨槍 `dragon_bone_pike`、神羊帽 `goat_hat`、血靈芝粉 `ling_tzi`、虹緞帶 `rainbow_ribbon`、鎖子甲 `ringmail`、神農匕 `shennong_dagger`、牧羊杖 `shepherd_cane`、辛木杖 `sinia_staff`、草鞋 `straw_boots`
+神羊帽 `goat_hat`、血靈芝粉 `ling_tzi`、虹緞帶 `rainbow_ribbon`、鎖子甲 `ringmail`、神農匕 `shennong_dagger`、牧羊杖 `shepherd_cane`、辛木杖 `sinia_staff`、草鞋 `straw_boots`
 
 **/d/baobao/npc/obj/**（12 件）
 
@@ -363,7 +364,7 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 | 道具 | 原位置 | 新位置 |
 |---|---|---|
 | 黃銅佛珠 | `/d/graveyard/npc/obj/copper_rosary` | `/d/chin/npc/obj/copper_rosary` |
-| 百鬼腰束 | `/d/graveyard/npc/obj/ghosts_girdle` | `/d/chin/npc/obj/ghosts_girdle` |
+| 百鬼腰束 | `/d/graveyard/npc/obj/ghosts_girdle` | `/d/npc/obj/ghosts_girdle` |
 | 九曲十彎 | `/d/graveyard/npc/obj/god_cane` | `/d/chin/npc/obj/god_cane` |
 | 軟麻青絲衣 | `/d/graveyard/npc/obj/soft_cloth` | `/d/chin/npc/obj/soft_cloth` |
 | 黑布鞋 | `/d/taiyi/npc/obj/black_cloth_boots` | `/d/chin/npc/obj/black_cloth_boots` |
@@ -390,7 +391,7 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 | 金線僧袍 | `/d/snowkeep/npc/obj/gold_robe` | `/d/npc/obj/gold_robe` |
 | 鹿皮手套 | `/d/snowkeep/npc/obj/skin_gloves` | `/d/npc/obj/skin_gloves` |
 | 真元戰袍 | `/d/snowkeep/npc/obj/force_cloth` | `/d/npc/obj/force_cloth` |
-| 血刃 | `/custom/weapon/dagger/cruel_dagger` | `/d/fengcheng/npc/obj/cruel_dagger` |
+| 血刃 | `/custom/weapon/dagger/cruel_dagger` | `/d/npc/obj/cruel_dagger` |
 | 落楓劍 | `/custom/weapon/sword/sword_of_falling_maple` | `/d/fengcheng/npc/obj/sword_of_falling_maple` |
 | 璧玉甲 | `/d/swaylan/forest/npc/obj/bi_jade_armor` | `/d/npc/obj/bi_jade_armor` |
 | 青龍白虎斧 | `/d/swaylan/forest/npc/obj/dragon_tiger_axe` | `/d/npc/obj/dragon_tiger_axe` |
@@ -407,12 +408,12 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 | 道具 | 原位置 | 新位置 |
 |---|---|---|
 | 紫羅點翠戰甲 | `/custom/armor/armor/armor_of_violet_rohan` | `/d/blackwind/npc/obj/armor_of_violet_rohan` |
-| 冥龍甲 | `/custom/armor/armor/hell_dragon_armor` | `/d/pingyang/npc/obj/hell_dragon_armor` |
+| 冥龍甲 | `/custom/armor/armor/hell_dragon_armor` | `/d/npc/obj/hell_dragon_armor` |
 | 鐵戰甲 | `/custom/armor/armor/iron_armor` | `/d/npc/obj/iron_armor` |
 | 猿仙絲冑 | `/custom/armor/armor/monkey_armor` | `/d/chin/npc/obj/monkey_armor` |
 | 無形心鏡 | `/custom/armor/armor/shapeless_heartguard` | `/d/goat/npc/obj/shapeless_heartguard` |
 | 藍鋼肩甲 | `/custom/armor/armor/shoulder_armor` | `/d/npc/obj/shoulder_armor` |
-| 混天白龍 | `/custom/armor/armor/white_dragon_plate` | `/d/goat/npc/obj/white_dragon_plate` |
+| 混天白龍 | `/custom/armor/armor/white_dragon_plate` | `/d/npc/obj/white_dragon_plate` |
 | 墨色布衣 | `/custom/armor/cloth/black_cloth` | `/d/chin/npc/obj/black_cloth` |
 | 黑袍 | `/custom/armor/cloth/black_robe` | `/d/goat/npc/obj/black_robe` |
 | 殘鐵衣 | `/custom/armor/cloth/broken_iron_cloth` | `/d/chin/npc/obj/broken_iron_cloth` |
@@ -429,7 +430,7 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 | 六合玲瓏靴 | `/custom/armor/feet/wonder_boots` | `/d/wele/npc/obj/wonder_boots` |
 | 淨身戒 | `/custom/armor/finger/clear_ring` | `/d/chin/npc/obj/clear_ring` |
 | 手指虎 | `/custom/armor/finger/finger_ring` | `/d/npc/obj/finger_ring` |
-| 黑鐵護手 | `/custom/armor/hand/black_gauntlets` | `/d/blackwind/npc/obj/black_gauntlets` |
+| 黑鐵護手 | `/custom/armor/hand/black_gauntlets` | `/d/npc/obj/black_gauntlets` |
 | 蠶絲手套 | `/custom/armor/hand/silk_gloves` | `/d/goat/npc/obj/silk_gloves` |
 | 翠玉髮簪 | `/custom/armor/head/jade_hairpin` | `/d/npc/obj/jade_hairpin` |
 | 戰帽 | `/custom/armor/head/war_hat` | `/d/lee/npc/obj/war_hat` |
@@ -439,7 +440,7 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 | 束腰帶 | `/custom/armor/waist/girl_girth` | `/d/chin/npc/obj/girl_girth` |
 | 金絲翡翠帶 | `/custom/armor/waist/golden_jade_belt` | `/d/lee/npc/obj/golden_jade_belt` |
 | 黃玉佩 | `/custom/armor/waist/topaz_belt` | `/d/goat/npc/obj/topaz_belt` |
-| 斬龍斧 | `/custom/weapon/axe/dragon_killer_axe` | `/d/snow/npc/obj/dragon_killer_axe` |
+| 斬龍斧 | `/custom/weapon/axe/dragon_killer_axe` | `/d/npc/obj/dragon_killer_axe` |
 | 深朱闊斧 | `/custom/weapon/axe/red_axe` | `/d/chin/npc/obj/red_axe` |
 | 黑風刀 | `/custom/weapon/blade/black_kris` | `/d/chin/npc/obj/black_kris` |
 | 藍涎刀 | `/custom/weapon/blade/blue_poison_blade` | `/d/chin/npc/obj/blue_poison_blade` |
@@ -449,7 +450,7 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 | 虎紋刀 | `/custom/weapon/blade/tiger_blade` | `/d/blackwind/npc/obj/tiger_blade` |
 | 黑鐵大槌 | `/custom/weapon/blunt/black_iron_hammer` | `/d/npc/obj/black_iron_hammer` |
 | 碎腦鎚 | `/custom/weapon/blunt/crasher_maul` | `/d/fengcheng/npc/obj/crasher_maul` |
-| 旋風流星槌 | `/custom/weapon/blunt/whirlwind_blunt` | `/d/snow/npc/obj/whirlwind_blunt` |
+| 旋風流星槌 | `/custom/weapon/blunt/whirlwind_blunt` | `/d/npc/obj/whirlwind_blunt` |
 | 椎心刺 | `/custom/weapon/dagger/dire_spike` | `/d/goat/npc/obj/dire_spike` |
 | 黃銅戰矛 | `/custom/weapon/pike/war_lance` | `/d/wuwei/npc/obj/war_lance` |
 | 黑鋼杖 | `/custom/weapon/staff/black_iron_staff` | `/d/chin/npc/obj/black_iron_staff` |
