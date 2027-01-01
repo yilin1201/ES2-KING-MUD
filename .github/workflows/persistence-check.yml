@@ -1,0 +1,31 @@
+name: neon-player-persistence-check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/persistence-check.yml"
+      - "tools/neon_player_persistence.py"
+      - "tests/test_neon_player_persistence.py"
+      - "deploy/render/entrypoint.sh"
+      - "Dockerfile"
+
+permissions:
+  contents: read
+
+jobs:
+  persistence-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝測試工具
+        run: python -m pip install pytest
+      - name: 驗證 Neon 存檔封存、還原與防覆蓋規則
+        run: python -m pytest -q tests/test_neon_player_persistence.py
+      - name: 驗證 Python 與 Render 啟動腳本語法
+        run: |
+          python -m py_compile tools/neon_player_persistence.py
+          bash -n deploy/render/entrypoint.sh
