@@ -6,7 +6,7 @@ inherit F_STAFF;
 
 void create()
 {
-    set_name("禪杖", ({ "zenstaff", "staff" }));
+    set_name("禪杖", ({ "zenstaff" }));
     set_weight(15700);
     init_damage(3, 18, 135, 0, "twohanded staff");
 
