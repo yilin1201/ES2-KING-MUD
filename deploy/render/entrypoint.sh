@@ -6,6 +6,7 @@ MUD_DIR="$ROOT/source/upstream"
 NEOLITH="$ROOT/source/upstream/neolith/out/build/linux/src/RelWithDebInfo/neolith"
 MUD_PID=""
 WEB_PID=""
+PERSIST_PID=""
 
 shutdown() {
   trap - TERM INT
@@ -13,6 +14,9 @@ shutdown() {
   [[ -n "$MUD_PID" ]] && kill "$MUD_PID" 2>/dev/null || true
   [[ -n "$WEB_PID" ]] && wait "$WEB_PID" 2>/dev/null || true
   [[ -n "$MUD_PID" ]] && wait "$MUD_PID" 2>/dev/null || true
+  # Neolith 已停止並完成收尾後，持久化程序才執行最後一次快照。
+  [[ -n "$PERSIST_PID" ]] && kill "$PERSIST_PID" 2>/dev/null || true
+  [[ -n "$PERSIST_PID" ]] && wait "$PERSIST_PID" 2>/dev/null || true
 }
 trap shutdown TERM INT
 
@@ -20,6 +24,10 @@ if [[ ! -x "$NEOLITH" ]]; then
   echo "ERROR: Neolith executable not found: $NEOLITH" >&2
   exit 1
 fi
+
+cd "$ROOT"
+echo "Restoring player data from Neon before Neolith starts"
+python3 "$ROOT/tools/neon_player_persistence.py" restore
 
 cd "$MUD_DIR"
 echo "Starting Neolith on 127.0.0.1:${MUD_PORT:-4001}"
@@ -44,13 +52,17 @@ if [[ "$ready" != 1 ]]; then
   exit 1
 fi
 
+echo "Starting Neon player persistence worker"
+python3 "$ROOT/tools/neon_player_persistence.py" sync &
+PERSIST_PID=$!
+
 cd "$ROOT/server"
 echo "Starting ES2 WebMUD bridge on 0.0.0.0:${PORT:-10000}"
 node index.js &
 WEB_PID=$!
 
 set +e
-wait -n "$MUD_PID" "$WEB_PID"
+wait -n "$MUD_PID" "$WEB_PID" "$PERSIST_PID"
 status=$?
 set -e
 echo "A required process exited (status=$status); stopping container."
