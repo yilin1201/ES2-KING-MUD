@@ -1,4 +1,5 @@
 name: sync-es2m-into-king
+# 2027-01-02：依使用者指示觸發 ES2M 最新上游差異同步；保留 KING 專屬 CLAUDE.md。
 # Manual refresh trigger: import all upstream changes after the recorded ES2M baseline.
 
 on:
