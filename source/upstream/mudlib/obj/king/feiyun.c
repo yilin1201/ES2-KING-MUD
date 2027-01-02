@@ -4,7 +4,7 @@ inherit F_SWORD;
 
 void create()
 {
-    set_name("飛雲", ({ "feiyun", "sword" }));
+    set_name("飛雲", ({ "feiyun" }));
     set_weight(4000);
     // ES2-KING Expansion：數值尚無 Canon 定稿；暫借 Original ES2 短劍基準。
     setup_sword(1, 15, 40, 1);
