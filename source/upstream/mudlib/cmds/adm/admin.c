@@ -28,7 +28,7 @@ private void create()
 }
 
 /*
- * file_size() needs the real file name, so "/custom/weapon/blade/tiger_blade"
+ * file_size() needs the real file name, so "/d/blackwind/npc/obj/tiger_blade"
  * must be tried as ".../tiger_blade.c". Returns 0 if no such file exists.
  */
 private string object_file(string path)
@@ -192,10 +192,10 @@ HELP);
   admin wield <武器ID>          裝備自己身上的武器
 
   虎紋刀物件路徑：
-  /custom/weapon/blade/tiger_blade
+  /d/blackwind/npc/obj/tiger_blade
 
   生成虎紋刀：
-  admin give /custom/weapon/blade/tiger_blade
+  admin give /d/blackwind/npc/obj/tiger_blade
 
   裝備虎紋刀：
   admin wield tiger blade
@@ -222,7 +222,7 @@ write(@HELP
   admin skill blade 200
   admin learn tiger-blade
   admin skill tiger-blade 200
-  admin give /custom/weapon/blade/tiger_blade
+  admin give /d/blackwind/npc/obj/tiger_blade
   admin wield tiger blade
   admin heal
   admin save
@@ -879,7 +879,7 @@ int main(object me, string arg)
             weapon = present("tiger_blade", me);
         gift = 0;
         if (!objectp(weapon)) {
-            value_s = object_file("/custom/weapon/blade/tiger_blade");
+            value_s = object_file("/d/blackwind/npc/obj/tiger_blade");
             if (!value_s)
                 return notify_fail("ADMIN: 找不到虎紋刀物件；角色數值尚未修改。\n");
             gift = new(value_s);
