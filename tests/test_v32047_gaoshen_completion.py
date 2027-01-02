@@ -60,9 +60,9 @@ def test_gao_shen_tiger_force_completes_at_twenty_and_grants_root_bonus():
 
 def test_tiger_blade_followup_and_moves_remain_present():
     # tiger-blade rewritten on the new martial art engine: eight moves from the
-    # Han Xiao battle record; follow-ups need full (100%) force.
+    # Han Xiao battle record; follow-ups need at least 70% force.
     s = text("daemon/skill/tiger-blade.c")
     assert s.count('"action":') == 8
-    assert 'me->query_skill("tiger-blade", 1) < 90 || ratio < 100' in s
-    assert 'first_follow = strike' in s
+    assert 'me->query_skill("tiger-blade", 1) < 90 || ratio < 70' in s
+    assert 'first_follow = chase' in s
     assert 'if( first_follow <= 0' in s
