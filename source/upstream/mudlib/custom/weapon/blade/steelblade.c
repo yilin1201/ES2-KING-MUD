@@ -6,7 +6,7 @@ inherit F_BLADE;
 
 void create()
 {
-    set_name("精鋼砍刀", ({ "steelblade", "blade" }));
+    set_name("精鋼砍刀", ({ "steelblade" }));
     set_weight(14500);
     init_damage(3, 16, 105, 0, "twohanded blade");
 

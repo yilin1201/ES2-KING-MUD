@@ -6,7 +6,7 @@ inherit F_SWORD;
 
 void create()
 {
-    set_name("\x1b[1;30m玄蘇劍\x1b[m", ({ "blackthorn", "sword" }));
+    set_name("\x1b[1;30m玄蘇劍\x1b[m", ({ "blackthorn" }));
     set_weight(23900);
     init_damage(3, 30, 157, 4, "twohanded sword");
 

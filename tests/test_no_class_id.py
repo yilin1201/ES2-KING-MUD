@@ -78,7 +78,8 @@ def extra_class_ids():
 
 def test_no_new_class_ids():
     bad = {k: v for k, v in extra_class_ids().items() if k not in KEPT}
-    assert not bad, bad
+    # 逐筆列出所有違規檔案，避免 pytest 縮短 dict 而看不到完整修正清單。
+    assert not bad, "\n".join(f"{k}: {v}" for k, v in sorted(bad.items()))
 
 
 def test_original_class_ids_kept():
