@@ -4,7 +4,7 @@ inherit F_SWORD;
 
 void create()
 {
-    set_name("古霄", ({ "guxiao", "sword" }));
+    set_name("古霄", ({ "guxiao" }));
     set_weight(4000);
     // ES2-KING Expansion：數值尚無 Canon 定稿；暫借 Original ES2 短劍基準，
     // 只為保留 Original 武器傷害資料結構，後續平衡定稿時再獨立調整。
