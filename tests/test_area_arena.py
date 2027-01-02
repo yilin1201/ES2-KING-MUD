@@ -44,9 +44,13 @@ def wrap(s, width=70, first=4):
 
 def test_rooms():
     rooms = sorted(p.stem for p in A.glob('*.c'))
-    assert rooms == sorted(['path', 'slope', 'stand'] + RINGS)
+    assert rooms == sorted(['path', 'slope', 'stand', 'yanwujie'] + RINGS)
     assert sorted(p.stem for p in (A / 'npc').glob('*.c')) == ['chang', 'si_ma']
     for r in rooms:
+        if r == 'yanwujie':
+            # ES2-KING Expansion：獨立演武界，不屬於 Original ES2 擂台房間區域。
+            assert 'set("es2_king_expansion", 1);' in read(A / (r + '.c'))
+            continue
         area = '喬陰東郊' if r in ('path', 'slope') else '武威擂台'
         assert f'set("map/area", "{area}");' in read(A / (r + '.c')), r
 
@@ -82,6 +86,9 @@ def test_layout_rules():
     for p in A.glob('*.c'):
         t = long_of(p)
         lines = wrap(t)
+        if p.stem == 'yanwujie':  # ES2-KING Expansion：保留原創多段敘述，不套用 Original ES2 舊站排版規則。
+            assert not re.search(r'[（(][a-z ]+[）)]', t), p.stem
+            continue
         if p.stem != 'stand':      # 小看台是舊站敘述
             assert 3 <= len(lines) <= 4, p.stem
             assert len(lines[-1].strip()) >= 6, p.stem

@@ -4,7 +4,7 @@ inherit F_STAFF;
 
 void create()
 {
-    set_name("九曲十彎", ({ "god cane", "cane", "staff" }));
+    set_name("九曲十彎", ({ "god cane", "cane" }));
     set_weight(6000);
     // ES2tips Historical Evidence：twohanded staff 13-82 / 225% / multiplier 3。
     // Original setup_staff 對 twohanded staff 轉換為 x+1、y*3/2、z*3/2；
