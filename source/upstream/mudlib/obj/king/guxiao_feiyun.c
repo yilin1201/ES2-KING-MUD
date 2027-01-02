@@ -4,7 +4,7 @@ inherit F_SWORD;
 
 void create()
 {
-    set_name("古霄・飛雲", ({ "guxiao feiyun", "merged sword", "sword" }));
+    set_name("古霄・飛雲", ({ "guxiao feiyun", "merged sword" }));
     set_weight(8000);
     // ES2-KING Expansion：合刃數值尚無 Canon 定稿；暫借 Original ES2 短劍基準。
     // wield_as 才是本階段正式設定：可單手 sword 或雙手 twohanded sword。
