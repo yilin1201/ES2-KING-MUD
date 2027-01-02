@@ -45,7 +45,7 @@ def wrap(s, width=70, first=4):
 def test_rooms():
     rooms = sorted(p.stem for p in A.glob('*.c'))
     assert rooms == sorted(['path', 'slope', 'stand', 'yanwujie'] + RINGS)
-    assert sorted(p.stem for p in (A / 'npc').glob('*.c')) == ['chang', 'si_ma']
+    assert sorted(p.stem for p in (A / 'npc').glob('*.c')) == ['chang', 'mei_hanshuang', 'si_ma']
     for r in rooms:
         if r == 'yanwujie':
             # ES2-KING Expansion：獨立演武界，不屬於 Original ES2 擂台房間區域。
