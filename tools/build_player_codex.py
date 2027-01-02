@@ -61,7 +61,6 @@ UNAVAILABLE_SKILLS = {'alchemy-magic', 'alchemy-immortality',   # 仙異之術�
 # 有說明檔、但刻意不列的技能（解謎武功另由門派武功對照表的「解謎」判斷）
 UNLISTED_SKILLS = {'sky_pike', 'soonlight axe', 'uenfon', 'ice-fire axe',   # 任務才學得到的共通武功
                    'call-god', 'pozhen-arms',                               # 只有 NPC 會
-                   'enchance',                                      # 強化之術須解開陳學亮謎題習得，暫不歸入門派
                    '二轉'}                                                  # 不是技能
 USAGE_ZH = {'force': '內功', 'dodge': '閃躲', 'parry': '招架', 'unarmed': '徒手', 'sword': '劍術', 'blade': '刀法',
             'staff': '杖法', 'axe': '斧術', 'dagger': '錐法', 'pike': '槍法', 'whip': '鞭法', 'blunt': '鎚法',
@@ -879,7 +878,7 @@ def main(out):
         'overview': json.loads((ROOT / 'web' / 'world_area_map.json').read_text(encoding='utf-8')),
         'attrCalc': attr_calc_data(skill_by_code), 'levelCalc': level_calc_data(), 'weaponKinds': bc.WEAPON_KIND, 'slots': bc.SLOT, 'affixes': load_affixes(), 'story': load_story(),
         'counts': {'rooms': len(out_rooms), 'areas': len(areas), 'npcs': len(out_npcs), 'factions': len(out_factions),
-                   'skills': len(out_skills), 'weapons': len([w for w in out_items['weapons'] if not w.get('affix')]), 'armors': len(out_items['armors']),
+                   'skills': len(out_skills), 'weapons': len(out_items['weapons']), 'armors': len(out_items['armors']),
                    'items': len(out_items['items'])},
     }
     blob = json.dumps(pdata, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')

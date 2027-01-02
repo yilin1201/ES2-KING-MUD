@@ -45,6 +45,7 @@ NPC 與道具檔案**照它出現的位置、和誰帶著它來擺放**，比照
 ## 不搬的
 
 - 原版共用物件庫 `/obj/`（`STOCK_WEAPON`、`STOCK_ARMOR` 的長劍布衣、書、錢、食物、丹藥）維持原位。
+- 小木系列練習武器放 `/obj/weapon/`（使用者指定，2027-01-02），目前由風城陳學亮販賣。
 - 系統程式（技能、法術等）也會用到的道具留在系統資料夾，例如 `custom/item/scroll/` 的符紙。
 - 自訂裝備庫 `custom/armor/`、`custom/weapon/` 裡**還沒被任何區域用到**的裝備留在裝備庫；一旦被區域用到，就照下一節搬出去。
 
@@ -129,12 +130,17 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 |---|---|
 | 杜風凌 `du_feng_ling` | `/custom/legacy_npc/du_feng_ling` |
 
+**/d/lingyun/npc/**
+
+| NPC | 原位置 |
+|---|---|
+| 林正陽 `lin_zheng_yang` | `/custom/legacy_npc/lin_zheng_yang`（2027-01-02 從 `/d/mengjia/npc/` 搬到靈雲觀正殿） |
+
 **/d/mengjia/npc/**
 
 | NPC | 原位置 |
 |---|---|
 | 花興 `hua_xing` | `/custom/legacy_npc/hua_xing` |
-| 林正陽 `lin_zheng_yang` | `/custom/legacy_npc/lin_zheng_yang` |
 | 孟驚鴻 `meng_jiang_hong` | `/custom/legacy_npc/meng_jiang_hong` |
 | 田由 `tian_yu` | `/custom/legacy_npc/tian_yu` |
 
